@@ -1,8 +1,9 @@
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fl_chart/fl_chart.dart';
-import 'package:helper_today/features/reports/presentation/cubit/report_cubit.dart';
 import 'package:helper_today/features/reports/domain/entities/report_entity.dart';
+import 'package:helper_today/features/reports/presentation/cubit/report_cubit.dart';
+import 'package:helper_today/features/reports/presentation/widgets/budget_alert_widget.dart';
 import 'package:intl/intl.dart';
 
 class ReportsPage extends StatefulWidget {
@@ -94,7 +95,8 @@ class _PeriodSelector extends StatelessWidget {
 }
 
 class _PeriodChip extends StatelessWidget {
-  const _PeriodChip({required this.label, required this.selected, required this.onTap});
+  const _PeriodChip(
+      {required this.label, required this.selected, required this.onTap});
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -106,7 +108,9 @@ class _PeriodChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-          color: selected ? Theme.of(context).colorScheme.primary : Colors.grey.shade200,
+          color: selected
+              ? Theme.of(context).colorScheme.primary
+              : Colors.grey.shade200,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Center(
@@ -130,11 +134,14 @@ class _ReportContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final currencyFormat = NumberFormat.currency(symbol: 'ر.س', decimalDigits: 2);
+    final currencyFormat =
+        NumberFormat.currency(symbol: 'ر.س', decimalDigits: 2);
 
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const BudgetAlertWidget(),
+        const SizedBox(height: 16),
         _SummaryCards(report: report, currencyFormat: currencyFormat),
         const SizedBox(height: 24),
         Text('حالة الطلبات', style: theme.textTheme.titleMedium),
@@ -181,7 +188,11 @@ class _SummaryCards extends StatelessWidget {
 }
 
 class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.title, required this.value, required this.color, required this.textColor});
+  const _SummaryCard(
+      {required this.title,
+      required this.value,
+      required this.color,
+      required this.textColor});
   final String title;
   final String value;
   final Color color;
@@ -200,7 +211,9 @@ class _SummaryCard extends StatelessWidget {
         children: [
           Text(title, style: TextStyle(color: textColor, fontSize: 14)),
           const SizedBox(height: 4),
-          Text(value, style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 18)),
+          Text(value,
+              style: TextStyle(
+                  color: textColor, fontWeight: FontWeight.bold, fontSize: 18)),
         ],
       ),
     );
@@ -232,21 +245,24 @@ class _OrdersPieChart extends StatelessWidget {
               title: '${report.paidOrders}',
               color: Colors.green,
               radius: 50,
-              titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              titleStyle: const TextStyle(
+                  color: Colors.white, fontWeight: FontWeight.bold),
             ),
             PieChartSectionData(
               value: report.pendingOrders.toDouble(),
               title: '${report.pendingOrders}',
               color: Colors.orange,
               radius: 50,
-              titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              titleStyle: const TextStyle(
+                  color: Colors.white, fontWeight: FontWeight.bold),
             ),
             PieChartSectionData(
               value: report.overdueOrders.toDouble(),
               title: '${report.overdueOrders}',
               color: Colors.red,
               radius: 50,
-              titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              titleStyle: const TextStyle(
+                  color: Colors.white, fontWeight: FontWeight.bold),
             ),
           ],
         ),

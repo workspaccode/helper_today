@@ -11,6 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../core/platform/sms_inbox_service.dart' as _i285;
 import '../../core/platform/sms_listener_service.dart' as _i166;
@@ -30,13 +31,12 @@ import '../../features/categories/domain/repositories/category_repository.dart'
 import '../../features/categories/presentation/cubit/category_cubit.dart'
     as _i93;
 import '../../features/invoices/data/repositories/invoice_repository_impl.dart'
-    as _i111;
+    as _i240;
 import '../../features/invoices/data/services/invoice_pdf_service.dart'
-    as _i112;
+    as _i632;
 import '../../features/invoices/domain/repositories/invoice_repository.dart'
-    as _i113;
-import '../../features/invoices/presentation/cubit/invoice_cubit.dart'
-    as _i114;
+    as _i433;
+import '../../features/invoices/presentation/cubit/invoice_cubit.dart' as _i71;
 import '../../features/orders/data/repositories/order_repository_impl.dart'
     as _i376;
 import '../../features/orders/data/services/order_linking_service.dart'
@@ -61,36 +61,51 @@ import '../../features/plans/domain/usecases/get_active_plan.dart' as _i653;
 import '../../features/plans/domain/usecases/switch_plan.dart' as _i520;
 import '../../features/plans/presentation/cubit/plan_cubit.dart' as _i472;
 import '../../features/reports/data/repositories/report_repository_impl.dart'
-    as _i115;
+    as _i246;
+import '../../features/reports/data/services/budget_monitor_service.dart'
+    as _i239;
 import '../../features/reports/domain/repositories/report_repository.dart'
-    as _i116;
-import '../../features/reports/presentation/cubit/report_cubit.dart'
-    as _i117;
+    as _i939;
+import '../../features/reports/presentation/cubit/report_cubit.dart' as _i402;
+import '../../features/settings/data/repositories/settings_repository_impl.dart'
+    as _i955;
+import '../../features/settings/domain/repositories/settings_repository.dart'
+    as _i674;
 import '../../features/sms_tracker/data/repositories/sms_repository_impl.dart'
     as _i971;
 import '../../features/sms_tracker/domain/repositories/sms_repository.dart'
     as _i529;
+import '../../features/sms_tracker/presentation/bloc/sms_tracker_bloc.dart'
+    as _i836;
 import 'database_module.dart' as _i384;
+import 'shared_prefs_module.dart' as _i295;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
-  _i174.GetIt init({
+  Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) {
+  }) async {
     final gh = _i526.GetItHelper(
       this,
       environment,
       environmentFilter,
     );
     final databaseModule = _$DatabaseModule();
+    final sharedPrefsModule = _$SharedPrefsModule();
     gh.factory<_i513.OrderLinkingService>(() => _i513.OrderLinkingService());
     gh.factory<_i90.OrderFormCubit>(() => _i90.OrderFormCubit());
     gh.singleton<_i234.AppDatabase>(() => databaseModule.database);
+    await gh.singletonAsync<_i460.SharedPreferences>(
+      () => sharedPrefsModule.prefs,
+      preResolve: true,
+    );
     gh.factory<_i62.SmsPermissionService>(
         () => _i1035.AndroidSmsPermissionService());
     gh.factory<_i166.SmsListenerService>(
         () => _i1035.AndroidSmsListenerService());
+    gh.factory<_i674.SettingsRepository>(
+        () => _i955.SettingsRepositoryImpl(gh<_i460.SharedPreferences>()));
     gh.factory<_i285.SmsInboxService>(() => _i1035.AndroidSmsInboxService());
     gh.singleton<_i382.OrdersDao>(
         () => databaseModule.ordersDao(gh<_i234.AppDatabase>()));
@@ -106,8 +121,16 @@ extension GetItInjectableX on _i174.GetIt {
         () => databaseModule.reportDao(gh<_i234.AppDatabase>()));
     gh.factory<_i266.CategoryRepository>(
         () => _i894.CategoryRepositoryImpl(gh<_i658.CategoriesDao>()));
+    gh.factory<_i939.ReportRepository>(
+        () => _i246.ReportRepositoryImpl(gh<_i213.ReportDao>()));
+    gh.factory<_i433.InvoiceRepository>(
+        () => _i240.InvoiceRepositoryImpl(gh<_i47.InvoicesDao>()));
     gh.factory<_i746.PlanRepository>(
         () => _i761.PlanRepositoryImpl(gh<_i556.PlansDao>()));
+    gh.factory<_i239.BudgetMonitorService>(() => _i239.BudgetMonitorService(
+          gh<_i213.ReportDao>(),
+          gh<_i746.PlanRepository>(),
+        ));
     gh.factory<_i543.OrderRepository>(
         () => _i376.OrderRepositoryImpl(gh<_i382.OrdersDao>()));
     gh.factory<_i529.SmsRepository>(() => _i971.SmsRepositoryImpl(
@@ -118,21 +141,12 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i653.GetActivePlan(gh<_i746.PlanRepository>()));
     gh.factory<_i520.SwitchPlan>(
         () => _i520.SwitchPlan(gh<_i746.PlanRepository>()));
+    gh.factory<_i402.ReportCubit>(() => _i402.ReportCubit(
+          gh<_i939.ReportRepository>(),
+          gh<_i239.BudgetMonitorService>(),
+        ));
     gh.factory<_i93.CategoryCubit>(
         () => _i93.CategoryCubit(gh<_i266.CategoryRepository>()));
-    gh.factory<_i113.InvoiceRepository>(() => _i111.InvoiceRepositoryImpl(
-          gh<_i47.InvoicesDao>(),
-        ));
-    gh.factory<_i112.InvoicePdfService>(() => _i112.InvoicePdfService());
-    gh.factory<_i114.InvoiceCubit>(() => _i114.InvoiceCubit(
-          gh<_i113.InvoiceRepository>(),
-          gh<_i543.OrderRepository>(),
-          gh<_i112.InvoicePdfService>(),
-        ));
-    gh.factory<_i116.ReportRepository>(
-        () => _i115.ReportRepositoryImpl(gh<_i213.ReportDao>()));
-    gh.factory<_i117.ReportCubit>(
-        () => _i117.ReportCubit(gh<_i116.ReportRepository>()));
     gh.factory<_i725.CreateOrder>(
         () => _i725.CreateOrder(gh<_i543.OrderRepository>()));
     gh.factory<_i227.DeleteOrder>(
@@ -147,6 +161,18 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i407.UpdateOrderStatus(gh<_i543.OrderRepository>()));
     gh.factory<_i432.WatchOverdueOrders>(
         () => _i432.WatchOverdueOrders(gh<_i543.OrderRepository>()));
+    gh.factory<_i71.InvoiceCubit>(() => _i71.InvoiceCubit(
+          gh<_i433.InvoiceRepository>(),
+          gh<_i543.OrderRepository>(),
+          gh<_i632.InvoicePdfService>(),
+        ));
+    gh.factory<_i836.SmsTrackerBloc>(() => _i836.SmsTrackerBloc(
+          gh<_i529.SmsRepository>(),
+          gh<_i62.SmsPermissionService>(),
+          gh<_i166.SmsListenerService>(),
+          gh<_i433.InvoiceRepository>(),
+          gh<_i543.OrderRepository>(),
+        ));
     gh.factory<_i472.PlanCubit>(() => _i472.PlanCubit(
           gh<_i653.GetActivePlan>(),
           gh<_i520.SwitchPlan>(),
@@ -161,3 +187,5 @@ extension GetItInjectableX on _i174.GetIt {
 }
 
 class _$DatabaseModule extends _i384.DatabaseModule {}
+
+class _$SharedPrefsModule extends _i295.SharedPrefsModule {}

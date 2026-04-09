@@ -1,15 +1,20 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:helper_today/features/reports/data/services/budget_monitor_service.dart';
 import 'package:helper_today/features/reports/domain/entities/report_entity.dart';
 import 'package:helper_today/features/reports/domain/repositories/report_repository.dart';
 import 'package:injectable/injectable.dart';
 
 sealed class ReportState {}
+
 class ReportInitial extends ReportState {}
+
 class ReportLoading extends ReportState {}
+
 class ReportLoaded extends ReportState {
   ReportLoaded(this.report);
   final ReportEntity report;
 }
+
 class ReportError extends ReportState {
   ReportError(this.message);
   final String message;
@@ -17,8 +22,9 @@ class ReportError extends ReportState {
 
 @injectable
 class ReportCubit extends Cubit<ReportState> {
-  ReportCubit(this._repository) : super(ReportInitial());
+  ReportCubit(this._repository, this._budgetService) : super(ReportInitial());
   final ReportRepository _repository;
+  final BudgetMonitorService _budgetService;
 
   Future<void> loadThisMonth() async {
     final now = DateTime.now();
@@ -61,5 +67,9 @@ class ReportCubit extends Cubit<ReportState> {
     required DateTime end,
   }) async {
     return _repository.getCategoryBreakdown(start: start, end: end);
+  }
+
+  Future<BudgetAlert?> checkBudget() async {
+    return _budgetService.checkMonthlyBudget();
   }
 }

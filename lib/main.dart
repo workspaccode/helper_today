@@ -12,12 +12,17 @@ import 'package:helper_today/features/orders/domain/usecases/update_order_status
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
 import 'package:helper_today/features/orders/presentation/cubit/order_form_cubit.dart';
 import 'package:helper_today/features/plans/presentation/cubit/plan_cubit.dart';
+import 'package:helper_today/features/settings/domain/repositories/settings_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Setup BLoC observer
   Bloc.observer = AppBlocObserver();
+
+  // Initialize SharedPreferences before DI
+  final prefs = await SharedPreferences.getInstance();
 
   // Configure dependency injection
   await configureDependencies();
@@ -55,8 +60,11 @@ void main() async {
           RepositoryProvider<UpdateOrderStatus>(
             create: (_) => getIt<UpdateOrderStatus>(),
           ),
+          RepositoryProvider<SettingsRepository>(
+            create: (_) => getIt<SettingsRepository>(),
+          ),
         ],
-        child: const App(),
+        child: App(prefs: prefs),
       ),
     ),
   );

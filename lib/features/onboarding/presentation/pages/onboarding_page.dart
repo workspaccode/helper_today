@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:helper_today/features/settings/domain/repositories/settings_repository.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -103,7 +105,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         }
                       },
                       child: Text(
-                        _currentPage < pages.length - 1 ? 'التالي' : 'ابدأ الآن',
+                        _currentPage < pages.length - 1
+                            ? 'التالي'
+                            : 'ابدأ الآن',
                       ),
                     ),
                   ),
@@ -117,7 +121,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   Future<void> _completeOnboarding(BuildContext context) async {
-    context.go('/orders');
+    final settingsRepo = context.read<SettingsRepository>();
+    await settingsRepo.setOnboardingCompleted(true);
+    if (context.mounted) {
+      context.go('/orders');
+    }
   }
 }
 
