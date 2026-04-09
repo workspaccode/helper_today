@@ -93,6 +93,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     final databaseModule = _$DatabaseModule();
     final sharedPrefsModule = _$SharedPrefsModule();
+    gh.factory<_i632.InvoicePdfService>(() => _i632.InvoicePdfService());
     gh.factory<_i513.OrderLinkingService>(() => _i513.OrderLinkingService());
     gh.factory<_i90.OrderFormCubit>(() => _i90.OrderFormCubit());
     gh.singleton<_i234.AppDatabase>(() => databaseModule.database);

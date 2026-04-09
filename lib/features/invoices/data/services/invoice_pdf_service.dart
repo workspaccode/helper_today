@@ -1,12 +1,15 @@
 import 'dart:io';
+
+import 'package:helper_today/features/invoices/domain/entities/invoice_entity.dart';
+import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
+import 'package:injectable/injectable.dart';
+import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
-import 'package:helper_today/features/invoices/domain/entities/invoice_entity.dart';
-import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
-import 'package:intl/intl.dart';
 
+@injectable
 class InvoicePdfService {
   Future<String> generatePdf(InvoiceEntity invoice, OrderEntity? order) async {
     final pdf = pw.Document();
@@ -80,11 +83,14 @@ class InvoicePdfService {
                   ),
                   pw.SizedBox(height: 12),
                   _buildDetailRow('عنوان الطلب:', order?.title ?? '-'),
-                  _buildDetailRow('المبلغ:', currencyFormat.format(invoice.totalAmount)),
+                  _buildDetailRow(
+                      'المبلغ:', currencyFormat.format(invoice.totalAmount)),
                   _buildDetailRow('العملة:', invoice.currency),
                   if (order != null) ...[
-                    _buildDetailRow('تاريخ الاستحقاق:', dateFormat.format(order.dueDate)),
-                    _buildDetailRow('الحالة:', _getOrderStatusText(order.status)),
+                    _buildDetailRow(
+                        'تاريخ الاستحقاق:', dateFormat.format(order.dueDate)),
+                    _buildDetailRow(
+                        'الحالة:', _getOrderStatusText(order.status)),
                   ],
                 ],
               ),
@@ -210,10 +216,12 @@ class InvoicePdfService {
                   ),
                   pw.SizedBox(height: 12),
                   _buildDetailRow('عنوان الطلب:', order?.title ?? '-'),
-                  _buildDetailRow('المبلغ:', currencyFormat.format(invoice.totalAmount)),
+                  _buildDetailRow(
+                      'المبلغ:', currencyFormat.format(invoice.totalAmount)),
                   _buildDetailRow('العملة:', invoice.currency),
                   if (order != null) ...[
-                    _buildDetailRow('تاريخ الاستحقاق:', dateFormat.format(order.dueDate)),
+                    _buildDetailRow(
+                        'تاريخ الاستحقاق:', dateFormat.format(order.dueDate)),
                   ],
                 ],
               ),
@@ -307,7 +315,8 @@ class InvoicePdfService {
                   ),
                   pw.SizedBox(height: 12),
                   _buildDetailRow('عنوان الطلب:', order?.title ?? '-'),
-                  _buildDetailRow('المبلغ:', currencyFormat.format(invoice.totalAmount)),
+                  _buildDetailRow(
+                      'المبلغ:', currencyFormat.format(invoice.totalAmount)),
                   _buildDetailRow('العملة:', invoice.currency),
                 ],
               ),
