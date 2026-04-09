@@ -60,6 +60,12 @@ import '../../features/plans/domain/repositories/plan_repository.dart' as _i746;
 import '../../features/plans/domain/usecases/get_active_plan.dart' as _i653;
 import '../../features/plans/domain/usecases/switch_plan.dart' as _i520;
 import '../../features/plans/presentation/cubit/plan_cubit.dart' as _i472;
+import '../../features/reports/data/repositories/report_repository_impl.dart'
+    as _i115;
+import '../../features/reports/domain/repositories/report_repository.dart'
+    as _i116;
+import '../../features/reports/presentation/cubit/report_cubit.dart'
+    as _i117;
 import '../../features/sms_tracker/data/repositories/sms_repository_impl.dart'
     as _i971;
 import '../../features/sms_tracker/domain/repositories/sms_repository.dart'
@@ -123,6 +129,10 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i543.OrderRepository>(),
           gh<_i112.InvoicePdfService>(),
         ));
+    gh.factory<_i116.ReportRepository>(
+        () => _i115.ReportRepositoryImpl(gh<_i213.ReportDao>()));
+    gh.factory<_i117.ReportCubit>(
+        () => _i117.ReportCubit(gh<_i116.ReportRepository>()));
     gh.factory<_i725.CreateOrder>(
         () => _i725.CreateOrder(gh<_i543.OrderRepository>()));
     gh.factory<_i227.DeleteOrder>(

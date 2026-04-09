@@ -8,6 +8,9 @@ import 'package:helper_today/features/orders/presentation/pages/order_detail_pag
 import 'package:helper_today/features/orders/presentation/pages/order_form_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/orders_page.dart';
 import 'package:helper_today/features/plans/presentation/pages/plan_selection_page.dart';
+import 'package:helper_today/features/reports/presentation/cubit/report_cubit.dart';
+import 'package:helper_today/features/reports/presentation/pages/reports_page.dart';
+import 'package:helper_today/features/settings/presentation/pages/settings_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -55,11 +58,17 @@ class AppRouter {
           ),
           GoRoute(
             path: '/reports',
-            builder: (context, state) => _PlaceholderPage(title: 'التقارير'),
+            builder: (context, state) => BlocProvider(
+                  create: (_) => getIt<ReportCubit>(),
+                  child: const ReportsPage(),
+                ),
           ),
           GoRoute(
             path: '/settings',
-            builder: (context, state) => _PlaceholderPage(title: 'الإعدادات'),
+            builder: (context, state) => SettingsPage(
+                  themeMode: ThemeMode.system,
+                  onThemeChanged: (mode) {},
+                ),
           ),
         ],
       ),

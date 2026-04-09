@@ -1,0 +1,288 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:helper_today/features/reports/presentation/cubit/report_cubit.dart';
+import 'package:helper_today/features/reports/domain/entities/report_entity.dart';
+import 'package:intl/intl.dart';
+
+class ReportsPage extends StatefulWidget {
+  const ReportsPage({super.key});
+
+  @override
+  State<ReportsPage> createState() => _ReportsPageState();
+}
+
+class _ReportsPageState extends State<ReportsPage> {
+  int _selectedPeriod = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => context.read<ReportCubit>()..loadThisMonth(),
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('التقارير'),
+          centerTitle: true,
+        ),
+        body: Column(
+          children: [
+            _PeriodSelector(
+              selected: _selectedPeriod,
+              onChanged: (i) {
+                setState(() => _selectedPeriod = i);
+                final cubit = context.read<ReportCubit>();
+                if (i == 0) {
+                  cubit.loadThisMonth();
+                } else if (i == 1) {
+                  cubit.loadThisYear();
+                }
+              },
+            ),
+            Expanded(
+              child: BlocBuilder<ReportCubit, ReportState>(
+                builder: (context, state) {
+                  if (state is ReportLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  if (state is ReportError) {
+                    return Center(child: Text(state.message));
+                  }
+                  if (state is ReportLoaded) {
+                    return _ReportContent(report: state.report);
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PeriodSelector extends StatelessWidget {
+  const _PeriodSelector({required this.selected, required this.onChanged});
+  final int selected;
+  final void Function(int) onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          Expanded(
+            child: _PeriodChip(
+              label: 'هذا الشهر',
+              selected: selected == 0,
+              onTap: () => onChanged(0),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _PeriodChip(
+              label: 'هذه السنة',
+              selected: selected == 1,
+              onTap: () => onChanged(1),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PeriodChip extends StatelessWidget {
+  const _PeriodChip({required this.label, required this.selected, required this.onTap});
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          color: selected ? Theme.of(context).colorScheme.primary : Colors.grey.shade200,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Center(
+          child: Text(
+            label,
+            style: TextStyle(
+              color: selected ? Colors.white : Colors.black87,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReportContent extends StatelessWidget {
+  const _ReportContent({required this.report});
+  final ReportEntity report;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final currencyFormat = NumberFormat.currency(symbol: 'ر.س', decimalDigits: 2);
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        _SummaryCards(report: report, currencyFormat: currencyFormat),
+        const SizedBox(height: 24),
+        Text('حالة الطلبات', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 12),
+        _OrdersPieChart(report: report),
+        const SizedBox(height: 24),
+        Text('إجمالي المصروفات', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 12),
+        _ExpenseBarChart(report: report, currencyFormat: currencyFormat),
+      ],
+    );
+  }
+}
+
+class _SummaryCards extends StatelessWidget {
+  const _SummaryCards({required this.report, required this.currencyFormat});
+  final ReportEntity report;
+  final NumberFormat currencyFormat;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _SummaryCard(
+            title: 'المدفوع',
+            value: currencyFormat.format(report.totalSpent),
+            color: Colors.green.shade100,
+            textColor: Colors.green.shade800,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _SummaryCard(
+            title: 'المعلق',
+            value: currencyFormat.format(report.totalPending),
+            color: Colors.orange.shade100,
+            textColor: Colors.orange.shade800,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({required this.title, required this.value, required this.color, required this.textColor});
+  final String title;
+  final String value;
+  final Color color;
+  final Color textColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: TextStyle(color: textColor, fontSize: 14)),
+          const SizedBox(height: 4),
+          Text(value, style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 18)),
+        ],
+      ),
+    );
+  }
+}
+
+class _OrdersPieChart extends StatelessWidget {
+  const _OrdersPieChart({required this.report});
+  final ReportEntity report;
+
+  @override
+  Widget build(BuildContext context) {
+    if (report.totalOrders == 0) {
+      return const SizedBox(
+        height: 200,
+        child: Center(child: Text('لا توجد بيانات')),
+      );
+    }
+
+    return SizedBox(
+      height: 200,
+      child: PieChart(
+        PieChartData(
+          sectionsSpace: 2,
+          centerSpaceRadius: 40,
+          sections: [
+            PieChartSectionData(
+              value: report.paidOrders.toDouble(),
+              title: '${report.paidOrders}',
+              color: Colors.green,
+              radius: 50,
+              titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
+            PieChartSectionData(
+              value: report.pendingOrders.toDouble(),
+              title: '${report.pendingOrders}',
+              color: Colors.orange,
+              radius: 50,
+              titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
+            PieChartSectionData(
+              value: report.overdueOrders.toDouble(),
+              title: '${report.overdueOrders}',
+              color: Colors.red,
+              radius: 50,
+              titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ExpenseBarChart extends StatelessWidget {
+  const _ExpenseBarChart({required this.report, required this.currencyFormat});
+  final ReportEntity report;
+  final NumberFormat currencyFormat;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 200,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            currencyFormat.format(report.totalSpent),
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${report.totalOrders} طلب',
+            style: TextStyle(color: Colors.grey.shade600),
+          ),
+        ],
+      ),
+    );
+  }
+}
