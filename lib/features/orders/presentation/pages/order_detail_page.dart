@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
+import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_event.dart';
@@ -39,6 +40,16 @@ class OrderDetailPage extends StatelessWidget {
               label: const Text('تحديد كمدفوع'),
               onPressed: () => _markAsPaid(context),
             ),
+          const SizedBox(height: AppSpacing.sm),
+          ElevatedButton.icon(
+            icon: const Icon(Icons.receipt_long),
+            label: const Text('إنشاء فاتورة'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => _createInvoice(context),
+          ),
         ],
       ),
     );
@@ -100,6 +111,14 @@ class OrderDetailPage extends StatelessWidget {
           ),
         );
     Navigator.of(context).pop();
+  }
+
+  void _createInvoice(BuildContext context) {
+    final invoiceCubit = context.read<InvoiceCubit>();
+    invoiceCubit.createFromOrder(order);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تم إنشاء الفاتورة بنجاح')),
+    );
   }
 }
 

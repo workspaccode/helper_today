@@ -29,6 +29,14 @@ import '../../features/categories/domain/repositories/category_repository.dart'
     as _i266;
 import '../../features/categories/presentation/cubit/category_cubit.dart'
     as _i93;
+import '../../features/invoices/data/repositories/invoice_repository_impl.dart'
+    as _i111;
+import '../../features/invoices/data/services/invoice_pdf_service.dart'
+    as _i112;
+import '../../features/invoices/domain/repositories/invoice_repository.dart'
+    as _i113;
+import '../../features/invoices/presentation/cubit/invoice_cubit.dart'
+    as _i114;
 import '../../features/orders/data/repositories/order_repository_impl.dart'
     as _i376;
 import '../../features/orders/data/services/order_linking_service.dart'
@@ -106,6 +114,15 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i520.SwitchPlan(gh<_i746.PlanRepository>()));
     gh.factory<_i93.CategoryCubit>(
         () => _i93.CategoryCubit(gh<_i266.CategoryRepository>()));
+    gh.factory<_i113.InvoiceRepository>(() => _i111.InvoiceRepositoryImpl(
+          gh<_i47.InvoicesDao>(),
+        ));
+    gh.factory<_i112.InvoicePdfService>(() => _i112.InvoicePdfService());
+    gh.factory<_i114.InvoiceCubit>(() => _i114.InvoiceCubit(
+          gh<_i113.InvoiceRepository>(),
+          gh<_i543.OrderRepository>(),
+          gh<_i112.InvoicePdfService>(),
+        ));
     gh.factory<_i725.CreateOrder>(
         () => _i725.CreateOrder(gh<_i543.OrderRepository>()));
     gh.factory<_i227.DeleteOrder>(
