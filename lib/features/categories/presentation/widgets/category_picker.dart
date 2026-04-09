@@ -104,7 +104,7 @@ class _CategoryItem extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: isSelected
-              ? color.withOpacity(0.15)
+              ? color.withValues(alpha: 0.15)
               : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           border: Border.all(

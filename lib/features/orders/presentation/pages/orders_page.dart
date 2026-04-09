@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
@@ -42,7 +43,7 @@ class _OrdersPageState extends State<OrdersPage> {
             return Center(
               child: Text(
                 state.message,
-                style: TextStyle(color: AppColors.error),
+                style: const TextStyle(color: AppColors.error),
               ),
             );
           }
@@ -56,7 +57,7 @@ class _OrdersPageState extends State<OrdersPage> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.of(context).pushNamed('/orders/new'),
+        onPressed: () => context.push('/orders/new'),
         tooltip: 'إضافة طلب',
         child: const Icon(Icons.add),
       ),
@@ -97,8 +98,7 @@ class _OrdersPageState extends State<OrdersPage> {
             child: ListView.builder(
               padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
               itemCount: state.orders.length,
-              itemBuilder: (context, i) =>
-                  _OrderCard(order: state.orders[i]),
+              itemBuilder: (context, i) => _OrderCard(order: state.orders[i]),
             ),
           ),
         ],
@@ -113,11 +113,10 @@ class _OrdersPageState extends State<OrdersPage> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _StatItem(label: 'الكل', value: stats.total, color: AppColors.primary),
             _StatItem(
-                label: 'مدفوع',
-                value: stats.paid,
-                color: AppColors.statusPaid),
+                label: 'الكل', value: stats.total, color: AppColors.primary),
+            _StatItem(
+                label: 'مدفوع', value: stats.paid, color: AppColors.statusPaid),
             _StatItem(
                 label: 'معلق',
                 value: stats.pending,
@@ -174,8 +173,7 @@ class _OrderCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
         child: InkWell(
           borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-          onTap: () =>
-              Navigator.of(context).pushNamed('/orders/${order.id}'),
+          onTap: () => context.push('/orders/${order.id}'),
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.base),
             child: Row(

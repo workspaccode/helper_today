@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:helper_today/core/usecases/usecase.dart';
 import 'package:helper_today/features/plans/domain/entities/user_plan_entity.dart';
 import 'package:helper_today/features/plans/domain/usecases/get_active_plan.dart';
 import 'package:helper_today/features/plans/domain/usecases/switch_plan.dart';

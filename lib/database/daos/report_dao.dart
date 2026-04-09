@@ -112,6 +112,6 @@ class ReportDao extends DatabaseAccessor<AppDatabase>
                 t.createdAt.isSmallerThanValue(end),
           ))
         .get();
-    return rows.fold(0.0, (sum, r) => sum + r.amount);
+    return rows.fold<double>(0.0, (sum, r) => sum + r.amount);
   }
 }

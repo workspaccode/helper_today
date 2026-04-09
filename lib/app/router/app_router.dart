@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:helper_today/app/di/injection.dart';
 import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
 import 'package:helper_today/features/invoices/presentation/pages/invoices_page.dart';
-import 'package:helper_today/features/orders/presentation/pages/order_detail_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/order_form_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/orders_page.dart';
 import 'package:helper_today/features/plans/presentation/pages/plan_selection_page.dart';

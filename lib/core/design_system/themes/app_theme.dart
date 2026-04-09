@@ -98,7 +98,7 @@ class AppTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.cardSurface,
-        indicatorColor: AppColors.primaryLight.withOpacity(0.3),
+        indicatorColor: AppColors.primaryLight.withValues(alpha: 0.3),
         labelTextStyle: WidgetStateProperty.all(textTheme.labelSmall),
       ),
       chipTheme: ChipThemeData(

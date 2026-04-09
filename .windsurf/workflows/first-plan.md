@@ -1,3 +1,8 @@
+---
+description: idea
+auto_execution_mode: 2
+---
+
 @Flutter App Architecture @Design System Rules @Multi-Model Planner 
  
 # خطة مشروع Flutter: تطبيق إدارة الطلبات والفواتير الذكي

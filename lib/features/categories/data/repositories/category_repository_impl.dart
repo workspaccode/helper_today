@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
+import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/database/daos/categories_dao.dart';
-import 'package:helper_today/database/tables/categories_table.dart';
 import 'package:helper_today/features/categories/domain/entities/category_entity.dart';
 import 'package:helper_today/features/categories/domain/repositories/category_repository.dart';
 import 'package:injectable/injectable.dart';
@@ -39,7 +39,7 @@ class CategoryRepositoryImpl implements CategoryRepository {
       );
 
   @override
-  Future<void> update(CategoryEntity category) => _dao.update(
+  Future<void> update(CategoryEntity category) => _dao.updateCategory(
         CategoriesTableCompanion(
           id: Value(category.id),
           name: Value(category.name),

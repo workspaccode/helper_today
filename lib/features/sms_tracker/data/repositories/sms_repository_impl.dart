@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:helper_today/core/constants/bank_constants.dart';
 import 'package:helper_today/core/platform/sms_inbox_service.dart';
+import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/database/daos/sms_dao.dart';
-import 'package:helper_today/database/tables/sms_records_table.dart';
 import 'package:helper_today/features/sms_tracker/domain/entities/sms_record_entity.dart';
 import 'package:helper_today/features/sms_tracker/domain/repositories/sms_repository.dart';
 import 'package:injectable/injectable.dart';

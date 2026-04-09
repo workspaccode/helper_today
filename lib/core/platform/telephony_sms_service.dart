@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:android_sms_reader/android_sms_reader.dart';
+import 'package:android_sms_reader/android_sms_reader.dart' as sms_reader;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_sms_inbox/flutter_sms_inbox.dart';
 import 'package:helper_today/core/constants/bank_constants.dart';
@@ -43,14 +43,14 @@ class AndroidSmsListenerService implements SmsListenerService {
   Future<void> startListening() async {
     if (!Platform.isAndroid) return;
     try {
-      SmsReader.observeIncomingMessages().listen(
+      sms_reader.AndroidSMSReader.observeIncomingMessages().listen(
         (sms) {
           final sender = sms.address ?? '';
           if (!BankConstants.isBankSender(sender)) return;
           final parsed = SmsParser.parse(
             sender: sender,
             body: sms.body ?? '',
-            receivedAt: sms.date ?? DateTime.now(),
+            receivedAt: DateTime.fromMillisecondsSinceEpoch(sms.date),
           );
           if (parsed.isValid) _controller.add(parsed);
         },

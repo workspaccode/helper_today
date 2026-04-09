@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/database/daos/plans_dao.dart';
 import 'package:helper_today/features/plans/data/models/user_plan_model.dart';
 import 'package:helper_today/features/plans/domain/entities/user_plan_entity.dart';

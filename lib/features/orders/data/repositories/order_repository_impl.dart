@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
+import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/database/daos/orders_dao.dart';
-import 'package:helper_today/database/tables/orders_table.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/domain/repositories/order_repository.dart';
 import 'package:injectable/injectable.dart';

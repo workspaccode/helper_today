@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:helper_today/database/tables/user_plans_table.dart';
+import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/features/plans/domain/entities/user_plan_entity.dart';
 
 class UserPlanModel {

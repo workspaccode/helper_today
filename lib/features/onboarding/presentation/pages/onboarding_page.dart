@@ -28,19 +28,19 @@ class _OnboardingPageState extends State<OnboardingPage> {
         description: 'تتبع طلباتك اليومية والشهرية بسهولة',
         color: theme.colorScheme.primary,
       ),
-      _OnboardingContent(
+      const _OnboardingContent(
         icon: Icons.sms,
         title: 'قراءة الرسائل البنكية',
         description: 'ربط رسائل البنك تلقائياً بإنشاء الفواتير',
         color: Colors.teal,
       ),
-      _OnboardingContent(
+      const _OnboardingContent(
         icon: Icons.picture_as_pdf,
         title: 'إنشاء الفواتير',
         description: 'أنشئ فواتير احترافية وشاركها مع عملائك',
         color: Colors.orange,
       ),
-      _OnboardingContent(
+      const _OnboardingContent(
         icon: Icons.bar_chart,
         title: 'التقارير والإحصائيات',
         description: 'شاهد مصروفاتك الشهرية والسنة بشكل بياني',
