@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
@@ -34,7 +33,7 @@ class _RecurringOrdersPageState extends State<RecurringOrdersPage> {
           'الطلبات المتكررة',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -75,7 +74,6 @@ class _RecurringOrdersPageState extends State<RecurringOrdersPage> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/orders/new'),
-        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add),
         label: const Text('إضافة متكرر'),
       ),
@@ -83,6 +81,7 @@ class _RecurringOrdersPageState extends State<RecurringOrdersPage> {
   }
 
   Widget _buildEmptyState() {
+    final colorScheme = Theme.of(context).colorScheme;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -90,13 +89,13 @@ class _RecurringOrdersPageState extends State<RecurringOrdersPage> {
           Container(
             padding: const EdgeInsets.all(AppSpacing.xl),
             decoration: BoxDecoration(
-              color: AppColors.secondary.withValues(alpha: 0.1),
+              color: colorScheme.secondaryContainer.withValues(alpha: 0.3),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.repeat,
               size: 64,
-              color: AppColors.secondary,
+              color: colorScheme.secondary,
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
@@ -104,14 +103,14 @@ class _RecurringOrdersPageState extends State<RecurringOrdersPage> {
             'لا توجد طلبات متكررة',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: colorScheme.onSurface,
                 ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'أضف طلبات شهرية أو أسبوعية',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: colorScheme.onSurfaceVariant,
                 ),
           ),
         ],
@@ -128,14 +127,15 @@ class _RecurringOrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final currency = NumberFormat.currency(symbol: 'ر.س ', decimalDigits: 2);
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.base),
       decoration: BoxDecoration(
-        color: AppColors.cardSurface,
+        color: colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(color: theme.dividerColor),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
@@ -149,12 +149,13 @@ class _RecurringOrderCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(AppSpacing.md),
                     decoration: BoxDecoration(
-                      color: AppColors.secondary.withValues(alpha: 0.1),
+                      color:
+                          colorScheme.secondaryContainer.withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.repeat,
-                      color: AppColors.secondary,
+                      color: colorScheme.secondary,
                       size: 24,
                     ),
                   ),
@@ -167,7 +168,7 @@ class _RecurringOrderCard extends StatelessWidget {
                           order.title,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                            color: colorScheme.onSurface,
                           ),
                         ),
                         if (order.notes != null) ...[
@@ -175,7 +176,7 @@ class _RecurringOrderCard extends StatelessWidget {
                           Text(
                             order.notes!,
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: AppColors.textSecondary,
+                              color: colorScheme.onSurfaceVariant,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -198,14 +199,14 @@ class _RecurringOrderCard extends StatelessWidget {
                       Text(
                         'المبلغ الشهري',
                         style: theme.textTheme.labelSmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                       Text(
                         currency.format(order.amount),
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                          color: colorScheme.primary,
                         ),
                       ),
                     ],
@@ -240,11 +241,12 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final (label, color) = switch (status) {
-      OrderStatus.paid => ('نشط', AppColors.statusPaid),
-      OrderStatus.pending => ('معلق', AppColors.statusPending),
-      OrderStatus.overdue => ('متأخر', AppColors.statusOverdue),
-      OrderStatus.cancelled => ('موقف', AppColors.statusCancelled),
+      OrderStatus.paid => ('نشط', colorScheme.primary),
+      OrderStatus.pending => ('معلق', colorScheme.secondary),
+      OrderStatus.overdue => ('متأخر', colorScheme.error),
+      OrderStatus.cancelled => ('موقف', colorScheme.outline),
     };
 
     return Container(
@@ -278,19 +280,20 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.sm),
         decoration: BoxDecoration(
-          color: AppColors.background,
+          color: colorScheme.surface,
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),
         child: Icon(
           icon,
           size: 20,
-          color: AppColors.textSecondary,
+          color: colorScheme.onSurfaceVariant,
         ),
       ),
     );

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_state.dart';
@@ -55,14 +54,14 @@ class DashboardPage extends StatelessWidget {
               Text(
                 'مرحباً بك',
                 style: theme.textTheme.bodyLarge?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: theme.colorScheme.onSurface.withOpacity(0.6),
                 ),
               ),
               Text(
                 'ملخصك المالي',
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: theme.colorScheme.onSurface,
                 ),
               ),
             ],
@@ -71,12 +70,12 @@ class DashboardPage extends StatelessWidget {
         IconButton(
           onPressed: () => context.push('/search'),
           icon: const Icon(Icons.search),
-          color: AppColors.textPrimary,
+          color: theme.colorScheme.onSurface,
         ),
         IconButton(
           onPressed: () => context.push('/notifications'),
           icon: const Icon(Icons.notifications_outlined),
-          color: AppColors.textPrimary,
+          color: theme.colorScheme.onSurface,
         ),
       ],
     );
@@ -85,6 +84,7 @@ class DashboardPage extends StatelessWidget {
   Widget _buildSummaryCards(BuildContext context) {
     return BlocBuilder<ReportCubit, ReportState>(
       builder: (context, state) {
+        final theme = Theme.of(context);
         double totalSpent = 0;
         double budget = 5000;
         int ordersCount = 0;
@@ -97,18 +97,22 @@ class DashboardPage extends StatelessWidget {
         final progress =
             budget > 0 ? (totalSpent / budget).clamp(0.0, 1.0) : 0.0;
         final budgetColor = progress > 0.9
-            ? AppColors.budgetDanger
+            ? theme.colorScheme.error
             : progress > 0.7
-                ? AppColors.budgetCaution
-                : AppColors.budgetSafe;
+                ? theme.colorScheme.secondary
+                : theme.colorScheme.tertiary;
+        final onPrimary = theme.colorScheme.onPrimary;
 
         return Column(
           children: [
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.primary, AppColors.primaryDark],
+                gradient: LinearGradient(
+                  colors: [
+                    theme.colorScheme.primary,
+                    theme.colorScheme.primaryContainer
+                  ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -122,10 +126,9 @@ class DashboardPage extends StatelessWidget {
                     children: [
                       Text(
                         'الميزانية الشهرية',
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  color: Colors.white70,
-                                ),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: onPrimary.withValues(alpha: 0.7),
+                        ),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -139,11 +142,10 @@ class DashboardPage extends StatelessWidget {
                         ),
                         child: Text(
                           '${(progress * 100).toInt()}%',
-                          style:
-                              Theme.of(context).textTheme.labelSmall?.copyWith(
-                                    color: budgetColor,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: onPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -151,18 +153,18 @@ class DashboardPage extends StatelessWidget {
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     '${totalSpent.toStringAsFixed(0)} / ${budget.toStringAsFixed(0)} ر.س',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: onPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.base),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
                     child: LinearProgressIndicator(
                       value: progress,
-                      backgroundColor: Colors.white24,
-                      valueColor: AlwaysStoppedAnimation<Color>(budgetColor),
+                      backgroundColor: onPrimary.withValues(alpha: 0.3),
+                      valueColor: AlwaysStoppedAnimation<Color>(onPrimary),
                       minHeight: 8,
                     ),
                   ),
@@ -177,16 +179,16 @@ class DashboardPage extends StatelessWidget {
                     icon: Icons.receipt_long,
                     title: 'الطلبات',
                     value: ordersCount.toString(),
-                    color: AppColors.secondary,
+                    color: theme.colorScheme.secondary,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.base),
-                const Expanded(
+                Expanded(
                   child: _SummaryCard(
                     icon: Icons.sms,
                     title: 'الرسائل',
                     value: '0',
-                    color: AppColors.info,
+                    color: theme.colorScheme.tertiary,
                   ),
                 ),
               ],
@@ -198,6 +200,7 @@ class DashboardPage extends StatelessWidget {
   }
 
   Widget _buildQuickActions(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -214,7 +217,7 @@ class DashboardPage extends StatelessWidget {
               child: _QuickActionButton(
                 icon: Icons.add_circle,
                 label: 'طلب جديد',
-                color: AppColors.primary,
+                color: colorScheme.primary,
                 onTap: () => context.push('/orders/new'),
               ),
             ),
@@ -223,7 +226,7 @@ class DashboardPage extends StatelessWidget {
               child: _QuickActionButton(
                 icon: Icons.description,
                 label: 'فاتورة جديدة',
-                color: AppColors.secondary,
+                color: colorScheme.secondary,
                 onTap: () => context.push('/invoices'),
               ),
             ),
@@ -232,7 +235,7 @@ class DashboardPage extends StatelessWidget {
               child: _QuickActionButton(
                 icon: Icons.bar_chart,
                 label: 'التقارير',
-                color: AppColors.success,
+                color: colorScheme.tertiary,
                 onTap: () => context.push('/reports'),
               ),
             ),
@@ -316,23 +319,34 @@ class DashboardPage extends StatelessWidget {
   }
 
   Widget _buildEmptyState(String message, IconData icon) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      decoration: BoxDecoration(
-        color: AppColors.cardSurface,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: Column(
-        children: [
-          Icon(icon, size: 48, color: AppColors.textDisabled),
-          const SizedBox(height: AppSpacing.base),
-          Text(
-            message,
-            style: const TextStyle(color: AppColors.textSecondary),
+    return Builder(
+      builder: (context) {
+        final theme = Theme.of(context);
+        return Container(
+          padding: const EdgeInsets.all(AppSpacing.xl),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+            border: Border.all(
+              color: theme.dividerColor,
+            ),
           ),
-        ],
-      ),
+          child: Column(
+            children: [
+              Icon(
+                icon,
+                size: 48,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(height: AppSpacing.base),
+              Text(
+                message,
+                style: TextStyle(color: theme.colorScheme.onSurface),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -352,12 +366,15 @@ class _SummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
-        color: AppColors.cardSurface,
+        color: theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(
+          color: theme.dividerColor,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -373,15 +390,15 @@ class _SummaryCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(
             value,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
           ),
           Text(
             title,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
       ),
@@ -404,15 +421,18 @@ class _QuickActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.base),
         decoration: BoxDecoration(
-          color: AppColors.cardSurface,
+          color: theme.colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          border: Border.all(color: AppColors.divider),
+          border: Border.all(
+            color: theme.dividerColor,
+          ),
         ),
         child: Column(
           children: [
@@ -427,9 +447,9 @@ class _QuickActionButton extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               label,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ],
         ),
@@ -445,26 +465,29 @@ class _OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final currency = NumberFormat.currency(symbol: 'ر.س ', decimalDigits: 2);
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.base),
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
-        color: AppColors.cardSurface,
+        color: theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(
+          color: theme.dividerColor,
+        ),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.1),
+              color: theme.colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
             ),
-            child: const Icon(Icons.receipt_long,
-                color: AppColors.primary, size: 20),
+            child: Icon(Icons.receipt_long,
+                color: theme.colorScheme.primary, size: 20),
           ),
           const SizedBox(width: AppSpacing.base),
           Expanded(
@@ -473,15 +496,15 @@ class _OrderCard extends StatelessWidget {
               children: [
                 Text(
                   order.title ?? 'طلب #${order.id}',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 Text(
                   currency.format(order.amount ?? 0),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -500,11 +523,12 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final (label, color) = switch (status.toLowerCase()) {
-      'paid' => ('مدفوع', AppColors.statusPaid),
-      'pending' => ('معلق', AppColors.statusPending),
-      'overdue' => ('متأخر', AppColors.statusOverdue),
-      _ => ('معلق', AppColors.statusPending),
+      'paid' => ('مدفوع', colorScheme.primary),
+      'pending' => ('معلق', colorScheme.secondary),
+      'overdue' => ('متأخر', colorScheme.error),
+      _ => ('معلق', colorScheme.secondary),
     };
 
     return Container(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/plans/domain/entities/user_plan_entity.dart';
 import 'package:helper_today/features/plans/presentation/cubit/plan_cubit.dart';
@@ -28,7 +27,7 @@ class PlanSelectionPage extends StatelessWidget {
                     'اختر خطتك',
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: theme.colorScheme.onSurface,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -36,7 +35,7 @@ class PlanSelectionPage extends StatelessWidget {
                   Text(
                     'كيف تريد استخدام التطبيق؟',
                     style: theme.textTheme.bodyLarge?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -47,7 +46,7 @@ class PlanSelectionPage extends StatelessWidget {
                       subtitle: 'إدارة المصروفات المحلية',
                       description: 'مثالي للاستخدام اليومي بالريال السعودي',
                       icon: Icons.home_outlined,
-                      color: AppColors.primary,
+                      color: theme.colorScheme.primary,
                       features: const [
                         'متابعة الطلبات اليومية',
                         'فواتير بالريال السعودي',
@@ -68,7 +67,7 @@ class PlanSelectionPage extends StatelessWidget {
                       subtitle: 'دعم متعدد العملات',
                       description: 'للتحويلات الدولية والعملات المختلفة',
                       icon: Icons.flight_outlined,
-                      color: AppColors.secondary,
+                      color: theme.colorScheme.secondary,
                       features: const [
                         'دعم متعدد العملات',
                         'متابعة التحويلات الدولية',
@@ -88,8 +87,8 @@ class PlanSelectionPage extends StatelessWidget {
                     height: 56,
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textSecondary,
-                        side: const BorderSide(color: AppColors.divider),
+                        foregroundColor: theme.colorScheme.onSurfaceVariant,
+                        side: BorderSide(color: theme.colorScheme.outline),
                         shape: RoundedRectangleBorder(
                           borderRadius:
                               BorderRadius.circular(AppSpacing.radiusLg),
@@ -181,7 +180,9 @@ class _PlanCard extends StatelessWidget {
                             subtitle,
                             style:
                                 Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      color: AppColors.textSecondary,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant,
                                     ),
                           ),
                         ],
@@ -195,7 +196,7 @@ class _PlanCard extends StatelessWidget {
                   Text(
                     description!,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                   ),
                 ],

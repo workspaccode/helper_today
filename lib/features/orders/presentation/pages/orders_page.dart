@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
@@ -43,7 +42,7 @@ class _OrdersPageState extends State<OrdersPage> {
             return Center(
               child: Text(
                 state.message,
-                style: const TextStyle(color: AppColors.error),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             );
           }
@@ -64,32 +63,35 @@ class _OrdersPageState extends State<OrdersPage> {
     );
   }
 
-  Widget _buildEmpty() => Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.receipt_long_outlined,
-              size: 64,
-              color: AppColors.textSecondary,
-            ),
-            const SizedBox(height: AppSpacing.base),
-            Text(
-              'لا توجد طلبات بعد',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              'اضغط + لإضافة طلب جديد',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-            ),
-          ],
-        ),
-      );
+  Widget _buildEmpty() {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.receipt_long_outlined,
+            size: 64,
+            color: colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(height: AppSpacing.base),
+          Text(
+            'لا توجد طلبات بعد',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            'اضغط + لإضافة طلب جديد',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildList(OrdersLoaded state) => Column(
         children: [
@@ -104,30 +106,31 @@ class _OrdersPageState extends State<OrdersPage> {
         ],
       );
 
-  Widget _buildStatsBar(OrderStats stats) => Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.base,
-          vertical: AppSpacing.sm,
-        ),
-        color: Theme.of(context).colorScheme.surface,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _StatItem(
-                label: 'الكل', value: stats.total, color: AppColors.primary),
-            _StatItem(
-                label: 'مدفوع', value: stats.paid, color: AppColors.statusPaid),
-            _StatItem(
-                label: 'معلق',
-                value: stats.pending,
-                color: AppColors.statusPending),
-            _StatItem(
-                label: 'متأخر',
-                value: stats.overdue,
-                color: AppColors.statusOverdue),
-          ],
-        ),
-      );
+  Widget _buildStatsBar(OrderStats stats) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.base,
+        vertical: AppSpacing.sm,
+      ),
+      color: colorScheme.surface,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _StatItem(
+              label: 'الكل', value: stats.total, color: colorScheme.primary),
+          _StatItem(
+              label: 'مدفوع', value: stats.paid, color: colorScheme.primary),
+          _StatItem(
+              label: 'معلق',
+              value: stats.pending,
+              color: colorScheme.secondary),
+          _StatItem(
+              label: 'متأخر', value: stats.overdue, color: colorScheme.error),
+        ],
+      ),
+    );
+  }
 
   void _showFilterSheet() {
     // TODO: implement filter bottom sheet
@@ -145,24 +148,27 @@ class _StatItem extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            '$value',
-            style: Theme.of(context)
-                .textTheme
-                .titleLarge
-                ?.copyWith(color: color, fontWeight: FontWeight.bold),
-          ),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-          ),
-        ],
-      );
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          '$value',
+          style: Theme.of(context)
+              .textTheme
+              .titleLarge
+              ?.copyWith(color: color, fontWeight: FontWeight.bold),
+        ),
+        Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+        ),
+      ],
+    );
+  }
 }
 
 class _OrderCard extends StatelessWidget {
@@ -190,7 +196,7 @@ class _OrderCard extends StatelessWidget {
                       Text(
                         'ر.س ${order.amount.toStringAsFixed(2)}',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: AppColors.primary,
+                              color: Theme.of(context).colorScheme.primary,
                               fontWeight: FontWeight.w600,
                             ),
                       ),
@@ -205,11 +211,12 @@ class _OrderCard extends StatelessWidget {
       );
 
   Widget _statusChip(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final (color, label) = switch (order.status) {
-      OrderStatus.pending => (AppColors.statusPending, 'معلق'),
-      OrderStatus.paid => (AppColors.statusPaid, 'مدفوع'),
-      OrderStatus.overdue => (AppColors.statusOverdue, 'متأخر'),
-      OrderStatus.cancelled => (AppColors.statusCancelled, 'ملغي'),
+      OrderStatus.pending => (colorScheme.secondary, 'معلق'),
+      OrderStatus.paid => (colorScheme.primary, 'مدفوع'),
+      OrderStatus.overdue => (colorScheme.error, 'متأخر'),
+      OrderStatus.cancelled => (colorScheme.outline, 'ملغي'),
     };
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -223,7 +230,7 @@ class _OrderCard extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: Colors.white,
+              color: colorScheme.onPrimary,
               fontWeight: FontWeight.w600,
             ),
       ),

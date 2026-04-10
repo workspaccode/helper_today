@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 
 class NotificationsPage extends StatelessWidget {
@@ -17,7 +16,7 @@ class NotificationsPage extends StatelessWidget {
           'الإشعارات',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -82,7 +81,7 @@ class NotificationsPage extends StatelessWidget {
       title,
       style: Theme.of(context).textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w600,
-            color: AppColors.textSecondary,
+            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
           ),
     );
   }
@@ -105,11 +104,12 @@ class _BudgetAlertCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final (color, icon) = switch (severity) {
-      BudgetSeverity.safe => (AppColors.budgetSafe, Icons.check_circle),
-      BudgetSeverity.caution => (AppColors.budgetCaution, Icons.info),
-      BudgetSeverity.warning => (AppColors.budgetCaution, Icons.warning),
-      BudgetSeverity.danger => (AppColors.budgetDanger, Icons.error),
+      BudgetSeverity.safe => (colorScheme.tertiary, Icons.check_circle),
+      BudgetSeverity.caution => (colorScheme.secondary, Icons.info),
+      BudgetSeverity.warning => (colorScheme.secondary, Icons.warning),
+      BudgetSeverity.danger => (colorScheme.error, Icons.error),
     };
 
     return InkWell(
@@ -118,7 +118,7 @@ class _BudgetAlertCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.base),
         decoration: BoxDecoration(
-          color: AppColors.cardSurface,
+          color: colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           border: Border.all(color: color.withValues(alpha: 0.3)),
         ),
@@ -147,13 +147,13 @@ class _BudgetAlertCard extends StatelessWidget {
                   Text(
                     message,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+            Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
           ],
         ),
       ),
@@ -178,8 +178,9 @@ class _OrderReminderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final isOverdue = title.contains('متأخر');
-    final color = isOverdue ? AppColors.statusOverdue : AppColors.statusPending;
+    final color = isOverdue ? colorScheme.error : colorScheme.secondary;
 
     return InkWell(
       onTap: onTap,
@@ -187,9 +188,9 @@ class _OrderReminderCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.base),
         decoration: BoxDecoration(
-          color: AppColors.cardSurface,
+          color: colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          border: Border.all(color: AppColors.divider),
+          border: Border.all(color: colorScheme.outline),
         ),
         child: Row(
           children: [
@@ -220,19 +221,19 @@ class _OrderReminderCard extends StatelessWidget {
                   Text(
                     message,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                   ),
                   Text(
                     '$amount ر.س - $dueDate',
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.textDisabled,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+            Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
           ],
         ),
       ),
@@ -255,25 +256,26 @@ class _SmsNotificationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.base),
         decoration: BoxDecoration(
-          color: AppColors.cardSurface,
+          color: colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          border: Border.all(color: AppColors.divider),
+          border: Border.all(color: colorScheme.outline),
         ),
         child: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: AppColors.info.withValues(alpha: 0.1),
+                color: colorScheme.secondaryContainer.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
               ),
-              child: const Icon(Icons.sms, color: AppColors.info, size: 24),
+              child: Icon(Icons.sms, color: colorScheme.secondary, size: 24),
             ),
             const SizedBox(width: AppSpacing.base),
             Expanded(
@@ -284,25 +286,25 @@ class _SmsNotificationCard extends StatelessWidget {
                     title,
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
+                          color: colorScheme.onSurface,
                         ),
                   ),
                   Text(
                     message,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                   ),
                   Text(
                     time,
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.textDisabled,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+            Icon(Icons.chevron_right, color: colorScheme.onSurfaceVariant),
           ],
         ),
       ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
@@ -24,7 +23,7 @@ class OrderDetailPage extends StatelessWidget {
           'تفاصيل الطلب',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -38,7 +37,8 @@ class OrderDetailPage extends StatelessWidget {
             onPressed: () => context.push('/orders/${order.id}/edit'),
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline, color: AppColors.error),
+            icon: Icon(Icons.delete_outline,
+                color: Theme.of(context).colorScheme.error),
             onPressed: () => _confirmDelete(context),
           ),
         ],
@@ -58,15 +58,12 @@ class OrderDetailPage extends StatelessWidget {
 
   Widget _buildHeaderCard(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final (statusColor, statusLabel, statusIcon) = switch (order.status) {
-      OrderStatus.pending => (AppColors.statusPending, 'معلق', Icons.schedule),
-      OrderStatus.paid => (AppColors.statusPaid, 'مدفوع', Icons.check_circle),
-      OrderStatus.overdue => (AppColors.statusOverdue, 'متأخر', Icons.warning),
-      OrderStatus.cancelled => (
-          AppColors.statusCancelled,
-          'ملغي',
-          Icons.cancel
-        ),
+      OrderStatus.pending => (colorScheme.secondary, 'معلق', Icons.schedule),
+      OrderStatus.paid => (colorScheme.primary, 'مدفوع', Icons.check_circle),
+      OrderStatus.overdue => (colorScheme.error, 'متأخر', Icons.warning),
+      OrderStatus.cancelled => (colorScheme.outline, 'ملغي', Icons.cancel),
     };
 
     return Container(
@@ -74,14 +71,14 @@ class OrderDetailPage extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.primary.withValues(alpha: 0.1),
-            AppColors.background
+            colorScheme.primaryContainer.withValues(alpha: 0.5),
+            theme.scaffoldBackgroundColor
           ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(color: theme.dividerColor),
       ),
       child: Column(
         children: [
@@ -110,7 +107,10 @@ class OrderDetailPage extends StatelessWidget {
                       Text(
                         order.category!.name,
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withOpacity(0.6),
                         ),
                       ),
                   ],
@@ -141,7 +141,7 @@ class OrderDetailPage extends StatelessWidget {
           Text(
             '${order.amount.toStringAsFixed(2)} ر.س',
             style: theme.textTheme.headlineMedium?.copyWith(
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -152,11 +152,12 @@ class OrderDetailPage extends StatelessWidget {
 
   Widget _buildDetailsSection(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: AppColors.cardSurface,
+        color: colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
       ),
       child: Column(
@@ -181,23 +182,23 @@ class OrderDetailPage extends StatelessWidget {
               margin: const EdgeInsets.only(top: AppSpacing.base),
               padding: const EdgeInsets.all(AppSpacing.base),
               decoration: BoxDecoration(
-                color: AppColors.info.withValues(alpha: 0.1),
+                color: colorScheme.secondaryContainer.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.sms, color: AppColors.info, size: 20),
+                  Icon(Icons.sms, color: colorScheme.secondary, size: 20),
                   const SizedBox(width: AppSpacing.sm),
                   Text(
                     'مرتبط برسالة SMS',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: AppColors.info,
+                      color: colorScheme.secondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   const Spacer(),
-                  const Icon(Icons.check_circle,
-                      color: AppColors.success, size: 20),
+                  Icon(Icons.check_circle,
+                      color: colorScheme.primary, size: 20),
                 ],
               ),
             ),
@@ -207,7 +208,7 @@ class OrderDetailPage extends StatelessWidget {
   }
 
   Widget _buildActionsSection(BuildContext context) {
-    // final theme = Theme.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Column(
       children: [
@@ -217,7 +218,8 @@ class OrderDetailPage extends StatelessWidget {
             height: 56,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.success,
+                backgroundColor: colorScheme.tertiary,
+                foregroundColor: colorScheme.onTertiary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                 ),
@@ -236,7 +238,8 @@ class OrderDetailPage extends StatelessWidget {
           height: 56,
           child: FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: colorScheme.primary,
+              foregroundColor: colorScheme.onPrimary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
               ),
@@ -255,6 +258,7 @@ class OrderDetailPage extends StatelessWidget {
 
   Widget _infoRow(
       BuildContext context, IconData icon, String label, String value) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       child: Row(
@@ -262,10 +266,10 @@ class OrderDetailPage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.1),
+              color: colorScheme.primaryContainer.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
             ),
-            child: Icon(icon, size: 18, color: AppColors.primary),
+            child: Icon(icon, size: 18, color: colorScheme.primary),
           ),
           const SizedBox(width: AppSpacing.base),
           Expanded(
@@ -275,7 +279,10 @@ class OrderDetailPage extends StatelessWidget {
                 Text(
                   label,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withOpacity(0.6),
                       ),
                 ),
                 Text(
@@ -307,7 +314,10 @@ class OrderDetailPage extends StatelessWidget {
             child: const Text('إلغاء'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
             onPressed: () => Navigator.pop(context, true),
             child: const Text('حذف'),
           ),
@@ -332,11 +342,12 @@ class OrderDetailPage extends StatelessWidget {
 
   void _createInvoice(BuildContext context) {
     final invoiceCubit = context.read<InvoiceCubit>();
+    final colorScheme = Theme.of(context).colorScheme;
     invoiceCubit.createFromOrder(order);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: const Text('تم إنشاء الفاتورة بنجاح'),
-        backgroundColor: AppColors.success,
+        backgroundColor: colorScheme.primary,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),

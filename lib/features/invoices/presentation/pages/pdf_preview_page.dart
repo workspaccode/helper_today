@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/invoices/domain/entities/invoice_entity.dart';
 import 'package:intl/intl.dart';
@@ -30,7 +29,7 @@ class PdfPreviewPage extends StatelessWidget {
           'معاينة الفاتورة',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -55,11 +54,11 @@ class PdfPreviewPage extends StatelessWidget {
             child: Container(
               margin: const EdgeInsets.all(AppSpacing.base),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: theme.colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
+                    color: theme.colorScheme.shadow,
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -101,13 +100,13 @@ class PdfPreviewPage extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(AppSpacing.base),
           decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.1),
+            color: theme.colorScheme.primaryContainer.withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           ),
-          child: const Icon(
+          child: Icon(
             Icons.receipt_long,
             size: 40,
-            color: AppColors.primary,
+            color: theme.colorScheme.primary,
           ),
         ),
         const SizedBox(width: 16),
@@ -119,13 +118,13 @@ class PdfPreviewPage extends StatelessWidget {
                 'فاتورة',
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w800,
-                  color: AppColors.primary,
+                  color: theme.colorScheme.primary,
                 ),
               ),
               Text(
                 invoice.invoiceNumber,
                 style: theme.textTheme.titleMedium?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: theme.colorScheme.onSurface.withOpacity(0.6),
                 ),
               ),
             ],
@@ -139,7 +138,7 @@ class PdfPreviewPage extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
       ),
       child: Row(
@@ -155,7 +154,7 @@ class PdfPreviewPage extends StatelessWidget {
           Container(
             height: 40,
             width: 1,
-            color: AppColors.divider,
+            color: theme.dividerColor,
           ),
           Expanded(
             child: _infoItem(
@@ -175,12 +174,13 @@ class PdfPreviewPage extends StatelessWidget {
   Widget _infoItem(ThemeData theme, String label, String value, IconData icon) {
     return Column(
       children: [
-        Icon(icon, size: 20, color: AppColors.textSecondary),
+        Icon(icon,
+            size: 20, color: theme.colorScheme.onSurface.withOpacity(0.6)),
         const SizedBox(height: 4),
         Text(
           label,
           style: theme.textTheme.bodySmall?.copyWith(
-            color: AppColors.textSecondary,
+            color: theme.colorScheme.onSurface.withOpacity(0.6),
           ),
         ),
         Text(
@@ -207,7 +207,7 @@ class PdfPreviewPage extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(AppSpacing.base),
           decoration: BoxDecoration(
-            border: Border.all(color: AppColors.divider),
+            border: Border.all(color: theme.dividerColor),
             borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           ),
           child: Column(
@@ -225,7 +225,7 @@ class PdfPreviewPage extends StatelessWidget {
                 Text(
                   invoice.order!.notes!,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: theme.colorScheme.onSurface.withOpacity(0.6),
                   ),
                 ),
               ],
@@ -237,13 +237,13 @@ class PdfPreviewPage extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.1),
+                    color: theme.colorScheme.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                   ),
                   child: Text(
                     invoice.order!.category!.name,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: AppColors.primary,
+                      color: theme.colorScheme.primary,
                     ),
                   ),
                 ),
@@ -259,18 +259,22 @@ class PdfPreviewPage extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.primary.withValues(alpha: 0.1), Colors.white],
+          colors: [
+            theme.colorScheme.primary.withValues(alpha: 0.1),
+            theme.colorScheme.surface
+          ],
           begin: Alignment.topCenter,
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+        border:
+            Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.2)),
       ),
       child: Column(
         children: [
           Text(
             'المبلغ الإجمالي',
             style: theme.textTheme.titleSmall?.copyWith(
-              color: AppColors.textSecondary,
+              color: theme.colorScheme.onSurface.withOpacity(0.6),
             ),
           ),
           const SizedBox(height: 8),
@@ -278,7 +282,7 @@ class PdfPreviewPage extends StatelessWidget {
             currencyFormat.format(invoice.totalAmount),
             style: theme.textTheme.headlineMedium?.copyWith(
               fontWeight: FontWeight.w800,
-              color: AppColors.primary,
+              color: theme.colorScheme.primary,
             ),
           ),
         ],
@@ -293,14 +297,14 @@ class PdfPreviewPage extends StatelessWidget {
           Text(
             'شكراً لاستخدامكم Helper Today',
             style: theme.textTheme.bodySmall?.copyWith(
-              color: AppColors.textDisabled,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             'تم إنشاء هذه الفاتورة تلقائياً',
             style: theme.textTheme.labelSmall?.copyWith(
-              color: AppColors.textDisabled,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -309,16 +313,17 @@ class PdfPreviewPage extends StatelessWidget {
   }
 
   Widget _buildBottomActions(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
-        color: AppColors.cardSurface,
+        color: colorScheme.surfaceContainerHighest,
         borderRadius: const BorderRadius.vertical(
           top: Radius.circular(AppSpacing.radiusXl),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: colorScheme.shadow,
             blurRadius: 10,
             offset: const Offset(0, -4),
           ),
@@ -330,7 +335,8 @@ class PdfPreviewPage extends StatelessWidget {
             Expanded(
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.primary,
+                  backgroundColor: colorScheme.primary,
+                  foregroundColor: colorScheme.onPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                   ),
@@ -345,17 +351,18 @@ class PdfPreviewPage extends StatelessWidget {
             Expanded(
               child: OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.primary),
+                  side: BorderSide(color: colorScheme.primary),
+                  foregroundColor: colorScheme.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
                 onPressed: () => _printInvoice(),
-                icon: const Icon(Icons.print, color: AppColors.primary),
-                label: const Text(
+                icon: Icon(Icons.print, color: colorScheme.primary),
+                label: Text(
                   'طباعة',
-                  style: TextStyle(color: AppColors.primary),
+                  style: TextStyle(color: colorScheme.primary),
                 ),
               ),
             ),

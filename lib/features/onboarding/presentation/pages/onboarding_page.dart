@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/settings/domain/repositories/settings_repository.dart';
 
@@ -27,22 +26,22 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final theme = Theme.of(context);
     final pages = [
       _OnboardingPageData(
-        illustration: _buildIllustration1(),
+        illustration: _buildIllustration1(theme),
         title: 'مرحباً بك في Helper Today',
         description: 'تطبيقك الذكي لإدارة المصاريف والطلبات بكفاءة',
-        color: AppColors.primary,
+        color: theme.colorScheme.primary,
       ),
       _OnboardingPageData(
-        illustration: _buildIllustration2(),
+        illustration: _buildIllustration2(theme),
         title: 'إدارة ذكية للمصاريف',
         description: 'تتبع طلباتك، واقرأ رسائل البنك، وأنشئ فواتير احترافية',
-        color: AppColors.secondary,
+        color: theme.colorScheme.secondary,
       ),
       _OnboardingPageData(
-        illustration: _buildIllustration3(),
+        illustration: _buildIllustration3(theme),
         title: 'ابدأ رحلتك الآن',
         description: 'حدد خطتك واستمتع بتجربة مالية منظمة',
-        color: AppColors.primary,
+        color: theme.colorScheme.primary,
       ),
     ];
 
@@ -59,7 +58,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   icon: const Icon(Icons.skip_next),
                   label: const Text('تخطي'),
                   style: TextButton.styleFrom(
-                    foregroundColor: AppColors.textSecondary,
+                    foregroundColor: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -89,8 +88,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         height: 8,
                         decoration: BoxDecoration(
                           color: _currentPage == index
-                              ? AppColors.primary
-                              : AppColors.primary.withValues(alpha: 0.2),
+                              ? theme.colorScheme.primary
+                              : theme.colorScheme.primary.withAlpha(0x33),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -102,8 +101,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     height: 56,
                     child: FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
+                        backgroundColor: theme.colorScheme.primary,
+                        foregroundColor: theme.colorScheme.onPrimary,
                         shape: RoundedRectangleBorder(
                           borderRadius:
                               BorderRadius.circular(AppSpacing.radiusLg),
@@ -124,7 +123,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             ? 'التالي'
                             : 'ابدأ الآن',
                         style: theme.textTheme.titleMedium?.copyWith(
-                          color: Colors.white,
+                          color: theme.colorScheme.onPrimary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -139,62 +138,71 @@ class _OnboardingPageState extends State<OnboardingPage> {
     );
   }
 
-  Widget _buildIllustration1() {
+  Widget _buildIllustration1(ThemeData theme) {
     return Container(
       width: 200,
       height: 200,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.primaryLight, AppColors.primary],
+        gradient: LinearGradient(
+          colors: [
+            theme.colorScheme.primaryContainer,
+            theme.colorScheme.primary
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
       ),
-      child: const Icon(
+      child: Icon(
         Icons.assistant_rounded,
         size: 100,
-        color: Colors.white,
+        color: theme.colorScheme.onPrimary,
       ),
     );
   }
 
-  Widget _buildIllustration2() {
+  Widget _buildIllustration2(ThemeData theme) {
     return Container(
       width: 200,
       height: 200,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.secondaryLight, AppColors.secondary],
+        gradient: LinearGradient(
+          colors: [
+            theme.colorScheme.secondaryContainer,
+            theme.colorScheme.secondary
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
       ),
-      child: const Icon(
+      child: Icon(
         Icons.auto_awesome_rounded,
         size: 100,
-        color: Colors.white,
+        color: theme.colorScheme.onSecondary,
       ),
     );
   }
 
-  Widget _buildIllustration3() {
+  Widget _buildIllustration3(ThemeData theme) {
     return Container(
       width: 200,
       height: 200,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.success, AppColors.primary],
+        gradient: LinearGradient(
+          colors: [
+            theme.colorScheme.tertiaryContainer,
+            theme.colorScheme.primary
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
       ),
-      child: const Icon(
+      child: Icon(
         Icons.rocket_launch_rounded,
         size: 100,
-        color: Colors.white,
+        color: theme.colorScheme.onPrimary,
       ),
     );
   }
@@ -248,7 +256,7 @@ class _OnboardingContent extends StatelessWidget {
             data.title,
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: theme.colorScheme.onSurface,
             ),
             textAlign: TextAlign.center,
           ),
@@ -256,7 +264,7 @@ class _OnboardingContent extends StatelessWidget {
           Text(
             data.description,
             style: theme.textTheme.bodyLarge?.copyWith(
-              color: AppColors.textSecondary,
+              color: theme.colorScheme.onSurfaceVariant,
               height: 1.5,
             ),
             textAlign: TextAlign.center,

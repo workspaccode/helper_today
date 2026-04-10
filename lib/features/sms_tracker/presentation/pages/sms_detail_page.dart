@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/sms_tracker/domain/entities/sms_record_entity.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_bloc.dart';
@@ -27,7 +26,7 @@ class SmsDetailPage extends StatelessWidget {
           'تفاصيل الرسالة',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -37,7 +36,7 @@ class SmsDetailPage extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.delete_outline, color: AppColors.error),
+            icon: Icon(Icons.delete_outline, color: theme.colorScheme.error),
             onPressed: () => _showDeleteConfirmation(context),
           ),
         ],
@@ -74,6 +73,7 @@ class SmsDetailPage extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context, SmsRecordEntity record) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.base),
@@ -88,14 +88,14 @@ class SmsDetailPage extends StatelessWidget {
                     vertical: AppSpacing.xxs,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.1),
+                    color: colorScheme.primaryContainer.withValues(alpha: 0.3),
                     borderRadius:
                         BorderRadius.circular(AppSpacing.radiusCircle),
                   ),
                   child: Text(
                     record.bankName ?? 'بنك',
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.primary,
+                          color: colorScheme.primary,
                           fontWeight: FontWeight.bold,
                         ),
                   ),
@@ -105,8 +105,7 @@ class SmsDetailPage extends StatelessWidget {
                   Chip(
                     avatar: const Icon(Icons.link, size: 16),
                     label: const Text('مربوط بطلب'),
-                    backgroundColor:
-                        AppColors.statusPaid.withValues(alpha: 0.2),
+                    backgroundColor: colorScheme.primary.withValues(alpha: 0.2),
                     side: BorderSide.none,
                   ),
               ],
@@ -120,7 +119,7 @@ class SmsDetailPage extends StatelessWidget {
             Text(
               'التاريخ: ${_formatDate(record.receivedAt)}',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: colorScheme.onSurfaceVariant,
                   ),
             ),
           ],
@@ -130,8 +129,9 @@ class SmsDetailPage extends StatelessWidget {
   }
 
   Widget _buildAmountCard(BuildContext context, SmsRecordEntity record) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Card(
-      color: AppColors.primary.withValues(alpha: 0.05),
+      color: colorScheme.primaryContainer.withValues(alpha: 0.2),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
@@ -139,7 +139,7 @@ class SmsDetailPage extends StatelessWidget {
             Text(
               'المبلغ المستخرج',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: colorScheme.onSurfaceVariant,
                   ),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -148,7 +148,7 @@ class SmsDetailPage extends StatelessWidget {
                   ? 'ر.س ${record.amount!.toStringAsFixed(2)}'
                   : 'غير محدد',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: AppColors.primary,
+                    color: colorScheme.primary,
                     fontWeight: FontWeight.bold,
                   ),
             ),
@@ -166,6 +166,7 @@ class SmsDetailPage extends StatelessWidget {
   }
 
   Widget _buildDetailsCard(BuildContext context, SmsRecordEntity record) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.base),
@@ -183,7 +184,7 @@ class SmsDetailPage extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(AppSpacing.base),
               decoration: BoxDecoration(
-                color: AppColors.surface,
+                color: colorScheme.surface,
                 borderRadius: BorderRadius.circular(AppSpacing.sm),
               ),
               child: Text(
@@ -196,25 +197,26 @@ class SmsDetailPage extends StatelessWidget {
             const SizedBox(height: AppSpacing.base),
             const Divider(),
             const SizedBox(height: AppSpacing.sm),
-            _buildDetailRow('حالة التحليل:', record.parseStatus),
-            _buildDetailRow('معرف الرسالة:', '#${record.id}'),
+            _buildDetailRow(context, 'حالة التحليل:', record.parseStatus),
+            _buildDetailRow(context, 'معرف الرسالة:', '#${record.id}'),
             if (record.matchedOrderId != null)
               _buildDetailRow(
-                  'معرف الطلب المرتبط:', '#${record.matchedOrderId}'),
+                  context, 'معرف الطلب المرتبط:', '#${record.matchedOrderId}'),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildDetailRow(String label, String value) {
+  Widget _buildDetailRow(BuildContext context, String label, String value) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: Row(
         children: [
           Text(
             label,
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: colorScheme.onSurfaceVariant),
           ),
           const SizedBox(width: AppSpacing.sm),
           Text(

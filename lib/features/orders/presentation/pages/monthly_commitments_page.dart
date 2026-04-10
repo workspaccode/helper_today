@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
@@ -37,7 +36,7 @@ class _MonthlyCommitmentsPageState extends State<MonthlyCommitmentsPage> {
           'الالتزامات الشهرية',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -91,7 +90,7 @@ class _MonthlyCommitmentsPageState extends State<MonthlyCommitmentsPage> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/orders/new'),
-        backgroundColor: AppColors.primary,
+        backgroundColor: theme.colorScheme.primary,
         icon: const Icon(Icons.add),
         label: const Text('إضافة التزام'),
       ),
@@ -99,14 +98,15 @@ class _MonthlyCommitmentsPageState extends State<MonthlyCommitmentsPage> {
   }
 
   Widget _buildSummaryCard(double total) {
+    final theme = Theme.of(context);
     final currency = NumberFormat.currency(symbol: 'ر.س ', decimalDigits: 2);
 
     return Container(
       margin: const EdgeInsets.all(AppSpacing.base),
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.primary, AppColors.primaryDark],
+        gradient: LinearGradient(
+          colors: [theme.colorScheme.primary, theme.colorScheme.primary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -117,9 +117,9 @@ class _MonthlyCommitmentsPageState extends State<MonthlyCommitmentsPage> {
         children: [
           Text(
             'إجمالي الالتزامات الشهرية',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.white70,
-                ),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: Colors.white70,
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
@@ -135,6 +135,7 @@ class _MonthlyCommitmentsPageState extends State<MonthlyCommitmentsPage> {
   }
 
   Widget _buildEmptyState() {
+    final theme = Theme.of(context);
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -142,29 +143,29 @@ class _MonthlyCommitmentsPageState extends State<MonthlyCommitmentsPage> {
           Container(
             padding: const EdgeInsets.all(AppSpacing.xl),
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.1),
+              color: theme.colorScheme.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.calendar_month_outlined,
               size: 64,
-              color: AppColors.primary,
+              color: theme.colorScheme.primary,
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
           Text(
             'لا توجد التزامات شهرية',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: theme.colorScheme.onSurface,
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'أضف الإيجار، الكهرباء، والديون',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurface.withOpacity(0.6),
+            ),
           ),
         ],
       ),
@@ -185,14 +186,14 @@ class _CommitmentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final icon = _getCategoryIcon(order.category?.name ?? '');
-    final color = _getCategoryColor(order.category?.name ?? '');
+    final color = _getCategoryColor(context, order.category?.name ?? '');
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.base),
       decoration: BoxDecoration(
-        color: AppColors.cardSurface,
+        color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(color: theme.dividerColor),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
@@ -218,7 +219,7 @@ class _CommitmentCard extends StatelessWidget {
                       order.title,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: theme.colorScheme.onSurface,
                       ),
                     ),
                     if (order.notes != null) ...[
@@ -226,7 +227,7 @@ class _CommitmentCard extends StatelessWidget {
                       Text(
                         order.notes!,
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: theme.colorScheme.onSurface.withOpacity(0.6),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -266,14 +267,15 @@ class _CommitmentCard extends StatelessWidget {
     };
   }
 
-  Color _getCategoryColor(String category) {
+  Color _getCategoryColor(BuildContext context, String category) {
+    final theme = Theme.of(context);
     return switch (category.toLowerCase()) {
-      'rent' || 'الإيجار' => AppColors.primary,
-      'utilities' || 'كهرباء' => AppColors.secondary,
-      'family' || 'أهل' => AppColors.info,
-      'debt' || 'دين' => AppColors.statusOverdue,
-      'internet' || 'نت' => AppColors.success,
-      _ => AppColors.primary,
+      'rent' || 'الإيجار' => theme.colorScheme.primary,
+      'utilities' || 'كهرباء' => theme.colorScheme.secondary,
+      'family' || 'أهل' => theme.colorScheme.tertiary,
+      'debt' || 'دين' => theme.colorScheme.error,
+      'internet' || 'نت' => Colors.purple,
+      _ => theme.colorScheme.primary,
     };
   }
 }
@@ -285,11 +287,12 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final (label, color) = switch (status) {
-      OrderStatus.paid => ('مدفوع', AppColors.statusPaid),
-      OrderStatus.pending => ('معلق', AppColors.statusPending),
-      OrderStatus.overdue => ('متأخر', AppColors.statusOverdue),
-      OrderStatus.cancelled => ('ملغي', AppColors.statusCancelled),
+      OrderStatus.paid => ('مدفوع', theme.colorScheme.tertiary),
+      OrderStatus.pending => ('معلق', theme.colorScheme.secondary),
+      OrderStatus.overdue => ('متأخر', theme.colorScheme.error),
+      OrderStatus.cancelled => ('ملغي', theme.colorScheme.outline),
     };
 
     return Container(

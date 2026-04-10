@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_filter.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_bloc.dart';
@@ -22,7 +21,7 @@ class SmsInboxPage extends StatelessWidget {
           'رسائل البنك',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -46,7 +45,7 @@ class SmsInboxPage extends StatelessWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.error!),
-                backgroundColor: AppColors.error,
+                backgroundColor: Theme.of(context).colorScheme.error,
               ),
             );
           }
@@ -90,14 +89,15 @@ class SmsInboxPage extends StatelessWidget {
   }
 
   Widget _buildPermissionRequest(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
+          Icon(
             Icons.sms_failed_outlined,
             size: 64,
-            color: AppColors.textSecondary,
+            color: colorScheme.onSurfaceVariant,
           ),
           const SizedBox(height: AppSpacing.base),
           Text(
@@ -108,7 +108,7 @@ class SmsInboxPage extends StatelessWidget {
           Text(
             'لقراءة رسائل البنوك التلقائية',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: colorScheme.onSurfaceVariant,
                 ),
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -126,14 +126,15 @@ class SmsInboxPage extends StatelessWidget {
   }
 
   Widget _buildEmpty(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
+          Icon(
             Icons.mark_email_read_outlined,
             size: 64,
-            color: AppColors.textSecondary,
+            color: colorScheme.onSurfaceVariant,
           ),
           const SizedBox(height: AppSpacing.base),
           Text(
@@ -144,7 +145,7 @@ class SmsInboxPage extends StatelessWidget {
           Text(
             'اضغط sync لمزامنة رسائل البنك',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: colorScheme.onSurfaceVariant,
                 ),
           ),
         ],
@@ -153,6 +154,7 @@ class SmsInboxPage extends StatelessWidget {
   }
 
   Widget _buildFilterChips(BuildContext context, SmsTrackerState state) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.base,
@@ -179,7 +181,7 @@ class SmsInboxPage extends StatelessWidget {
               onSelected: (_) => context.read<SmsTrackerBloc>().add(
                     const SmsFilterChanged(SmsFilter.unlinked),
                   ),
-              accentColor: AppColors.statusPending,
+              accentColor: colorScheme.secondary,
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -191,7 +193,7 @@ class SmsInboxPage extends StatelessWidget {
               onSelected: (_) => context.read<SmsTrackerBloc>().add(
                     const SmsFilterChanged(SmsFilter.linked),
                   ),
-              accentColor: AppColors.statusPaid,
+              accentColor: colorScheme.primary,
             ),
           ),
         ],
@@ -217,7 +219,8 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = accentColor ?? AppColors.primary;
+    final colorScheme = Theme.of(context).colorScheme;
+    final color = accentColor ?? colorScheme.primary;
     final theme = Theme.of(context);
 
     return InkWell(
@@ -229,11 +232,12 @@ class _FilterChip extends StatelessWidget {
           horizontal: AppSpacing.base,
         ),
         decoration: BoxDecoration(
-          color:
-              selected ? color.withValues(alpha: 0.1) : AppColors.cardSurface,
+          color: selected
+              ? color.withValues(alpha: 0.1)
+              : colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           border: Border.all(
-            color: selected ? color : AppColors.divider,
+            color: selected ? color : colorScheme.outline,
             width: selected ? 2 : 1,
           ),
         ),
@@ -243,13 +247,13 @@ class _FilterChip extends StatelessWidget {
               count.toString(),
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: selected ? color : AppColors.textPrimary,
+                color: selected ? color : colorScheme.onSurface,
               ),
             ),
             Text(
               label,
               style: theme.textTheme.bodySmall?.copyWith(
-                color: selected ? color : AppColors.textSecondary,
+                color: selected ? color : colorScheme.onSurfaceVariant,
               ),
             ),
           ],
@@ -270,6 +274,7 @@ class _SmsRecordCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Card(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: InkWell(
@@ -288,24 +293,25 @@ class _SmsRecordCard extends StatelessWidget {
                       vertical: AppSpacing.xxs,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.1),
+                      color:
+                          colorScheme.primaryContainer.withValues(alpha: 0.3),
                       borderRadius:
                           BorderRadius.circular(AppSpacing.radiusCircle),
                     ),
                     child: Text(
                       record.bankName ?? 'بنك',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: AppColors.primary,
+                            color: colorScheme.primary,
                             fontWeight: FontWeight.bold,
                           ),
                     ),
                   ),
                   const Spacer(),
                   if (record.isLinked)
-                    const Icon(
+                    Icon(
                       Icons.link,
                       size: 16,
-                      color: AppColors.statusPaid,
+                      color: colorScheme.primary,
                     ),
                 ],
               ),
@@ -314,7 +320,7 @@ class _SmsRecordCard extends StatelessWidget {
                 Text(
                   'ر.س ${record.amount!.toStringAsFixed(2)}',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: AppColors.primary,
+                        color: colorScheme.primary,
                         fontWeight: FontWeight.bold,
                       ),
                 ),
@@ -324,14 +330,14 @@ class _SmsRecordCard extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: colorScheme.onSurfaceVariant,
                     ),
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
                 _formatDate(record.receivedAt),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.textDisabled,
+                      color: colorScheme.onSurfaceVariant,
                     ),
               ),
             ],

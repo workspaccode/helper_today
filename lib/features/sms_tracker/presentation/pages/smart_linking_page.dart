@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
@@ -43,7 +42,7 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
           'الربط الذكي',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -60,8 +59,8 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base),
             child: Row(
               children: [
-                const Icon(Icons.auto_awesome,
-                    color: AppColors.secondary, size: 20),
+                Icon(Icons.auto_awesome,
+                    color: theme.colorScheme.secondary, size: 20),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
                   'اقتراحات الربط',
@@ -114,13 +113,13 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
             Container(
               padding: const EdgeInsets.all(AppSpacing.base),
               decoration: BoxDecoration(
-                color: AppColors.cardSurface,
+                color: theme.colorScheme.surface,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(AppSpacing.radiusXl),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
+                    color: theme.colorScheme.shadow.withValues(alpha: 0.1),
                     blurRadius: 10,
                     offset: const Offset(0, -5),
                   ),
@@ -132,7 +131,7 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
                   height: 56,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: theme.colorScheme.primary,
                       shape: RoundedRectangleBorder(
                         borderRadius:
                             BorderRadius.circular(AppSpacing.radiusLg),
@@ -154,20 +153,22 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
   }
 
   Widget _buildSmsCard(NumberFormat currency) {
+    final theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.all(AppSpacing.base),
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.info.withValues(alpha: 0.2),
-            AppColors.info.withValues(alpha: 0.05)
+            theme.colorScheme.tertiary.withValues(alpha: 0.2),
+            theme.colorScheme.tertiary.withValues(alpha: 0.05)
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.info.withValues(alpha: 0.3)),
+        border: Border.all(
+            color: theme.colorScheme.tertiary.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,10 +178,11 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
               Container(
                 padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
-                  color: AppColors.info.withValues(alpha: 0.1),
+                  color: theme.colorScheme.tertiary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                 ),
-                child: const Icon(Icons.sms, color: AppColors.info, size: 20),
+                child: Icon(Icons.sms,
+                    color: theme.colorScheme.tertiary, size: 20),
               ),
               const SizedBox(width: AppSpacing.base),
               Expanded(
@@ -195,8 +197,8 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
                       DateFormat.yMMMd()
                           .add_jm()
                           .format(widget.smsRecord.receivedAt),
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
+                      style: TextStyle(
+                        color: theme.colorScheme.onSurface.withOpacity(0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -212,19 +214,19 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'المبلغ المستلم',
                     style: TextStyle(
-                      color: AppColors.textSecondary,
+                      color: theme.colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
                   ),
                   Text(
                     currency.format(widget.smsRecord.amount ?? 0),
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.info,
-                        ),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: theme.colorScheme.secondary,
+                    ),
                   ),
                 ],
               ),
@@ -235,13 +237,13 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
                     vertical: AppSpacing.sm,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.cardSurface,
+                    color: theme.colorScheme.surface,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                   ),
                   child: Text(
                     'رقم: ${widget.smsRecord.referenceNumber}',
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
+                    style: TextStyle(
+                      color: theme.colorScheme.onSurface.withOpacity(0.6),
                       fontSize: 12,
                     ),
                   ),
@@ -254,23 +256,25 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
   }
 
   Widget _buildEmptyState() {
+    final theme = Theme.of(context);
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.search_off, size: 64, color: AppColors.textDisabled),
+          Icon(Icons.search_off,
+              size: 64, color: theme.colorScheme.onSurface.withOpacity(0.38)),
           const SizedBox(height: AppSpacing.base),
           Text(
             'لا توجد طلبات مطابقة',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: theme.colorScheme.onSurface.withOpacity(0.6),
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'أضف طلباً جديداً أو تحقق من المبلغ',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textDisabled,
+                  color: theme.colorScheme.onSurface.withOpacity(0.38),
                 ),
           ),
         ],
@@ -295,10 +299,11 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
 
   void _linkOrder() {
     if (_selectedOrder != null) {
+      final theme = Theme.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('تم ربط الرسالة بالطلب: ${_selectedOrder!.title}'),
-          backgroundColor: AppColors.success,
+          backgroundColor: theme.colorScheme.tertiaryContainer,
         ),
       );
       context.pop();
@@ -330,11 +335,11 @@ class _OrderSuggestionCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AppSpacing.base),
       decoration: BoxDecoration(
         color: isSelected
-            ? AppColors.primary.withValues(alpha: 0.1)
-            : AppColors.cardSurface,
+            ? theme.colorScheme.primary.withValues(alpha: 0.1)
+            : theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         border: Border.all(
-          color: isSelected ? AppColors.primary : AppColors.divider,
+          color: isSelected ? theme.colorScheme.primary : theme.dividerColor,
           width: isSelected ? 2 : 1,
         ),
       ),
@@ -350,17 +355,17 @@ class _OrderSuggestionCard extends StatelessWidget {
                 height: 48,
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? AppColors.primary
-                      : AppColors.primary.withValues(alpha: 0.1),
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Center(
                   child: isSelected
-                      ? const Icon(Icons.check, color: Colors.white)
+                      ? Icon(Icons.check, color: theme.colorScheme.onPrimary)
                       : Text(
                           '${matchPercent.toInt()}%',
-                          style: const TextStyle(
-                            color: AppColors.primary,
+                          style: TextStyle(
+                            color: theme.colorScheme.primary,
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
                           ),
@@ -383,7 +388,7 @@ class _OrderSuggestionCard extends StatelessWidget {
                       Text(
                         order.notes!,
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: theme.colorScheme.onSurface.withOpacity(0.6),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -393,7 +398,7 @@ class _OrderSuggestionCard extends StatelessWidget {
                     Text(
                       currency.format(order.amount),
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: AppColors.primary,
+                        color: theme.colorScheme.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

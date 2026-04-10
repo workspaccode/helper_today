@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/domain/usecases/create_order.dart';
@@ -58,7 +57,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
           isEditing ? 'تعديل الطلب' : 'طلب جديد',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -123,16 +122,16 @@ class _OrderFormPageState extends State<OrderFormPage> {
                         vertical: 16,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.cardSurface,
+                        color: theme.colorScheme.surface,
                         borderRadius:
                             BorderRadius.circular(AppSpacing.radiusLg),
-                        border: Border.all(color: AppColors.divider),
+                        border: Border.all(color: theme.dividerColor),
                       ),
                       child: Text(
                         'ر.س',
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
+                          color: theme.colorScheme.primary,
                         ),
                       ),
                     ),
@@ -157,19 +156,19 @@ class _OrderFormPageState extends State<OrderFormPage> {
                     padding: const EdgeInsets.all(AppSpacing.base),
                     margin: const EdgeInsets.only(bottom: AppSpacing.base),
                     decoration: BoxDecoration(
-                      color: AppColors.error.withValues(alpha: 0.1),
+                      color: theme.colorScheme.error.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline,
-                            color: AppColors.error, size: 20),
+                        Icon(Icons.error_outline,
+                            color: theme.colorScheme.error, size: 20),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Text(
                             state.errorMessage!,
-                            style: const TextStyle(
-                              color: AppColors.error,
+                            style: TextStyle(
+                              color: theme.colorScheme.error,
                               fontSize: 14,
                             ),
                           ),
@@ -181,7 +180,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
                   height: 56,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: theme.colorScheme.primary,
                       shape: RoundedRectangleBorder(
                         borderRadius:
                             BorderRadius.circular(AppSpacing.radiusLg),
@@ -190,12 +189,12 @@ class _OrderFormPageState extends State<OrderFormPage> {
                     onPressed:
                         state.isSubmitting ? null : () => _submit(context),
                     child: state.isSubmitting
-                        ? const SizedBox(
+                        ? SizedBox(
                             height: 24,
                             width: 24,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: theme.colorScheme.onPrimary,
                             ),
                           )
                         : Text(
@@ -213,17 +212,17 @@ class _OrderFormPageState extends State<OrderFormPage> {
                     height: 56,
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: AppColors.error),
+                        side: BorderSide(color: theme.colorScheme.error),
                         shape: RoundedRectangleBorder(
                           borderRadius:
                               BorderRadius.circular(AppSpacing.radiusLg),
                         ),
                       ),
                       onPressed: () => _showDeleteConfirmation(context),
-                      child: const Text(
+                      child: Text(
                         'حذف الطلب',
                         style: TextStyle(
-                          color: AppColors.error,
+                          color: theme.colorScheme.error,
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
@@ -239,17 +238,22 @@ class _OrderFormPageState extends State<OrderFormPage> {
   }
 
   Widget _buildSectionTitle(String title, IconData icon) {
+    final theme = Theme.of(context);
     return Row(
       children: [
-        Icon(icon, size: 20, color: AppColors.primary),
+        Icon(icon, size: 20, color: theme.colorScheme.primary),
         const SizedBox(width: AppSpacing.sm),
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-          ),
+        Builder(
+          builder: (context) {
+            return Text(
+              title,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            );
+          },
         ),
       ],
     );
@@ -272,24 +276,25 @@ class _OrderFormPageState extends State<OrderFormPage> {
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
-        prefixIcon: Icon(icon, color: AppColors.primary),
+        prefixIcon: Icon(icon, color: Theme.of(context).colorScheme.primary),
         filled: true,
-        fillColor: AppColors.cardSurface,
+        fillColor: Theme.of(context).colorScheme.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          borderSide: const BorderSide(color: AppColors.divider),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderSide: BorderSide(
+              color: Theme.of(context).colorScheme.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          borderSide: const BorderSide(color: AppColors.error),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.base,
@@ -302,12 +307,14 @@ class _OrderFormPageState extends State<OrderFormPage> {
   }
 
   Widget _buildCategorySelector(BuildContext context, OrderFormState state) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final categories = [
-      ('سكن', Icons.home, Colors.blue),
-      ('مواصلات', Icons.directions_car, Colors.orange),
-      ('مستلزمات', Icons.shopping_cart, Colors.green),
-      ('فواتير', Icons.receipt, Colors.purple),
-      ('أخرى', Icons.more_horiz, Colors.grey),
+      ('سكن', Icons.home, colorScheme.primary),
+      ('مواصلات', Icons.directions_car, colorScheme.secondary),
+      ('مستلزمات', Icons.shopping_cart, colorScheme.tertiary),
+      ('فواتير', Icons.receipt, colorScheme.primaryContainer),
+      ('أخرى', Icons.more_horiz, colorScheme.outline),
     ];
 
     return Wrap(
@@ -322,7 +329,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
               Icon(
                 cat.$2,
                 size: 18,
-                color: isSelected ? Colors.white : cat.$3,
+                color: isSelected ? colorScheme.onPrimary : cat.$3,
               ),
               const SizedBox(width: 4),
               Text(cat.$1),
@@ -335,16 +342,19 @@ class _OrderFormPageState extends State<OrderFormPage> {
               context.read<OrderFormCubit>().setCategory(cat.$1.hashCode);
             }
           },
-          selectedColor: AppColors.primary,
+          selectedColor: theme.colorScheme.primary,
           labelStyle: TextStyle(
-            color: isSelected ? Colors.white : AppColors.textPrimary,
+            color: isSelected
+                ? theme.colorScheme.onPrimary
+                : theme.colorScheme.onSurface,
             fontWeight: FontWeight.w500,
           ),
-          backgroundColor: AppColors.cardSurface,
+          backgroundColor: theme.colorScheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
             side: BorderSide(
-              color: isSelected ? AppColors.primary : AppColors.divider,
+              color:
+                  isSelected ? theme.colorScheme.primary : theme.dividerColor,
             ),
           ),
         );
@@ -364,20 +374,21 @@ class _OrderFormPageState extends State<OrderFormPage> {
           vertical: AppSpacing.lg,
         ),
         decoration: BoxDecoration(
-          color: AppColors.cardSurface,
+          color: theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           border: Border.all(
             color: state.dueDate == null
-                ? AppColors.error.withValues(alpha: 0.5)
-                : AppColors.divider,
+                ? theme.colorScheme.error.withValues(alpha: 0.5)
+                : theme.dividerColor,
           ),
         ),
         child: Row(
           children: [
             Icon(
               Icons.calendar_today,
-              color:
-                  state.dueDate == null ? AppColors.error : AppColors.primary,
+              color: state.dueDate == null
+                  ? theme.colorScheme.error
+                  : theme.colorScheme.primary,
             ),
             const SizedBox(width: AppSpacing.base),
             Expanded(
@@ -387,7 +398,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
                   Text(
                     'تاريخ الاستحقاق *',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: theme.colorScheme.onSurface.withOpacity(0.6),
                     ),
                   ),
                   Text(
@@ -398,16 +409,16 @@ class _OrderFormPageState extends State<OrderFormPage> {
                     style: theme.textTheme.bodyLarge?.copyWith(
                       fontWeight: FontWeight.w500,
                       color: state.dueDate == null
-                          ? AppColors.error
-                          : AppColors.textPrimary,
+                          ? theme.colorScheme.error
+                          : theme.colorScheme.onSurface,
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(
+            Icon(
               Icons.chevron_right,
-              color: AppColors.textSecondary,
+              color: theme.colorScheme.onSurface.withOpacity(0.6),
             ),
           ],
         ),
@@ -416,6 +427,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
   }
 
   void _showDeleteConfirmation(BuildContext context) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -427,7 +439,8 @@ class _OrderFormPageState extends State<OrderFormPage> {
             child: const Text('إلغاء'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+            style: FilledButton.styleFrom(
+                backgroundColor: theme.colorScheme.error),
             onPressed: () {
               // TODO: Implement delete
               context.pop();

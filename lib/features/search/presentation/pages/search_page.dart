@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 
 class SearchPage extends StatefulWidget {
@@ -22,7 +21,7 @@ class _SearchPageState extends State<SearchPage> {
 
   @override
   Widget build(BuildContext context) {
-    //final theme = Theme.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -32,14 +31,13 @@ class _SearchPageState extends State<SearchPage> {
           autofocus: true,
           decoration: InputDecoration(
             hintText: 'ابحث في الطلبات والفواتير...',
-            hintStyle: const TextStyle(color: AppColors.textSecondary),
+            hintStyle: TextStyle(color: colorScheme.onSurfaceVariant),
             border: InputBorder.none,
-            prefixIcon:
-                const Icon(Icons.search, color: AppColors.textSecondary),
+            prefixIcon: Icon(Icons.search, color: colorScheme.onSurfaceVariant),
             suffixIcon: _searchQuery.isNotEmpty
                 ? IconButton(
                     icon:
-                        const Icon(Icons.clear, color: AppColors.textSecondary),
+                        Icon(Icons.clear, color: colorScheme.onSurfaceVariant),
                     onPressed: () {
                       _searchController.clear();
                       setState(() => _searchQuery = '');
@@ -47,7 +45,7 @@ class _SearchPageState extends State<SearchPage> {
                   )
                 : null,
           ),
-          style: const TextStyle(color: AppColors.textPrimary),
+          style: TextStyle(color: colorScheme.onSurface),
           onChanged: (value) => setState(() => _searchQuery = value),
         ),
         leading: IconButton(
@@ -61,6 +59,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget _buildRecentSearches() {
+    final colorScheme = Theme.of(context).colorScheme;
     final recentSearches = [
       'طلبات الشهر الحالي',
       'فواتير مدفوعة',
@@ -76,7 +75,7 @@ class _SearchPageState extends State<SearchPage> {
             'عمليات البحث الأخيرة',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: colorScheme.onSurface,
                 ),
           ),
           const SizedBox(height: AppSpacing.base),
@@ -92,18 +91,18 @@ class _SearchPageState extends State<SearchPage> {
             'تصنيفات سريعة',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: colorScheme.onSurface,
                 ),
           ),
           const SizedBox(height: AppSpacing.base),
-          const Wrap(
+          Wrap(
             spacing: AppSpacing.base,
             runSpacing: AppSpacing.base,
             children: [
-              _FilterChip(label: 'طلبات معلقة', color: AppColors.statusPending),
-              _FilterChip(label: 'طلبات مدفوعة', color: AppColors.statusPaid),
-              _FilterChip(label: 'فواتير', color: AppColors.secondary),
-              _FilterChip(label: 'رسائل بنكية', color: AppColors.info),
+              _FilterChip(label: 'طلبات معلقة', color: colorScheme.secondary),
+              _FilterChip(label: 'طلبات مدفوعة', color: colorScheme.primary),
+              _FilterChip(label: 'فواتير', color: colorScheme.secondary),
+              _FilterChip(label: 'رسائل بنكية', color: colorScheme.tertiary),
             ],
           ),
         ],
@@ -133,14 +132,15 @@ class _SearchHistoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return ListTile(
-      leading: const Icon(Icons.history, color: AppColors.textSecondary),
+      leading: Icon(Icons.history, color: colorScheme.onSurfaceVariant),
       title: Text(
         query,
-        style: const TextStyle(color: AppColors.textPrimary),
+        style: TextStyle(color: colorScheme.onSurface),
       ),
-      trailing: const Icon(Icons.arrow_forward_ios,
-          size: 16, color: AppColors.textSecondary),
+      trailing: Icon(Icons.arrow_forward_ios,
+          size: 16, color: colorScheme.onSurfaceVariant),
       onTap: onTap,
     );
   }

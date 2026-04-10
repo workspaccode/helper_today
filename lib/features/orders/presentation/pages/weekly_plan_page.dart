@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
@@ -29,12 +28,12 @@ class _WeeklyPlanPageState extends State<WeeklyPlanPage> {
 
     return Scaffold(
       appBar: AppBar(
-          elevation: 0,
+        elevation: 0,
         title: Text(
           'المخطط الأسبوعي',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -133,6 +132,7 @@ class _DaySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final currency = NumberFormat.currency(symbol: 'ر.س ', decimalDigits: 2);
     final isToday = DateUtils.isSameDay(date, DateTime.now());
 
@@ -149,15 +149,19 @@ class _DaySection extends StatelessWidget {
                   vertical: AppSpacing.xs,
                 ),
                 decoration: BoxDecoration(
-                  color: isToday ? AppColors.primary : AppColors.cardSurface,
+                  color: isToday
+                      ? colorScheme.primary
+                      : colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                  border: isToday ? null : Border.all(color: AppColors.divider),
+                  border:
+                      isToday ? null : Border.all(color: theme.dividerColor),
                 ),
                 child: Text(
                   dayName,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: isToday ? Colors.white : AppColors.textPrimary,
+                    color:
+                        isToday ? colorScheme.onPrimary : colorScheme.onSurface,
                   ),
                 ),
               ),
@@ -165,7 +169,7 @@ class _DaySection extends StatelessWidget {
               Text(
                 DateFormat('d MMMM').format(date),
                 style: theme.textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: colorScheme.onSurfaceVariant,
                 ),
               ),
               const Spacer(),
@@ -174,7 +178,7 @@ class _DaySection extends StatelessWidget {
                   currency.format(total),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: AppColors.primary,
+                    color: colorScheme.primary,
                   ),
                 ),
             ],
@@ -184,23 +188,24 @@ class _DaySection extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(AppSpacing.base),
               decoration: BoxDecoration(
-                color: AppColors.cardSurface.withValues(alpha: 0.5),
+                color:
+                    colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                border:
-                    Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+                border: Border.all(
+                    color: theme.dividerColor.withValues(alpha: 0.5)),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.check_circle_outline,
-                    color: AppColors.textDisabled,
+                    color: colorScheme.onSurfaceVariant,
                     size: 20,
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Text(
                     'لا توجد مشتريات',
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -222,14 +227,15 @@ class _PlanItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final currency = NumberFormat.currency(symbol: 'ر.س ', decimalDigits: 2);
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.cardSurface,
+        color: colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(color: theme.dividerColor),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
@@ -241,13 +247,12 @@ class _PlanItem extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
-                  color: _getCategoryColor(order.category?.name ?? '')
-                      .withValues(alpha: 0.1),
+                  color: colorScheme.primaryContainer.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                 ),
                 child: Icon(
                   _getCategoryIcon(order.category?.name ?? ''),
-                  color: _getCategoryColor(order.category?.name ?? ''),
+                  color: colorScheme.primary,
                   size: 20,
                 ),
               ),
@@ -260,7 +265,7 @@ class _PlanItem extends StatelessWidget {
                       order.title,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w500,
-                        color: AppColors.textPrimary,
+                        color: colorScheme.onSurface,
                       ),
                     ),
                     if (order.notes != null) ...[
@@ -268,7 +273,7 @@ class _PlanItem extends StatelessWidget {
                       Text(
                         order.notes!,
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -281,7 +286,7 @@ class _PlanItem extends StatelessWidget {
                 currency.format(order.amount),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+                  color: colorScheme.primary,
                 ),
               ),
             ],
@@ -310,24 +315,5 @@ class _PlanItem extends StatelessWidget {
       return Icons.directions_car;
     }
     return Icons.shopping_bag;
-  }
-
-  Color _getCategoryColor(dynamic category) {
-    final cat = category?.toString().toLowerCase() ?? '';
-    if (cat.contains('food') || cat.contains('طعام')) {
-      return AppColors.secondary;
-    }
-    if (cat.contains('clothes') || cat.contains('ملابس')) return AppColors.info;
-    if (cat.contains('grocery') || cat.contains('بقالة')) {
-      return AppColors.success;
-    }
-    if (cat.contains('electronics') || cat.contains('إلكترونيات')) {
-      return AppColors.primary;
-    }
-    if (cat.contains('health') || cat.contains('صحة')) return Colors.purple;
-    if (cat.contains('transport') || cat.contains('مواصلات')) {
-      return Colors.blueGrey;
-    }
-    return AppColors.primary;
   }
 }

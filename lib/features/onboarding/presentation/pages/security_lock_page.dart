@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 
 class SecurityLockPage extends StatefulWidget {
@@ -34,8 +33,8 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      AppColors.primary.withValues(alpha: 0.3),
-                      AppColors.primary.withValues(alpha: 0.1)
+                      theme.colorScheme.primaryContainer.withValues(alpha: 0.5),
+                      theme.colorScheme.primaryContainer.withValues(alpha: 0.2)
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -45,7 +44,7 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
                 child: Icon(
                   _isConfirming ? Icons.lock_outline : Icons.lock_open_outlined,
                   size: 60,
-                  color: AppColors.primary,
+                  color: theme.colorScheme.primary,
                 ),
               ),
               const SizedBox(height: AppSpacing.xxl),
@@ -53,7 +52,7 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
                 _isConfirming ? 'أكد الرمز السري' : 'إنشاء قفل الأمان',
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: theme.colorScheme.onSurface,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -63,7 +62,7 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
                     ? 'أعد إدخال الرمز للتأكيد'
                     : 'أدخل رمزاً سرياً مكوناً من 4 أرقام',
                 style: theme.textTheme.bodyLarge?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -80,8 +79,8 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: index < _pin.length
-                          ? AppColors.primary
-                          : AppColors.divider,
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.outline,
                     ),
                   );
                 }),
@@ -91,7 +90,7 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
                 Text(
                   _errorMessage,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: AppColors.error,
+                    color: theme.colorScheme.error,
                   ),
                 ),
               ],
@@ -104,7 +103,7 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
                 child: Text(
                   'تخطي',
                   style: theme.textTheme.titleMedium?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -116,6 +115,7 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
   }
 
   Widget _buildKeypad() {
+    final theme = Theme.of(context);
     return Column(
       children: [
         Row(
@@ -156,7 +156,7 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
               child: IconButton(
                 onPressed: _onBackspace,
                 icon: const Icon(Icons.backspace_outlined),
-                color: AppColors.textSecondary,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ],
@@ -166,10 +166,11 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
   }
 
   Widget _buildKeyButton(String digit) {
+    final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base),
       child: Material(
-        color: AppColors.cardSurface,
+        color: theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         child: InkWell(
           onTap: () => _onDigitPressed(digit),
@@ -180,10 +181,10 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
             alignment: Alignment.center,
             child: Text(
               digit,
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
-                  ),
+              style: theme.textTheme.headlineMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                color: theme.colorScheme.onSurface,
+              ),
             ),
           ),
         ),

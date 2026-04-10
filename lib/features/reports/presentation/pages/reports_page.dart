@@ -1,7 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/features/reports/domain/entities/report_entity.dart';
 import 'package:helper_today/features/reports/presentation/cubit/report_cubit.dart';
 import 'package:helper_today/features/reports/presentation/widgets/budget_alert_widget.dart';
@@ -24,13 +23,13 @@ class _ReportsPageState extends State<ReportsPage> {
     return BlocProvider(
       create: (context) => context.read<ReportCubit>()..loadThisMonth(),
       child: Scaffold(
-          appBar: AppBar(
-              elevation: 0,
+        appBar: AppBar(
+          elevation: 0,
           title: Text(
             'التقارير',
             style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: theme.colorScheme.onSurface,
             ),
           ),
           centerTitle: true,
@@ -113,21 +112,24 @@ class _PeriodChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           color: selected
-              ? Theme.of(context).colorScheme.primary
-              : Colors.grey.shade200,
+              ? theme.colorScheme.primary
+              : theme.colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Center(
           child: Text(
             label,
             style: TextStyle(
-              color: selected ? Colors.white : Colors.black87,
+              color: selected
+                  ? theme.colorScheme.onPrimary
+                  : theme.colorScheme.onSurface,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -173,14 +175,15 @@ class _SummaryCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Row(
       children: [
         Expanded(
           child: _SummaryCard(
             title: 'المدفوع',
             value: currencyFormat.format(report.totalSpent),
-            color: Colors.green.shade100,
-            textColor: Colors.green.shade800,
+            color: theme.colorScheme.primaryContainer,
+            textColor: theme.colorScheme.primary,
           ),
         ),
         const SizedBox(width: 12),
@@ -188,8 +191,8 @@ class _SummaryCards extends StatelessWidget {
           child: _SummaryCard(
             title: 'المعلق',
             value: currencyFormat.format(report.totalPending),
-            color: Colors.orange.shade100,
-            textColor: Colors.orange.shade800,
+            color: theme.colorScheme.secondaryContainer,
+            textColor: theme.colorScheme.secondary,
           ),
         ),
       ],
@@ -236,6 +239,7 @@ class _OrdersPieChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     if (report.totalOrders == 0) {
       return const SizedBox(
         height: 200,
@@ -253,26 +257,29 @@ class _OrdersPieChart extends StatelessWidget {
             PieChartSectionData(
               value: report.paidOrders.toDouble(),
               title: '${report.paidOrders}',
-              color: Colors.green,
+              color: theme.colorScheme.primary,
               radius: 50,
-              titleStyle: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold),
+              titleStyle: TextStyle(
+                  color: theme.colorScheme.onPrimary,
+                  fontWeight: FontWeight.bold),
             ),
             PieChartSectionData(
               value: report.pendingOrders.toDouble(),
               title: '${report.pendingOrders}',
-              color: Colors.orange,
+              color: theme.colorScheme.secondary,
               radius: 50,
-              titleStyle: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold),
+              titleStyle: TextStyle(
+                  color: theme.colorScheme.onSecondary,
+                  fontWeight: FontWeight.bold),
             ),
             PieChartSectionData(
               value: report.overdueOrders.toDouble(),
               title: '${report.overdueOrders}',
-              color: Colors.red,
+              color: theme.colorScheme.error,
               radius: 50,
-              titleStyle: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold),
+              titleStyle: TextStyle(
+                  color: theme.colorScheme.onError,
+                  fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -288,11 +295,12 @@ class _ExpenseBarChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       height: 200,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey.shade100,
+        color: theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -305,7 +313,7 @@ class _ExpenseBarChart extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${report.totalOrders} طلب',
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
           ),
         ],
       ),

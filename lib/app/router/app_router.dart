@@ -41,7 +41,10 @@ class AppRouter {
     ),
     GoRoute(
       path: '/onboarding/permissions',
-      builder: (context, state) => const SmsPermissionsPage(),
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<SmsTrackerBloc>(),
+        child: const SmsPermissionsPage(),
+      ),
     ),
     GoRoute(
       path: '/onboarding/security',

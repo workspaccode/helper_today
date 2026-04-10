@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 
 class BankManagementPage extends StatelessWidget {
@@ -44,7 +43,7 @@ class BankManagementPage extends StatelessWidget {
           'إدارة البنوك',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -56,32 +55,33 @@ class BankManagementPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.base),
         children: [
-          _buildInfoCard(),
+          _buildInfoCard(context),
           const SizedBox(height: AppSpacing.lg),
           Text(
             'البنوك المدعومة',
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: theme.colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: AppSpacing.base),
           ...banks.map((bank) => _BankCard(bank: bank)),
           const SizedBox(height: AppSpacing.xl),
-          _buildTestSection(),
+          _buildTestSection(context),
         ],
       ),
     );
   }
 
-  Widget _buildInfoCard() {
+  Widget _buildInfoCard(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.info.withValues(alpha: 0.3),
-            AppColors.info.withValues(alpha: 0.1)
+            colorScheme.secondaryContainer.withValues(alpha: 0.5),
+            colorScheme.secondaryContainer.withValues(alpha: 0.2)
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -93,13 +93,13 @@ class BankManagementPage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: colorScheme.surface,
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
             ),
-            child: const Icon(Icons.account_balance, color: AppColors.info),
+            child: Icon(Icons.account_balance, color: colorScheme.secondary),
           ),
           const SizedBox(width: AppSpacing.base),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -107,13 +107,13 @@ class BankManagementPage extends StatelessWidget {
                   'مزامنة البنوك',
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: colorScheme.onSurface,
                   ),
                 ),
                 Text(
                   'قم بتفعيل البنوك لقراءة رسائلها تلقائياً',
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: colorScheme.onSurfaceVariant,
                     fontSize: 12,
                   ),
                 ),
@@ -125,29 +125,30 @@ class BankManagementPage extends StatelessWidget {
     );
   }
 
-  Widget _buildTestSection() {
+  Widget _buildTestSection(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'اختبار الربط',
           style: TextStyle(
             fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+            color: colorScheme.onSurface,
           ),
         ),
         const SizedBox(height: AppSpacing.base),
         Container(
           padding: const EdgeInsets.all(AppSpacing.base),
           decoration: BoxDecoration(
-            color: AppColors.cardSurface,
+            color: colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-            border: Border.all(color: AppColors.divider),
+            border: Border.all(color: colorScheme.outline),
           ),
           child: Column(
             children: [
               ListTile(
-                leading: const Icon(Icons.sync, color: AppColors.primary),
+                leading: Icon(Icons.sync, color: colorScheme.primary),
                 title: const Text('مزامنة الرسائل'),
                 subtitle: const Text('جلب آخر 50 رسالة'),
                 trailing: FilledButton(
@@ -157,7 +158,7 @@ class BankManagementPage extends StatelessWidget {
               ),
               const Divider(),
               ListTile(
-                leading: const Icon(Icons.verified, color: AppColors.success),
+                leading: Icon(Icons.verified, color: colorScheme.tertiary),
                 title: const Text('اختبار النمط'),
                 subtitle: const Text('التحقق من قراءة المبالغ'),
                 trailing: TextButton(
@@ -207,15 +208,16 @@ class _BankCardState extends State<_BankCard> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.base),
       decoration: BoxDecoration(
-        color: AppColors.cardSurface,
+        color: colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         border: Border.all(
           color: isActive
               ? widget.bank.color.withValues(alpha: 0.5)
-              : AppColors.divider,
+              : colorScheme.outline,
         ),
       ),
       child: Padding(
@@ -254,7 +256,7 @@ class _BankCardState extends State<_BankCard> {
                   Text(
                     widget.bank.senderId,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                   ),
                 ],

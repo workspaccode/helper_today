@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/invoices/domain/entities/invoice_entity.dart';
 import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
@@ -29,7 +28,7 @@ class _InvoicesView extends StatelessWidget {
           'الفواتير',
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         centerTitle: true,
@@ -192,8 +191,10 @@ class _InvoiceCard extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.delete_outline, color: Colors.red),
-              title: const Text('حذف', style: TextStyle(color: Colors.red)),
+              leading: Icon(Icons.delete_outline,
+                  color: Theme.of(ctx).colorScheme.error),
+              title: Text('حذف',
+                  style: TextStyle(color: Theme.of(ctx).colorScheme.error)),
               onTap: () {
                 Navigator.pop(ctx);
                 _confirmDelete(context);
@@ -221,7 +222,8 @@ class _InvoiceCard extends StatelessWidget {
               Navigator.pop(ctx);
               context.read<InvoiceCubit>().deleteInvoice(invoice.id);
             },
-            child: const Text('حذف', style: TextStyle(color: Colors.red)),
+            child: Text('حذف',
+                style: TextStyle(color: Theme.of(ctx).colorScheme.error)),
           ),
         ],
       ),
