@@ -21,7 +21,7 @@ class BudgetAlertWidget extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: color),
           ),
@@ -47,7 +47,7 @@ class BudgetAlertWidget extends StatelessWidget {
               const SizedBox(height: 8),
               LinearProgressIndicator(
                 value: (alert.percentage / 100).clamp(0.0, 1.0),
-                backgroundColor: color.withOpacity(0.2),
+                backgroundColor: color.withValues(alpha: 0.2),
                 valueColor: AlwaysStoppedAnimation<Color>(color),
               ),
               const SizedBox(height: 4),

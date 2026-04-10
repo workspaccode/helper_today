@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/plans/domain/entities/user_plan_entity.dart';
@@ -11,57 +12,99 @@ class PlanSelectionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('اختر خطتك')),
+      backgroundColor: AppColors.background,
       body: BlocBuilder<PlanCubit, PlanState>(
         builder: (context, state) {
-          return Padding(
-            padding: const EdgeInsets.all(AppSpacing.base),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'كيف تريد استخدام التطبيق؟',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppSpacing.xxl),
-                _PlanCard(
-                  title: 'خطة عادية',
-                  subtitle: 'إدارة المصروفات المحلية بالريال السعودي',
-                  icon: Icons.home_outlined,
-                  color: AppColors.primary,
-                  features: const [
-                    'متابعة الطلبات اليومية',
-                    'فواتير بالريال السعودي',
-                    'إحصائيات شهرية',
-                    'قراءة رسائل البنوك',
-                  ],
-                  onTap: () => _selectPlan(
-                    context,
-                    PlanType.normal,
-                    'SAR',
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: AppSpacing.xxl),
+                  Text(
+                    'اختر خطتك',
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                ),
-                const SizedBox(height: AppSpacing.base),
-                _PlanCard(
-                  title: 'خطة المغترب',
-                  subtitle: 'دعم متعدد العملات والتحويلات الدولية',
-                  icon: Icons.flight_outlined,
-                  color: AppColors.secondary,
-                  features: const [
-                    'دعم متعدد العملات',
-                    'متابعة التحويلات الدولية',
-                    'حد شهري للمصروفات',
-                    'إحصائيات بالعملات',
-                  ],
-                  onTap: () => _selectPlan(
-                    context,
-                    PlanType.expat,
-                    'USD',
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    'كيف تريد استخدام التطبيق؟',
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                ),
-              ],
+                  const SizedBox(height: AppSpacing.xxl),
+                  Expanded(
+                    child: _PlanCard(
+                      title: 'خطة عادية',
+                      subtitle: 'إدارة المصروفات المحلية',
+                      description: 'مثالي للاستخدام اليومي بالريال السعودي',
+                      icon: Icons.home_outlined,
+                      color: AppColors.primary,
+                      features: const [
+                        'متابعة الطلبات اليومية',
+                        'فواتير بالريال السعودي',
+                        'إحصائيات شهرية',
+                        'قراءة رسائل البنوك',
+                      ],
+                      onTap: () => _selectPlan(
+                        context,
+                        PlanType.normal,
+                        'SAR',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.base),
+                  Expanded(
+                    child: _PlanCard(
+                      title: 'خطة المغترب',
+                      subtitle: 'دعم متعدد العملات',
+                      description: 'للتحويلات الدولية والعملات المختلفة',
+                      icon: Icons.flight_outlined,
+                      color: AppColors.secondary,
+                      features: const [
+                        'دعم متعدد العملات',
+                        'متابعة التحويلات الدولية',
+                        'حد شهري للمصروفات',
+                        'إحصائيات بالعملات',
+                      ],
+                      onTap: () => _selectPlan(
+                        context,
+                        PlanType.expat,
+                        'USD',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.base),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 56,
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.textSecondary,
+                        side: const BorderSide(color: AppColors.divider),
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusLg),
+                        ),
+                      ),
+                      onPressed: () => context.go('/orders'),
+                      child: Text(
+                        'تخطي للآن',
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -80,6 +123,9 @@ class PlanSelectionPage extends StatelessWidget {
           currency: currency,
         );
     onComplete?.call();
+    if (context.mounted) {
+      context.go('/orders');
+    }
   }
 }
 
@@ -87,6 +133,7 @@ class _PlanCard extends StatelessWidget {
   const _PlanCard({
     required this.title,
     required this.subtitle,
+    this.description,
     required this.icon,
     required this.color,
     required this.features,
@@ -95,6 +142,7 @@ class _PlanCard extends StatelessWidget {
 
   final String title;
   final String subtitle;
+  final String? description;
   final IconData icon;
   final Color color;
   final List<String> features;
@@ -132,12 +180,10 @@ class _PlanCard extends StatelessWidget {
                           ),
                           Text(
                             subtitle,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                  color: AppColors.textSecondary,
-                                ),
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
                           ),
                         ],
                       ),
@@ -145,6 +191,15 @@ class _PlanCard extends StatelessWidget {
                     Icon(Icons.chevron_right, color: color),
                   ],
                 ),
+                if (description != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    description!,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.base),
                 ...features.map(
                   (f) => Padding(

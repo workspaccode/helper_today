@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
@@ -14,70 +15,281 @@ class OrderDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('تفاصيل الطلب'),
+        backgroundColor: AppColors.background,
+        elevation: 0,
+        title: Text(
+          'تفاصيل الطلب',
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.pop(),
+        ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.edit),
-            onPressed: () =>
-                Navigator.of(context).pushNamed('/orders/${order.id}/edit'),
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () => context.push('/orders/${order.id}/edit'),
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline),
+            icon: const Icon(Icons.delete_outline, color: AppColors.error),
             onPressed: () => _confirmDelete(context),
           ),
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.base),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
-          _InfoCard(order: order),
+          _buildHeaderCard(context),
+          const SizedBox(height: AppSpacing.lg),
+          _buildDetailsSection(context),
+          const SizedBox(height: AppSpacing.lg),
+          _buildActionsSection(context),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeaderCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final (statusColor, statusLabel, statusIcon) = switch (order.status) {
+      OrderStatus.pending => (AppColors.statusPending, 'معلق', Icons.schedule),
+      OrderStatus.paid => (AppColors.statusPaid, 'مدفوع', Icons.check_circle),
+      OrderStatus.overdue => (AppColors.statusOverdue, 'متأخر', Icons.warning),
+      OrderStatus.cancelled => (
+          AppColors.statusCancelled,
+          'ملغي',
+          Icons.cancel
+        ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [AppColors.primary.withValues(alpha: 0.1), AppColors.background],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+        border: Border.all(color: AppColors.divider),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(statusIcon, color: statusColor, size: 28),
+              ),
+              const SizedBox(width: AppSpacing.base),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      order.title,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (order.category?.name != null)
+                      Text(
+                        order.category!.name,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.base,
+                  vertical: AppSpacing.sm,
+                ),
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                ),
+                child: Text(
+                  statusLabel,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: statusColor,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          const Divider(),
           const SizedBox(height: AppSpacing.base),
-          if (!order.isPaid)
-            ElevatedButton.icon(
-              icon: const Icon(Icons.check_circle_outline),
-              label: const Text('تحديد كمدفوع'),
-              onPressed: () => _markAsPaid(context),
+          Text(
+            '${order.amount.toStringAsFixed(2)} ر.س',
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: AppColors.primary,
+              fontWeight: FontWeight.w800,
             ),
-          const SizedBox(height: AppSpacing.sm),
-          ElevatedButton.icon(
-            icon: const Icon(Icons.receipt_long),
-            label: const Text('إنشاء فاتورة'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
-            ),
-            onPressed: () => _createInvoice(context),
           ),
         ],
       ),
     );
   }
 
-  Widget _row(BuildContext context, String label, String value) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 100,
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
+  Widget _buildDetailsSection(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: AppColors.cardSurface,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'معلومات الطلب',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.base),
+          _infoRow(context, Icons.calendar_today, 'تاريخ الاستحقاق',
+              DateFormat('EEEE، d MMMM yyyy', 'ar').format(order.dueDate)),
+          _infoRow(context, Icons.attach_money, 'العملة', order.currency),
+          _infoRow(context, Icons.person_outline, 'نوع الخطة',
+              order.planType == PlanType.expat ? 'مغترب' : 'عادي'),
+          if (order.notes != null && order.notes!.isNotEmpty)
+            _infoRow(context, Icons.notes, 'ملاحظات', order.notes!),
+          if (order.hasLinkedSms)
+            Container(
+              margin: const EdgeInsets.only(top: AppSpacing.base),
+              padding: const EdgeInsets.all(AppSpacing.base),
+              decoration: BoxDecoration(
+                color: AppColors.info.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.sms, color: AppColors.info, size: 20),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(
+                    'مرتبط برسالة SMS',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppColors.info,
+                      fontWeight: FontWeight.w500,
                     ),
+                  ),
+                  const Spacer(),
+                  const Icon(Icons.check_circle,
+                      color: AppColors.success, size: 20),
+                ],
               ),
             ),
-            Expanded(
-              child: Text(
-                value,
-                style: Theme.of(context).textTheme.bodyMedium,
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionsSection(BuildContext context) {
+   // final theme = Theme.of(context);
+
+    return Column(
+      children: [
+        if (!order.isPaid)
+          SizedBox(
+            width: double.infinity,
+            height: 56,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.success,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                ),
+              ),
+              icon: const Icon(Icons.check_circle_outline),
+              label: const Text(
+                'تحديد كمدفوع',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
+              onPressed: () => _markAsPaid(context),
+            ),
+          ),
+        if (!order.isPaid) const SizedBox(height: AppSpacing.base),
+        SizedBox(
+          width: double.infinity,
+          height: 56,
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
               ),
             ),
-          ],
+            icon: const Icon(Icons.receipt_long),
+            label: const Text(
+              'إنشاء فاتورة',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            onPressed: () => _createInvoice(context),
+          ),
         ),
-      );
+      ],
+    );
+  }
+
+  Widget _infoRow(
+      BuildContext context, IconData icon, String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+            ),
+            child: Icon(icon, size: 18, color: AppColors.primary),
+          ),
+          const SizedBox(width: AppSpacing.base),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                ),
+                Text(
+                  value,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Future<void> _confirmDelete(BuildContext context) async {
     final confirmed = await showDialog<bool>(
@@ -85,21 +297,25 @@ class OrderDetailPage extends StatelessWidget {
       builder: (_) => AlertDialog(
         title: const Text('حذف الطلب'),
         content: const Text('هل أنت متأكد من حذف هذا الطلب؟'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: const Text('إلغاء'),
           ),
-          TextButton(
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('حذف', style: TextStyle(color: AppColors.error)),
+            child: const Text('حذف'),
           ),
         ],
       ),
     );
     if (confirmed == true && context.mounted) {
       context.read<OrdersBloc>().add(OrderDeleteRequested(order.id));
-      Navigator.of(context).pop();
+      context.pop();
     }
   }
 
@@ -110,109 +326,21 @@ class OrderDetailPage extends StatelessWidget {
             status: OrderStatus.paid,
           ),
         );
-    Navigator.of(context).pop();
+    context.pop();
   }
 
   void _createInvoice(BuildContext context) {
     final invoiceCubit = context.read<InvoiceCubit>();
     invoiceCubit.createFromOrder(order);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('تم إنشاء الفاتورة بنجاح')),
-    );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({required this.order});
-  final OrderEntity order;
-
-  @override
-  Widget build(BuildContext context) {
-    final (statusColor, statusLabel) = switch (order.status) {
-      OrderStatus.pending => (AppColors.statusPending, 'معلق'),
-      OrderStatus.paid => (AppColors.statusPaid, 'مدفوع'),
-      OrderStatus.overdue => (AppColors.statusOverdue, 'متأخر'),
-      OrderStatus.cancelled => (AppColors.statusCancelled, 'ملغي'),
-    };
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.base),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    order.title,
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.sm,
-                    vertical: AppSpacing.xxs + 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: statusColor,
-                    borderRadius:
-                        BorderRadius.circular(AppSpacing.radiusCircle),
-                  ),
-                  child: Text(
-                    statusLabel,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: Colors.white,
-                        ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.base),
-            Text(
-              'ر.س ${order.amount.toStringAsFixed(2)}',
-              style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-            const Divider(height: AppSpacing.xl),
-            _infoRow(context, 'تاريخ الاستحقاق',
-                DateFormat('yyyy/MM/dd').format(order.dueDate)),
-            _infoRow(context, 'العملة', order.currency),
-            _infoRow(context, 'نوع الخطة',
-                order.planType == PlanType.expat ? 'مغترب' : 'عادي'),
-            if (order.notes != null && order.notes!.isNotEmpty)
-              _infoRow(context, 'ملاحظات', order.notes!),
-            if (order.hasLinkedSms)
-              _infoRow(context, 'رسالة SMS', 'مرتبطة ✓'),
-          ],
+      SnackBar(
+        content: const Text('تم إنشاء الفاتورة بنجاح'),
+        backgroundColor: AppColors.success,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         ),
       ),
     );
   }
-
-  Widget _infoRow(BuildContext context, String label, String value) =>
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 120,
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-              ),
-            ),
-            Expanded(
-              child: Text(
-                value,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ),
-          ],
-        ),
-      );
 }

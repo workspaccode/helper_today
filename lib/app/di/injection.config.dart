@@ -17,6 +17,7 @@ import '../../core/platform/sms_inbox_service.dart' as _i285;
 import '../../core/platform/sms_listener_service.dart' as _i166;
 import '../../core/platform/sms_permission_service.dart' as _i62;
 import '../../core/platform/telephony_sms_service.dart' as _i1035;
+import '../../core/services/data_clear_service.dart' as _i406;
 import '../../database/app_database.dart' as _i234;
 import '../../database/daos/categories_dao.dart' as _i658;
 import '../../database/daos/invoices_dao.dart' as _i47;
@@ -78,6 +79,7 @@ import '../../features/sms_tracker/domain/repositories/sms_repository.dart'
 import '../../features/sms_tracker/presentation/bloc/sms_tracker_bloc.dart'
     as _i836;
 import 'database_module.dart' as _i384;
+import 'services_module.dart' as _i205;
 import 'shared_prefs_module.dart' as _i295;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -93,6 +95,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     final databaseModule = _$DatabaseModule();
     final sharedPrefsModule = _$SharedPrefsModule();
+    final servicesModule = _$ServicesModule();
     gh.factory<_i632.InvoicePdfService>(() => _i632.InvoicePdfService());
     gh.factory<_i513.OrderLinkingService>(() => _i513.OrderLinkingService());
     gh.factory<_i90.OrderFormCubit>(() => _i90.OrderFormCubit());
@@ -108,6 +111,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i674.SettingsRepository>(
         () => _i955.SettingsRepositoryImpl(gh<_i460.SharedPreferences>()));
     gh.factory<_i285.SmsInboxService>(() => _i1035.AndroidSmsInboxService());
+    gh.singleton<_i406.DataClearService>(() => servicesModule.dataClearService(
+          gh<_i234.AppDatabase>(),
+          gh<_i460.SharedPreferences>(),
+        ));
     gh.singleton<_i382.OrdersDao>(
         () => databaseModule.ordersDao(gh<_i234.AppDatabase>()));
     gh.singleton<_i47.InvoicesDao>(
@@ -190,3 +197,5 @@ extension GetItInjectableX on _i174.GetIt {
 class _$DatabaseModule extends _i384.DatabaseModule {}
 
 class _$SharedPrefsModule extends _i295.SharedPrefsModule {}
+
+class _$ServicesModule extends _i205.ServicesModule {}

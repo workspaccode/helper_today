@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/features/reports/domain/entities/report_entity.dart';
 import 'package:helper_today/features/reports/presentation/cubit/report_cubit.dart';
 import 'package:helper_today/features/reports/presentation/widgets/budget_alert_widget.dart';
@@ -18,11 +19,22 @@ class _ReportsPageState extends State<ReportsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return BlocProvider(
       create: (context) => context.read<ReportCubit>()..loadThisMonth(),
       child: Scaffold(
+        backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: const Text('التقارير'),
+          backgroundColor: AppColors.background,
+          elevation: 0,
+          title: Text(
+            'التقارير',
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
           centerTitle: true,
         ),
         body: Column(

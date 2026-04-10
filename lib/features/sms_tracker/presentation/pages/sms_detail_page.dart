@@ -18,12 +18,28 @@ class SmsDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('تفاصيل الرسالة'),
+        backgroundColor: AppColors.background,
+        elevation: 0,
+        title: Text(
+          'تفاصيل الرسالة',
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.pop(),
+        ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.delete_outline),
+            icon: const Icon(Icons.delete_outline, color: AppColors.error),
             onPressed: () => _showDeleteConfirmation(context),
           ),
         ],
@@ -40,7 +56,7 @@ class SmsDetailPage extends StatelessWidget {
           }
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.base),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -74,7 +90,7 @@ class SmsDetailPage extends StatelessWidget {
                     vertical: AppSpacing.xxs,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.1),
+                    color: AppColors.primary.withValues(alpha: 0.1),
                     borderRadius:
                         BorderRadius.circular(AppSpacing.radiusCircle),
                   ),
@@ -91,7 +107,8 @@ class SmsDetailPage extends StatelessWidget {
                   Chip(
                     avatar: const Icon(Icons.link, size: 16),
                     label: const Text('مربوط بطلب'),
-                    backgroundColor: AppColors.statusPaid.withOpacity(0.2),
+                    backgroundColor:
+                        AppColors.statusPaid.withValues(alpha: 0.2),
                     side: BorderSide.none,
                   ),
               ],
@@ -116,7 +133,7 @@ class SmsDetailPage extends StatelessWidget {
 
   Widget _buildAmountCard(BuildContext context, SmsRecordEntity record) {
     return Card(
-      color: AppColors.primary.withOpacity(0.05),
+      color: AppColors.primary.withValues(alpha: 0.05),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(

@@ -13,10 +13,27 @@ class SmsInboxPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('رسائل البنك'),
+        backgroundColor: AppColors.background,
+        elevation: 0,
+        title: Text(
+          'رسائل البنك',
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        centerTitle: true,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.account_balance),
+            onPressed: () => context.push('/banks'),
+            tooltip: 'إدارة البنوك',
+          ),
           IconButton(
             icon: const Icon(Icons.sync),
             onPressed: () {
@@ -99,7 +116,9 @@ class SmsInboxPage extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           FilledButton(
             onPressed: () {
-              context.read<SmsTrackerBloc>().add(const SmsPermissionRequested());
+              context
+                  .read<SmsTrackerBloc>()
+                  .add(const SmsPermissionRequested());
             },
             child: const Text('منح الصلاحية'),
           ),
@@ -136,38 +155,107 @@ class SmsInboxPage extends StatelessWidget {
   }
 
   Widget _buildFilterChips(BuildContext context, SmsTrackerState state) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.base,
-        vertical: AppSpacing.sm,
+        vertical: AppSpacing.base,
       ),
       child: Row(
         children: [
-          FilterChip(
-            selected: state.filter == SmsFilter.all,
-            label: Text('الكل (${state.records.length})'),
-            onSelected: (_) => context.read<SmsTrackerBloc>().add(
-              const SmsFilterChanged(SmsFilter.all),
+          Expanded(
+            child: _FilterChip(
+              selected: state.filter == SmsFilter.all,
+              label: 'الكل',
+              count: state.records.length,
+              onSelected: (_) => context.read<SmsTrackerBloc>().add(
+                    const SmsFilterChanged(SmsFilter.all),
+                  ),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
-          FilterChip(
-            selected: state.filter == SmsFilter.unlinked,
-            label: Text('غير مربوط (${state.unlinkedCount})'),
-            onSelected: (_) => context.read<SmsTrackerBloc>().add(
-              const SmsFilterChanged(SmsFilter.unlinked),
+          Expanded(
+            child: _FilterChip(
+              selected: state.filter == SmsFilter.unlinked,
+              label: 'غير مربوط',
+              count: state.unlinkedCount,
+              onSelected: (_) => context.read<SmsTrackerBloc>().add(
+                    const SmsFilterChanged(SmsFilter.unlinked),
+                  ),
+              accentColor: AppColors.statusPending,
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
-          FilterChip(
-            selected: state.filter == SmsFilter.linked,
-            label: Text('مربوط (${state.linkedCount})'),
-            onSelected: (_) => context.read<SmsTrackerBloc>().add(
-              const SmsFilterChanged(SmsFilter.linked),
+          Expanded(
+            child: _FilterChip(
+              selected: state.filter == SmsFilter.linked,
+              label: 'مربوط',
+              count: state.linkedCount,
+              onSelected: (_) => context.read<SmsTrackerBloc>().add(
+                    const SmsFilterChanged(SmsFilter.linked),
+                  ),
+              accentColor: AppColors.statusPaid,
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _FilterChip extends StatelessWidget {
+  final bool selected;
+  final String label;
+  final int count;
+  final Color? accentColor;
+  final ValueChanged<bool> onSelected;
+
+  const _FilterChip({
+    required this.selected,
+    required this.label,
+    required this.count,
+    required this.onSelected,
+    this.accentColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = accentColor ?? AppColors.primary;
+    final theme = Theme.of(context);
+
+    return InkWell(
+      onTap: () => onSelected(!selected),
+      borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          vertical: AppSpacing.base,
+          horizontal: AppSpacing.base,
+        ),
+        decoration: BoxDecoration(
+          color:
+              selected ? color.withValues(alpha: 0.1) : AppColors.cardSurface,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          border: Border.all(
+            color: selected ? color : AppColors.divider,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Column(
+          children: [
+            Text(
+              count.toString(),
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: selected ? color : AppColors.textPrimary,
+              ),
+            ),
+            Text(
+              label,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: selected ? color : AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -202,8 +290,9 @@ class _SmsRecordCard extends StatelessWidget {
                       vertical: AppSpacing.xxs,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusCircle),
+                      color: AppColors.primary.withValues(alpha: 0.1),
+                      borderRadius:
+                          BorderRadius.circular(AppSpacing.radiusCircle),
                     ),
                     child: Text(
                       record.bankName ?? 'بنك',

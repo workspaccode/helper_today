@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
+import 'package:helper_today/core/design_system/tokens/app_colors.dart';
+import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/invoices/domain/entities/invoice_entity.dart';
+import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
 import 'package:intl/intl.dart';
 
 class InvoicesPage extends StatelessWidget {
@@ -21,8 +23,17 @@ class _InvoicesView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('الفواتير'),
+        backgroundColor: AppColors.background,
+        elevation: 0,
+        title: Text(
+          'الفواتير',
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
         centerTitle: true,
       ),
       body: BlocBuilder<InvoiceCubit, InvoiceState>(
@@ -70,7 +81,7 @@ class _InvoicesView extends StatelessWidget {
               );
             }
             return ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.base),
               itemCount: state.invoices.length,
               itemBuilder: (context, index) {
                 final invoice = state.invoices[index];

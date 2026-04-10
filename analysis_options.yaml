@@ -16,3 +16,4 @@ linter:
     prefer_const_declarations: true
     avoid_print: true
     always_use_package_imports: true
+    

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:helper_today/core/design_system/tokens/app_colors.dart';
+import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/settings/domain/repositories/settings_repository.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -24,41 +26,43 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final pages = [
-      _OnboardingContent(
-        icon: Icons.receipt_long,
-        title: 'إدارة الطلبات',
-        description: 'تتبع طلباتك اليومية والشهرية بسهولة',
-        color: theme.colorScheme.primary,
+      _OnboardingPageData(
+        illustration: _buildIllustration1(),
+        title: 'مرحباً بك في Helper Today',
+        description: 'تطبيقك الذكي لإدارة المصاريف والطلبات بكفاءة',
+        color: AppColors.primary,
       ),
-      const _OnboardingContent(
-        icon: Icons.sms,
-        title: 'قراءة الرسائل البنكية',
-        description: 'ربط رسائل البنك تلقائياً بإنشاء الفواتير',
-        color: Colors.teal,
+      _OnboardingPageData(
+        illustration: _buildIllustration2(),
+        title: 'إدارة ذكية للمصاريف',
+        description: 'تتبع طلباتك، واقرأ رسائل البنك، وأنشئ فواتير احترافية',
+        color: AppColors.secondary,
       ),
-      const _OnboardingContent(
-        icon: Icons.picture_as_pdf,
-        title: 'إنشاء الفواتير',
-        description: 'أنشئ فواتير احترافية وشاركها مع عملائك',
-        color: Colors.orange,
-      ),
-      const _OnboardingContent(
-        icon: Icons.bar_chart,
-        title: 'التقارير والإحصائيات',
-        description: 'شاهد مصروفاتك الشهرية والسنة بشكل بياني',
-        color: Colors.purple,
+      _OnboardingPageData(
+        illustration: _buildIllustration3(),
+        title: 'ابدأ رحلتك الآن',
+        description: 'حدد خطتك واستمتع بتجربة مالية منظمة',
+        color: AppColors.primary,
       ),
     ];
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
             Align(
-              alignment: Alignment.topLeft,
-              child: TextButton(
-                onPressed: () => _completeOnboarding(context),
-                child: const Text('تخطي'),
+              alignment: AlignmentDirectional.topStart,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.base),
+                child: TextButton.icon(
+                  onPressed: () => _completeOnboarding(context),
+                  icon: const Icon(Icons.skip_next),
+                  label: const Text('تخطي'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.textSecondary,
+                  ),
+                ),
               ),
             ),
             Expanded(
@@ -66,34 +70,46 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 controller: _pageController,
                 itemCount: pages.length,
                 onPageChanged: (index) => setState(() => _currentPage = index),
-                itemBuilder: (_, index) => pages[index],
+                itemBuilder: (_, index) => _OnboardingContent(
+                  data: pages[index],
+                ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               child: Column(
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(
                       pages.length,
-                      (index) => Container(
+                      (index) => AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
                         margin: const EdgeInsets.symmetric(horizontal: 4),
                         width: _currentPage == index ? 24 : 8,
                         height: 8,
                         decoration: BoxDecoration(
                           color: _currentPage == index
-                              ? theme.colorScheme.primary
-                              : Colors.grey.shade300,
+                              ? AppColors.primary
+                              : AppColors.primary.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.xl),
                   SizedBox(
                     width: double.infinity,
+                    height: 56,
                     child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusLg),
+                        ),
+                      ),
                       onPressed: () {
                         if (_currentPage < pages.length - 1) {
                           _pageController.nextPage(
@@ -108,6 +124,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         _currentPage < pages.length - 1
                             ? 'التالي'
                             : 'ابدأ الآن',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
@@ -120,57 +140,125 @@ class _OnboardingPageState extends State<OnboardingPage> {
     );
   }
 
+  Widget _buildIllustration1() {
+    return Container(
+      width: 200,
+      height: 200,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [AppColors.primaryLight, AppColors.primary],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+      ),
+      child: const Icon(
+        Icons.assistant_rounded,
+        size: 100,
+        color: Colors.white,
+      ),
+    );
+  }
+
+  Widget _buildIllustration2() {
+    return Container(
+      width: 200,
+      height: 200,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [AppColors.secondaryLight, AppColors.secondary],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+      ),
+      child: const Icon(
+        Icons.auto_awesome_rounded,
+        size: 100,
+        color: Colors.white,
+      ),
+    );
+  }
+
+  Widget _buildIllustration3() {
+    return Container(
+      width: 200,
+      height: 200,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [AppColors.success, AppColors.primary],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+      ),
+      child: const Icon(
+        Icons.rocket_launch_rounded,
+        size: 100,
+        color: Colors.white,
+      ),
+    );
+  }
+
   Future<void> _completeOnboarding(BuildContext context) async {
     final settingsRepo = context.read<SettingsRepository>();
     await settingsRepo.setOnboardingCompleted(true);
     if (context.mounted) {
-      context.go('/orders');
+      context.go('/plans');
     }
   }
 }
 
-class _OnboardingContent extends StatelessWidget {
-  const _OnboardingContent({
-    required this.icon,
+class _OnboardingPageData {
+  final Widget illustration;
+  final String title;
+  final String description;
+  final Color color;
+
+  _OnboardingPageData({
+    required this.illustration,
     required this.title,
     required this.description,
     required this.color,
   });
+}
 
-  final IconData icon;
-  final String title;
-  final String description;
-  final Color color;
+class _OnboardingContent extends StatelessWidget {
+  final _OnboardingPageData data;
+
+  const _OnboardingContent({required this.data});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
+              color: data.color.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
             ),
-            child: Icon(icon, size: 80, color: color),
+            child: data.illustration,
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: AppSpacing.xxxl),
           Text(
-            title,
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.bold,
+            data.title,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
             ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.base),
           Text(
-            description,
+            data.description,
             style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.outline,
+              color: AppColors.textSecondary,
+              height: 1.5,
             ),
             textAlign: TextAlign.center,
           ),

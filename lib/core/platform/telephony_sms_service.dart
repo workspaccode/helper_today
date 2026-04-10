@@ -45,11 +45,11 @@ class AndroidSmsListenerService implements SmsListenerService {
     try {
       sms_reader.AndroidSMSReader.observeIncomingMessages().listen(
         (sms) {
-          final sender = sms.address ?? '';
+          final sender = sms.address ;
           if (!BankConstants.isBankSender(sender)) return;
           final parsed = SmsParser.parse(
             sender: sender,
-            body: sms.body ?? '',
+            body: sms.body,
             receivedAt: DateTime.fromMillisecondsSinceEpoch(sms.date),
           );
           if (parsed.isValid) _controller.add(parsed);
