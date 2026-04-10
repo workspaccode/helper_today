@@ -24,9 +24,7 @@ class PdfPreviewPage extends StatelessWidget {
     );
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(
           'معاينة الفاتورة',
@@ -221,7 +219,8 @@ class PdfPreviewPage extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              if (invoice.order?.notes != null && invoice.order!.notes!.isNotEmpty) ...[
+              if (invoice.order?.notes != null &&
+                  invoice.order!.notes!.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text(
                   invoice.order!.notes!,
@@ -376,7 +375,6 @@ class PdfPreviewPage extends StatelessWidget {
   }
 
   void _printInvoice() {
-   
     debugPrint('Printing invoice: ${invoice.invoiceNumber}');
   }
 }

@@ -72,6 +72,7 @@ import '../../features/settings/data/repositories/settings_repository_impl.dart'
     as _i955;
 import '../../features/settings/domain/repositories/settings_repository.dart'
     as _i674;
+import '../../features/settings/presentation/cubit/theme_cubit.dart' as _i124;
 import '../../features/sms_tracker/data/repositories/sms_repository_impl.dart'
     as _i971;
 import '../../features/sms_tracker/domain/repositories/sms_repository.dart'
@@ -115,6 +116,8 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i234.AppDatabase>(),
           gh<_i460.SharedPreferences>(),
         ));
+    gh.singleton<_i124.ThemeCubit>(
+        () => _i124.ThemeCubit(gh<_i674.SettingsRepository>()));
     gh.singleton<_i382.OrdersDao>(
         () => databaseModule.ordersDao(gh<_i234.AppDatabase>()));
     gh.singleton<_i47.InvoicesDao>(

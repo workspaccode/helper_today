@@ -1,36 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
+import 'package:helper_today/features/settings/presentation/cubit/theme_cubit.dart';
 
-class SettingsPage extends StatefulWidget {
-  const SettingsPage(
-      {super.key, required this.themeMode, required this.onThemeChanged});
-
-  final ThemeMode themeMode;
-  final ValueChanged<ThemeMode> onThemeChanged;
-
-  @override
-  State<SettingsPage> createState() => _SettingsPageState();
-}
-
-class _SettingsPageState extends State<SettingsPage> {
-  late ThemeMode _themeMode;
-
-  @override
-  void initState() {
-    super.initState();
-    _themeMode = widget.themeMode;
-  }
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(
           'الإعدادات',
@@ -41,114 +24,126 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         centerTitle: true,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.base),
-        children: [
-          _buildProfileCard(),
-          const SizedBox(height: AppSpacing.lg),
-          const _SectionHeader(title: 'المظهر والعرض', icon: Icons.palette_outlined),
-          _SettingsTile(
-            icon: Icons.light_mode,
-            title: 'الوضع الفاتح',
-            subtitle: 'تفعيل المظهر الفاتح',
-            trailing: Switch(
-              value: _themeMode == ThemeMode.light,
-              onChanged: (value) =>
-                  _setTheme(value ? ThemeMode.light : ThemeMode.dark),
-            ),
-          ),
-          _SettingsTile(
-            icon: Icons.dark_mode,
-            title: 'الوضع الداكن',
-            subtitle: 'تفعيل المظهر الداكن',
-            trailing: Switch(
-              value: _themeMode == ThemeMode.dark,
-              onChanged: (value) =>
-                  _setTheme(value ? ThemeMode.dark : ThemeMode.light),
-            ),
-          ),
-          const Divider(),
-          const _SectionHeader(
-              title: 'الطلبات والتنظيم', icon: Icons.folder_outlined),
-          _SettingsTile(
-            icon: Icons.calendar_month,
-            title: 'الالتزامات الشهرية',
-            subtitle: 'إدارة المصاريف الثابتة',
-            onTap: () => context.push('/orders/commitments'),
-          ),
-          _SettingsTile(
-            icon: Icons.view_week,
-            title: 'المخطط الأسبوعي',
-            subtitle: 'تخطيط مشتريات الأسبوع',
-            onTap: () => context.push('/orders/weekly'),
-          ),
-          _SettingsTile(
-            icon: Icons.repeat,
-            title: 'الطلبات المتكررة',
-            subtitle: 'إدارة الاشتراكات الدورية',
-            onTap: () => context.push('/orders/recurring'),
-          ),
-          const Divider(),
-          const _SectionHeader(
-              title: 'النظام والأمان', icon: Icons.security_outlined),
-          _SettingsTile(
-            icon: Icons.account_balance,
-            title: 'إدارة البنوك',
-            subtitle: 'التحكم في مزامنة البنوك',
-            onTap: () => context.push('/banks'),
-          ),
-          _SettingsTile(
-            icon: Icons.lock_outline,
-            title: 'قفل التطبيق',
-            subtitle: 'تفعيل الحماية بالرمز',
-            onTap: () => context.push('/onboarding/security'),
-          ),
-          _SettingsTile(
-            icon: Icons.sms_outlined,
-            title: 'صلاحيات الرسائل',
-            subtitle: 'إدارة صلاحيات SMS',
-            onTap: () => context.push('/onboarding/permissions'),
-          ),
-          const Divider(),
-          const _SectionHeader(title: 'حول التطبيق', icon: Icons.info_outline),
-          _SettingsTile(
-            icon: Icons.help_outline,
-            title: 'المساعدة والدعم',
-            subtitle: 'الأسئلة الشائعة',
-            onTap: () {},
-          ),
-          _SettingsTile(
-            icon: Icons.star_outline,
-            title: 'تقييم التطبيق',
-            subtitle: 'شاركنا رأيك',
-            onTap: () {},
-          ),
-          const Divider(),
-          const _SectionHeader(
-            title: 'إدارة البيانات',
-            icon: Icons.storage_outlined,
-          ),
-          _SettingsTile(
-            icon: Icons.delete_forever,
-            title: 'مسح جميع البيانات',
-            subtitle: 'حذف قاعدة البيانات والإعدادات',
-            onTap: () => _showClearDataConfirmation(context),
-          ),
-          const SizedBox(height: AppSpacing.base),
-          Center(
-            child: Text(
-              'Helper Today v1.0.0',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: AppColors.textDisabled,
+      body: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return ListView(
+            padding: const EdgeInsets.all(AppSpacing.base),
+            children: [
+              _buildProfileCard(context),
+              const SizedBox(height: AppSpacing.lg),
+              const _SectionHeader(
+                  title: 'المظهر والعرض', icon: Icons.palette_outlined),
+              _SettingsTile(
+                icon: Icons.light_mode,
+                title: 'الوضع الفاتح',
+                subtitle: 'تفعيل المظهر الفاتح',
+                trailing: Switch(
+                  value: themeMode == ThemeMode.light,
+                  onChanged: (value) {
+                    context.read<ThemeCubit>().setThemeMode(
+                          value ? ThemeMode.light : ThemeMode.dark,
+                        );
+                  },
+                ),
               ),
-            ),
-          ),
-        ],
+              _SettingsTile(
+                icon: Icons.dark_mode,
+                title: 'الوضع الداكن',
+                subtitle: 'تفعيل المظهر الداكن',
+                trailing: Switch(
+                  value: themeMode == ThemeMode.dark,
+                  onChanged: (value) {
+                    context.read<ThemeCubit>().setThemeMode(
+                          value ? ThemeMode.dark : ThemeMode.light,
+                        );
+                  },
+                ),
+              ),
+              const Divider(),
+              const _SectionHeader(
+                  title: 'الطلبات والتنظيم', icon: Icons.folder_outlined),
+              _SettingsTile(
+                icon: Icons.calendar_month,
+                title: 'الالتزامات الشهرية',
+                subtitle: 'إدارة المصاريف الثابتة',
+                onTap: () => context.push('/orders/commitments'),
+              ),
+              _SettingsTile(
+                icon: Icons.view_week,
+                title: 'المخطط الأسبوعي',
+                subtitle: 'تخطيط مشتريات الأسبوع',
+                onTap: () => context.push('/orders/weekly'),
+              ),
+              _SettingsTile(
+                icon: Icons.repeat,
+                title: 'الطلبات المتكررة',
+                subtitle: 'إدارة الاشتراكات الدورية',
+                onTap: () => context.push('/orders/recurring'),
+              ),
+              const Divider(),
+              const _SectionHeader(
+                  title: 'النظام والأمان', icon: Icons.security_outlined),
+              _SettingsTile(
+                icon: Icons.account_balance,
+                title: 'إدارة البنوك',
+                subtitle: 'التحكم في مزامنة البنوك',
+                onTap: () => context.push('/banks'),
+              ),
+              _SettingsTile(
+                icon: Icons.lock_outline,
+                title: 'قفل التطبيق',
+                subtitle: 'تفعيل الحماية بالرمز',
+                onTap: () => context.push('/onboarding/security'),
+              ),
+              _SettingsTile(
+                icon: Icons.sms_outlined,
+                title: 'صلاحيات الرسائل',
+                subtitle: 'إدارة صلاحيات SMS',
+                onTap: () => context.push('/onboarding/permissions'),
+              ),
+              const Divider(),
+              const _SectionHeader(
+                  title: 'حول التطبيق', icon: Icons.info_outline),
+              _SettingsTile(
+                icon: Icons.help_outline,
+                title: 'المساعدة والدعم',
+                subtitle: 'الأسئلة الشائعة',
+                onTap: () {},
+              ),
+              _SettingsTile(
+                icon: Icons.star_outline,
+                title: 'تقييم التطبيق',
+                subtitle: 'شاركنا رأيك',
+                onTap: () {},
+              ),
+              const Divider(),
+              const _SectionHeader(
+                title: 'إدارة البيانات',
+                icon: Icons.storage_outlined,
+              ),
+              _SettingsTile(
+                icon: Icons.delete_forever,
+                title: 'مسح جميع البيانات',
+                subtitle: 'حذف قاعدة البيانات والإعدادات',
+                onTap: () => _showClearDataConfirmation(context),
+              ),
+              const SizedBox(height: AppSpacing.base),
+              Center(
+                child: Text(
+                  'Helper Today v1.0.0',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.textDisabled,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 
-  Widget _buildProfileCard() {
+  Widget _buildProfileCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
@@ -199,11 +194,6 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  void _setTheme(ThemeMode mode) {
-    setState(() => _themeMode = mode);
-    widget.onThemeChanged(mode);
-  }
-
   void _showClearDataConfirmation(BuildContext context) {
     showDialog(
       context: context,
@@ -225,7 +215,7 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             onPressed: () {
               Navigator.pop(context);
-            
+
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text('تم مسح جميع البيانات'),

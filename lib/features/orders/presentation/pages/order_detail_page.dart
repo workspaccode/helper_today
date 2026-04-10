@@ -18,9 +18,7 @@ class OrderDetailPage extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(
           'تفاصيل الطلب',
@@ -75,7 +73,10 @@ class OrderDetailPage extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.primary.withValues(alpha: 0.1), AppColors.background],
+          colors: [
+            AppColors.primary.withValues(alpha: 0.1),
+            AppColors.background
+          ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -206,7 +207,7 @@ class OrderDetailPage extends StatelessWidget {
   }
 
   Widget _buildActionsSection(BuildContext context) {
-   // final theme = Theme.of(context);
+    // final theme = Theme.of(context);
 
     return Column(
       children: [

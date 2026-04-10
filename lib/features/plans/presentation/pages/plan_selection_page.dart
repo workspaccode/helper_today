@@ -15,7 +15,6 @@ class PlanSelectionPage extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: BlocBuilder<PlanCubit, PlanState>(
         builder: (context, state) {
           return SafeArea(
@@ -176,7 +175,7 @@ class _PlanCard extends StatelessWidget {
                         children: [
                           Text(
                             title,
-                            style: Theme.of(context).textTheme.titleLarge,
+                            style: Theme.of(context).textTheme.titleMedium,
                           ),
                           Text(
                             subtitle,
@@ -201,20 +200,31 @@ class _PlanCard extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.base),
-                ...features.map(
-                  (f) => Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AppSpacing.xxs,
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.check_circle, color: color, size: 16),
-                        const SizedBox(width: AppSpacing.sm),
-                        Text(
-                          f,
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                      ],
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: features
+                          .map(
+                            (f) => Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: AppSpacing.xxs,
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.check_circle,
+                                      color: color, size: 16),
+                                  const SizedBox(width: AppSpacing.sm),
+                                  Text(
+                                    f,
+                                    style:
+                                        Theme.of(context).textTheme.bodyMedium,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
+                          .toList(),
                     ),
                   ),
                 ),

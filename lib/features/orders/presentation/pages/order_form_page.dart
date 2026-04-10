@@ -52,9 +52,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(
           isEditing ? 'تعديل الطلب' : 'طلب جديد',

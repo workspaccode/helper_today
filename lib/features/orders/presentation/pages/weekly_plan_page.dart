@@ -28,10 +28,8 @@ class _WeeklyPlanPageState extends State<WeeklyPlanPage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
+          elevation: 0,
         title: Text(
           'المخطط الأسبوعي',
           style: theme.textTheme.titleLarge?.copyWith(

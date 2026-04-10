@@ -160,10 +160,7 @@ class AppRouter {
         ),
         GoRoute(
           path: '/settings',
-          builder: (context, state) => SettingsPage(
-            themeMode: ThemeMode.system,
-            onThemeChanged: (mode) {},
-          ),
+          builder: (context, state) => const SettingsPage(),
         ),
       ],
     ),

@@ -25,9 +25,7 @@ class _SearchPageState extends State<SearchPage> {
     //final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         elevation: 0,
         title: TextField(
           controller: _searchController,
@@ -36,10 +34,12 @@ class _SearchPageState extends State<SearchPage> {
             hintText: 'ابحث في الطلبات والفواتير...',
             hintStyle: const TextStyle(color: AppColors.textSecondary),
             border: InputBorder.none,
-            prefixIcon: const Icon(Icons.search, color: AppColors.textSecondary),
+            prefixIcon:
+                const Icon(Icons.search, color: AppColors.textSecondary),
             suffixIcon: _searchQuery.isNotEmpty
                 ? IconButton(
-                    icon: const Icon(Icons.clear, color: AppColors.textSecondary),
+                    icon:
+                        const Icon(Icons.clear, color: AppColors.textSecondary),
                     onPressed: () {
                       _searchController.clear();
                       setState(() => _searchQuery = '');
@@ -55,9 +55,8 @@ class _SearchPageState extends State<SearchPage> {
           onPressed: () => context.pop(),
         ),
       ),
-      body: _searchQuery.isEmpty
-          ? _buildRecentSearches()
-          : _buildSearchResults(),
+      body:
+          _searchQuery.isEmpty ? _buildRecentSearches() : _buildSearchResults(),
     );
   }
 
@@ -76,9 +75,9 @@ class _SearchPageState extends State<SearchPage> {
           Text(
             'عمليات البحث الأخيرة',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
-            ),
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
           ),
           const SizedBox(height: AppSpacing.base),
           ...recentSearches.map((search) => _SearchHistoryItem(
@@ -92,9 +91,9 @@ class _SearchPageState extends State<SearchPage> {
           Text(
             'تصنيفات سريعة',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
-            ),
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
           ),
           const SizedBox(height: AppSpacing.base),
           const Wrap(
@@ -140,10 +139,8 @@ class _SearchHistoryItem extends StatelessWidget {
         query,
         style: const TextStyle(color: AppColors.textPrimary),
       ),
-      trailing: const Icon(Icons.arrow_forward_ios, 
-        size: 16, 
-        color: AppColors.textSecondary
-      ),
+      trailing: const Icon(Icons.arrow_forward_ios,
+          size: 16, color: AppColors.textSecondary),
       onTap: onTap,
     );
   }

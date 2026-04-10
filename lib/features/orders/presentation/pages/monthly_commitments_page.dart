@@ -31,9 +31,7 @@ class _MonthlyCommitmentsPageState extends State<MonthlyCommitmentsPage> {
     final currency = NumberFormat.currency(symbol: 'ر.س ', decimalDigits: 2);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(
           'الالتزامات الشهرية',

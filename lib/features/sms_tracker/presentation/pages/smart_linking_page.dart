@@ -37,9 +37,7 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
     final currency = NumberFormat.currency(symbol: 'ر.س ', decimalDigits: 2);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(
           'الربط الذكي',
@@ -62,7 +60,8 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base),
             child: Row(
               children: [
-                const Icon(Icons.auto_awesome, color: AppColors.secondary, size: 20),
+                const Icon(Icons.auto_awesome,
+                    color: AppColors.secondary, size: 20),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
                   'اقتراحات الربط',
@@ -99,8 +98,10 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
                     itemBuilder: (context, index) => _OrderSuggestionCard(
                       order: matchingOrders[index],
                       smsAmount: widget.smsRecord.amount ?? 0,
-                      isSelected: _selectedOrder?.id == matchingOrders[index].id,
-                      onTap: () => setState(() => _selectedOrder = matchingOrders[index]),
+                      isSelected:
+                          _selectedOrder?.id == matchingOrders[index].id,
+                      onTap: () => setState(
+                          () => _selectedOrder = matchingOrders[index]),
                     ),
                   );
                 }
@@ -133,13 +134,15 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                        borderRadius:
+                            BorderRadius.circular(AppSpacing.radiusLg),
                       ),
                     ),
                     onPressed: _linkOrder,
                     child: const Text(
                       'ربط بالطلب المحدد',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                   ),
                 ),
@@ -156,7 +159,10 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.info.withValues(alpha: 0.2), AppColors.info.withValues(alpha: 0.05)],
+          colors: [
+            AppColors.info.withValues(alpha: 0.2),
+            AppColors.info.withValues(alpha: 0.05)
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -186,7 +192,9 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     Text(
-                      DateFormat.yMMMd().add_jm().format(widget.smsRecord.receivedAt),
+                      DateFormat.yMMMd()
+                          .add_jm()
+                          .format(widget.smsRecord.receivedAt),
                       style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,
@@ -214,9 +222,9 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
                   Text(
                     currency.format(widget.smsRecord.amount ?? 0),
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.info,
-                    ),
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.info,
+                        ),
                   ),
                 ],
               ),
@@ -255,15 +263,15 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
           Text(
             'لا توجد طلبات مطابقة',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: AppColors.textSecondary,
-            ),
+                  color: AppColors.textSecondary,
+                ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'أضف طلباً جديداً أو تحقق من المبلغ',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.textDisabled,
-            ),
+                  color: AppColors.textDisabled,
+                ),
           ),
         ],
       ),
@@ -287,7 +295,6 @@ class _SmartLinkingPageState extends State<SmartLinkingPage> {
 
   void _linkOrder() {
     if (_selectedOrder != null) {
-      
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('تم ربط الرسالة بالطلب: ${_selectedOrder!.title}'),
@@ -322,7 +329,9 @@ class _OrderSuggestionCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.base),
       decoration: BoxDecoration(
-        color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : AppColors.cardSurface,
+        color: isSelected
+            ? AppColors.primary.withValues(alpha: 0.1)
+            : AppColors.cardSurface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         border: Border.all(
           color: isSelected ? AppColors.primary : AppColors.divider,

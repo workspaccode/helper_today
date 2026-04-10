@@ -24,10 +24,8 @@ class _ReportsPageState extends State<ReportsPage> {
     return BlocProvider(
       create: (context) => context.read<ReportCubit>()..loadThisMonth(),
       child: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(
-          backgroundColor: AppColors.background,
-          elevation: 0,
+          appBar: AppBar(
+              elevation: 0,
           title: Text(
             'التقارير',
             style: theme.textTheme.titleLarge?.copyWith(
