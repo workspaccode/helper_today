@@ -55,7 +55,6 @@ class AutoLinkResult {
       matches.where((m) => m.isMediumConfidence).toList();
 }
 
-@lazySingleton
 class SmsAutoLinkService {
   final SmsDao _smsDao;
   final OrdersDao _ordersDao;

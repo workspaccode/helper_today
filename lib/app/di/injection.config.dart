@@ -13,24 +13,41 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../core/platform/biometric/android_biometric_service.dart' as _i101;
+import '../../core/platform/biometric/biometric_service.dart' as _i202;
 import '../../core/platform/sms_inbox_service.dart' as _i285;
 import '../../core/platform/sms_listener_service.dart' as _i166;
 import '../../core/platform/sms_permission_service.dart' as _i62;
 import '../../core/platform/telephony_sms_service.dart' as _i1035;
 import '../../core/services/data_clear_service.dart' as _i406;
+import '../../core/services/notification_service.dart' as _i4;
+import '../../core/services/sms_auto_link_service.dart' as _i148;
 import '../../database/app_database.dart' as _i234;
 import '../../database/daos/categories_dao.dart' as _i658;
+import '../../database/daos/family_transfers_dao.dart' as _i321;
 import '../../database/daos/invoices_dao.dart' as _i47;
 import '../../database/daos/orders_dao.dart' as _i382;
 import '../../database/daos/plans_dao.dart' as _i556;
+import '../../database/daos/recurring_commitments_dao.dart' as _i512;
 import '../../database/daos/report_dao.dart' as _i213;
+import '../../database/daos/savings_goals_dao.dart' as _i678;
 import '../../database/daos/sms_dao.dart' as _i623;
+import '../../features/app_lock/data/repositories/app_lock_repository_impl.dart'
+    as _i501;
+import '../../features/app_lock/domain/repositories/app_lock_repository.dart'
+    as _i303;
+import '../../features/app_lock/presentation/cubit/app_lock_cubit.dart'
+    as _i110;
 import '../../features/categories/data/repositories/category_repository_impl.dart'
     as _i894;
 import '../../features/categories/domain/repositories/category_repository.dart'
     as _i266;
 import '../../features/categories/presentation/cubit/category_cubit.dart'
     as _i93;
+import '../../features/family_transfers/presentation/cubit/family_transfers_cubit.dart'
+    as _i109;
+import '../../features/invoice_generator/presentation/cubit/invoice_generator_cubit.dart'
+    as _i445;
 import '../../features/invoices/data/repositories/invoice_repository_impl.dart'
     as _i240;
 import '../../features/invoices/data/services/invoice_pdf_service.dart'
@@ -61,6 +78,8 @@ import '../../features/plans/domain/repositories/plan_repository.dart' as _i746;
 import '../../features/plans/domain/usecases/get_active_plan.dart' as _i653;
 import '../../features/plans/domain/usecases/switch_plan.dart' as _i520;
 import '../../features/plans/presentation/cubit/plan_cubit.dart' as _i472;
+import '../../features/recurring_commitments/presentation/cubit/recurring_commitments_cubit.dart'
+    as _i821;
 import '../../features/reports/data/repositories/report_repository_impl.dart'
     as _i246;
 import '../../features/reports/data/services/budget_monitor_service.dart'
@@ -68,6 +87,10 @@ import '../../features/reports/data/services/budget_monitor_service.dart'
 import '../../features/reports/domain/repositories/report_repository.dart'
     as _i939;
 import '../../features/reports/presentation/cubit/report_cubit.dart' as _i402;
+import '../../features/salary_report/presentation/cubit/salary_report_cubit.dart'
+    as _i567;
+import '../../features/savings_goals/presentation/cubit/savings_goals_cubit.dart'
+    as _i332;
 import '../../features/settings/data/repositories/settings_repository_impl.dart'
     as _i955;
 import '../../features/settings/domain/repositories/settings_repository.dart'
@@ -105,6 +128,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => sharedPrefsModule.prefs,
       preResolve: true,
     );
+    gh.lazySingleton<_i4.NotificationService>(() => _i4.NotificationService());
     gh.factory<_i62.SmsPermissionService>(
         () => _i1035.AndroidSmsPermissionService());
     gh.factory<_i166.SmsListenerService>(
@@ -130,6 +154,12 @@ extension GetItInjectableX on _i174.GetIt {
         () => databaseModule.plansDao(gh<_i234.AppDatabase>()));
     gh.singleton<_i213.ReportDao>(
         () => databaseModule.reportDao(gh<_i234.AppDatabase>()));
+    gh.singleton<_i321.FamilyTransfersDao>(
+        () => databaseModule.familyTransfersDao(gh<_i234.AppDatabase>()));
+    gh.singleton<_i512.RecurringCommitmentsDao>(
+        () => databaseModule.recurringCommitmentsDao(gh<_i234.AppDatabase>()));
+    gh.singleton<_i678.SavingsGoalsDao>(
+        () => databaseModule.savingsGoalsDao(gh<_i234.AppDatabase>()));
     gh.factory<_i266.CategoryRepository>(
         () => _i894.CategoryRepositoryImpl(gh<_i658.CategoriesDao>()));
     gh.factory<_i939.ReportRepository>(
@@ -144,6 +174,18 @@ extension GetItInjectableX on _i174.GetIt {
         ));
     gh.factory<_i543.OrderRepository>(
         () => _i376.OrderRepositoryImpl(gh<_i382.OrdersDao>()));
+    gh.lazySingleton<_i148.SmsAutoLinkService>(
+        () => servicesModule.smsAutoLinkService(
+              gh<_i623.SmsDao>(),
+              gh<_i382.OrdersDao>(),
+            ));
+    gh.factory<_i202.BiometricService>(() => _i101.AndroidBiometricService());
+    gh.factory<_i303.AppLockRepository>(() => _i501.AppLockRepositoryImpl(
+          gh<_i460.SharedPreferences>(),
+          gh<_i202.BiometricService>(),
+        ));
+    gh.factory<_i110.AppLockCubit>(
+        () => _i110.AppLockCubit(gh<_i303.AppLockRepository>()));
     gh.factory<_i529.SmsRepository>(() => _i971.SmsRepositoryImpl(
           gh<_i623.SmsDao>(),
           gh<_i285.SmsInboxService>(),
@@ -177,12 +219,27 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i543.OrderRepository>(),
           gh<_i632.InvoicePdfService>(),
         ));
+    gh.factory<_i445.InvoiceGeneratorCubit>(
+        () => _i445.InvoiceGeneratorCubit(gh<_i632.InvoicePdfService>()));
+    gh.factory<_i109.FamilyTransfersCubit>(
+        () => _i109.FamilyTransfersCubit(gh<_i321.FamilyTransfersDao>()));
+    gh.factory<_i821.RecurringCommitmentsCubit>(() =>
+        _i821.RecurringCommitmentsCubit(gh<_i512.RecurringCommitmentsDao>()));
+    gh.factory<_i332.SavingsGoalsCubit>(
+        () => _i332.SavingsGoalsCubit(gh<_i678.SavingsGoalsDao>()));
+    gh.factory<_i567.SalaryReportCubit>(() => _i567.SalaryReportCubit(
+          gh<_i382.OrdersDao>(),
+          gh<_i321.FamilyTransfersDao>(),
+          gh<_i512.RecurringCommitmentsDao>(),
+          gh<_i678.SavingsGoalsDao>(),
+        ));
     gh.factory<_i836.SmsTrackerBloc>(() => _i836.SmsTrackerBloc(
           gh<_i529.SmsRepository>(),
           gh<_i62.SmsPermissionService>(),
           gh<_i166.SmsListenerService>(),
           gh<_i433.InvoiceRepository>(),
           gh<_i543.OrderRepository>(),
+          gh<_i148.SmsAutoLinkService>(),
         ));
     gh.factory<_i472.PlanCubit>(() => _i472.PlanCubit(
           gh<_i653.GetActivePlan>(),

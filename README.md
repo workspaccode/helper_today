@@ -23,6 +23,7 @@
 6. [قواعد البيانات](#قواعد-البيانات)
 7. [هيكل الملفات](#هيكل-الملفات)
 8. [إعداد البيئة](#إعداد-البيئة)
+9. [توثيق مفصل](./FEATURES.md)
 
 ---
 
@@ -75,6 +76,31 @@
 ### 6. 🔐 الأمان
 - قفل التطبيق ببصمة/PIN
 - تشفير البيانات المحلية
+
+### 7. 👨‍👩‍👧 تحويلات الأهل (Family Transfers)
+- تتبع التحويلات المالية للأهل
+- دعم العملات المتعددة (SAR, EGP, USD)
+- تقارير شهرية وسنوية
+
+### 8. 🔄 الالتزامات المتكررة (Recurring Commitments)
+- إدارة التزامات شهرية/أسبوعية/سنوية
+- تنبيهات قبل الاستحقاق
+- تحديث تلقائي لتاريخ الاستحقاق
+
+### 9. 🎯 أهداف الادخار (Savings Goals)
+- إنشاء أهداف ادخار متعددة
+- متابعة التقدم towards goals
+- إشعارات عند الوصول لنسبة معينة
+
+### 10. 💰 تقرير الراتب (Salary Report)
+- ملخص شامل للراتب والمصروفات
+- حساب صافي الراتب
+- معدل الادخار
+- تفصيل المصروفات حسب الفئة
+
+### 11. 📄 منشئ الفواتير (Invoice Generator)
+- إنشاء فواتير PDF احترافية
+- طباعة ومشاركة الفواتير
 
 ---
 
@@ -254,12 +280,15 @@ Future<String> getInitialRoute() async {
 
 ```dart
 // DAOs
-- OrdersDao             → إدارة الطلبات
-- SmsDao                → إدارة الرسائل
-- InvoicesDao           → إدارة الفواتير
-- CategoriesDao         → إدارة الفئات
-- PlansDao              → إدارة الخطط
-- ReportDao             → التقارير
+- OrdersDao                    → إدارة الطلبات
+- SmsDao                       → إدارة الرسائل
+- InvoicesDao                  → إدارة الفواتير
+- CategoriesDao                → إدارة الفئات
+- PlansDao                     → إدارة الخطط
+- ReportDao                    → التقارير
+- RecurringCommitmentsDao      → الالتزامات المتكررة
+- FamilyTransfersDao           → تحويلات الأهل
+- SavingsGoalsDao              → أهداف الادخار
 ```
 
 ---
@@ -276,6 +305,9 @@ Future<String> getInitialRoute() async {
 | **categories** | فئات المصروفات |
 | **user_plans** | خطة المستخدم (عادي/مغترب) |
 | **reports** | البيانات المالية المُجمّعة |
+| **recurring_commitments** | الالتزامات المتكررة |
+| **family_transfers** | تحويلات الأهل |
+| **savings_goals** | أهداف الادخار |
 
 ### SharedPreferences Keys (SSOT)
 
@@ -367,13 +399,19 @@ lib/
 │   │   ├── invoices_dao.dart
 │   │   ├── categories_dao.dart
 │   │   ├── plans_dao.dart
-│   │   └── report_dao.dart
+│   │   ├── report_dao.dart
+│   │   ├── recurring_commitments_dao.dart
+│   │   ├── family_transfers_dao.dart
+│   │   └── savings_goals_dao.dart
 │   └── tables/
 │       ├── orders_table.dart
 │       ├── sms_records_table.dart
 │       ├── invoices_table.dart
 │       ├── categories_table.dart
-│       └── user_plans_table.dart
+│       ├── user_plans_table.dart
+│       ├── recurring_commitments_table.dart
+│       ├── family_transfers_table.dart
+│       └── savings_goals_table.dart
 ├── features/
 │   ├── dashboard/
 │   │   └── presentation/
@@ -442,6 +480,13 @@ lib/
 │   │   └── presentation/
 │   │       ├── cubit/
 │   │       └── pages/
+│   ├── family_transfers/         # تحويلات الأهل
+│   ├── recurring_commitments/    # الالتزامات المتكررة
+│   ├── savings_goals/           # أهداف الادخار
+│   ├── salary_report/           # تقرير الراتب
+│   ├── invoice_generator/       # منشئ الفواتير
+│   ├── app_lock/               # قفل التطبيق
+│   ├── notifications/          # الإشعارات
 │   └── categories/
 │       ├── domain/
 │       ├── data/
@@ -552,5 +597,7 @@ MIT License - انظر ملف `LICENSE` للتفاصيل.
 
 ---
 
-**تم إنشاء هذا التوثيق بتاريخ:** 2026-04-13
+**تم إنشاء هذا التوثيق بتاريخ:** 2026-04-14
 **الإصدار:** 1.0.0
+
+> 📚 للحصول على توثيق مفصل لجميع الميزات والخدمات والشاشات، راجع [FEATURES.md](./FEATURES.md)

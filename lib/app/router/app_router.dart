@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:helper_today/app/di/injection.dart';
+import 'package:helper_today/features/app_lock/presentation/cubit/app_lock_cubit.dart';
+import 'package:helper_today/features/app_lock/presentation/pages/app_lock_settings_page.dart';
+import 'package:helper_today/features/app_lock/presentation/pages/lock_screen_page.dart';
 import 'package:helper_today/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:helper_today/features/family_transfers/presentation/cubit/family_transfers_cubit.dart';
+import 'package:helper_today/features/family_transfers/presentation/pages/family_transfers_page.dart';
+import 'package:helper_today/features/invoice_generator/presentation/cubit/invoice_generator_cubit.dart';
+import 'package:helper_today/features/invoice_generator/presentation/pages/invoice_generator_page.dart';
 import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
 import 'package:helper_today/features/invoices/presentation/pages/invoices_page.dart';
 import 'package:helper_today/features/notifications/presentation/pages/notifications_page.dart';
@@ -18,8 +25,14 @@ import 'package:helper_today/features/orders/presentation/pages/orders_page.dart
 import 'package:helper_today/features/orders/presentation/pages/recurring_orders_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/weekly_plan_page.dart';
 import 'package:helper_today/features/plans/presentation/pages/plan_selection_page.dart';
+import 'package:helper_today/features/recurring_commitments/presentation/cubit/recurring_commitments_cubit.dart';
+import 'package:helper_today/features/recurring_commitments/presentation/pages/recurring_commitments_page.dart';
 import 'package:helper_today/features/reports/presentation/cubit/report_cubit.dart';
 import 'package:helper_today/features/reports/presentation/pages/reports_page.dart';
+import 'package:helper_today/features/salary_report/presentation/cubit/salary_report_cubit.dart';
+import 'package:helper_today/features/salary_report/presentation/pages/salary_report_page.dart';
+import 'package:helper_today/features/savings_goals/presentation/cubit/savings_goals_cubit.dart';
+import 'package:helper_today/features/savings_goals/presentation/pages/savings_goals_page.dart';
 import 'package:helper_today/features/search/presentation/pages/search_page.dart';
 import 'package:helper_today/features/settings/presentation/pages/settings_page.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_bloc.dart';
@@ -171,7 +184,49 @@ class AppRouter {
           path: '/settings',
           builder: (context, state) => const SettingsPage(),
         ),
+        GoRoute(
+          path: '/family-transfers',
+          builder: (context, state) => BlocProvider(
+            create: (_) => getIt<FamilyTransfersCubit>(),
+            child: const FamilyTransfersPage(),
+          ),
+        ),
+        GoRoute(
+          path: '/recurring-commitments',
+          builder: (context, state) => BlocProvider(
+            create: (_) => getIt<RecurringCommitmentsCubit>(),
+            child: const RecurringCommitmentsPage(),
+          ),
+        ),
+        GoRoute(
+          path: '/savings-goals',
+          builder: (context, state) => BlocProvider(
+            create: (_) => getIt<SavingsGoalsCubit>(),
+            child: const SavingsGoalsPage(),
+          ),
+        ),
+        GoRoute(
+          path: '/salary-report',
+          builder: (context, state) => BlocProvider(
+            create: (_) => getIt<SalaryReportCubit>(),
+            child: const SalaryReportPage(),
+          ),
+        ),
+        GoRoute(
+          path: '/app-lock',
+          builder: (context, state) => BlocProvider(
+            create: (_) => getIt<AppLockCubit>(),
+            child: const AppLockSettingsPage(),
+          ),
+        ),
       ],
+    ),
+    GoRoute(
+      path: '/lock',
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<AppLockCubit>(),
+        child: const LockScreenPage(),
+      ),
     ),
     GoRoute(
       path: '/banks',
@@ -182,6 +237,13 @@ class AppRouter {
       builder: (context, state) => BlocProvider(
         create: (_) => getIt<SmsTrackerBloc>(),
         child: const AutoLinkingHubPage(),
+      ),
+    ),
+    GoRoute(
+      path: '/create-invoice',
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<InvoiceGeneratorCubit>(),
+        child: const InvoiceGeneratorPage(),
       ),
     ),
   ];

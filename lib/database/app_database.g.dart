@@ -2326,6 +2326,1943 @@ class UserPlansTableCompanion extends UpdateCompanion<UserPlanRow> {
   }
 }
 
+class $RecurringCommitmentsTableTable extends RecurringCommitmentsTable
+    with TableInfo<$RecurringCommitmentsTableTable, RecurringCommitmentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecurringCommitmentsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 200),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+      'amount', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _currencyMeta =
+      const VerificationMeta('currency');
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+      'currency', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('SAR'));
+  @override
+  late final GeneratedColumnWithTypeConverter<RecurrenceType, int>
+      recurrenceType = GeneratedColumn<int>(
+              'recurrence_type', aliasedName, false,
+              type: DriftSqlType.int, requiredDuringInsert: true)
+          .withConverter<RecurrenceType>(
+              $RecurringCommitmentsTableTable.$converterrecurrenceType);
+  static const VerificationMeta _startDateMeta =
+      const VerificationMeta('startDate');
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+      'start_date', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _nextDueDateMeta =
+      const VerificationMeta('nextDueDate');
+  @override
+  late final GeneratedColumn<DateTime> nextDueDate = GeneratedColumn<DateTime>(
+      'next_due_date', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('active'));
+  static const VerificationMeta _categoryIdMeta =
+      const VerificationMeta('categoryId');
+  @override
+  late final GeneratedColumn<int> categoryId = GeneratedColumn<int>(
+      'category_id', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+      'notes', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _notifyBeforeMeta =
+      const VerificationMeta('notifyBefore');
+  @override
+  late final GeneratedColumn<bool> notifyBefore = GeneratedColumn<bool>(
+      'notify_before', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("notify_before" IN (0, 1))'),
+      defaultValue: const Constant(true));
+  static const VerificationMeta _notifyDaysBeforeMeta =
+      const VerificationMeta('notifyDaysBefore');
+  @override
+  late final GeneratedColumn<int> notifyDaysBefore = GeneratedColumn<int>(
+      'notify_days_before', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(2));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        title,
+        amount,
+        currency,
+        recurrenceType,
+        startDate,
+        nextDueDate,
+        status,
+        categoryId,
+        notes,
+        notifyBefore,
+        notifyDaysBefore,
+        createdAt,
+        updatedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recurring_commitments';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<RecurringCommitmentRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(_amountMeta,
+          amount.isAcceptableOrUnknown(data['amount']!, _amountMeta));
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(_currencyMeta,
+          currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta));
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(_startDateMeta,
+          startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta));
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('next_due_date')) {
+      context.handle(
+          _nextDueDateMeta,
+          nextDueDate.isAcceptableOrUnknown(
+              data['next_due_date']!, _nextDueDateMeta));
+    } else if (isInserting) {
+      context.missing(_nextDueDateMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+          _categoryIdMeta,
+          categoryId.isAcceptableOrUnknown(
+              data['category_id']!, _categoryIdMeta));
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+    }
+    if (data.containsKey('notify_before')) {
+      context.handle(
+          _notifyBeforeMeta,
+          notifyBefore.isAcceptableOrUnknown(
+              data['notify_before']!, _notifyBeforeMeta));
+    }
+    if (data.containsKey('notify_days_before')) {
+      context.handle(
+          _notifyDaysBeforeMeta,
+          notifyDaysBefore.isAcceptableOrUnknown(
+              data['notify_days_before']!, _notifyDaysBeforeMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecurringCommitmentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecurringCommitmentRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      amount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}amount'])!,
+      currency: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}currency'])!,
+      recurrenceType: $RecurringCommitmentsTableTable.$converterrecurrenceType
+          .fromSql(attachedDatabase.typeMapping.read(
+              DriftSqlType.int, data['${effectivePrefix}recurrence_type'])!),
+      startDate: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}start_date'])!,
+      nextDueDate: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}next_due_date'])!,
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      categoryId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}category_id']),
+      notes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}notes']),
+      notifyBefore: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}notify_before'])!,
+      notifyDaysBefore: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}notify_days_before'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+    );
+  }
+
+  @override
+  $RecurringCommitmentsTableTable createAlias(String alias) {
+    return $RecurringCommitmentsTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<RecurrenceType, int, int> $converterrecurrenceType =
+      const EnumIndexConverter<RecurrenceType>(RecurrenceType.values);
+}
+
+class RecurringCommitmentRow extends DataClass
+    implements Insertable<RecurringCommitmentRow> {
+  final int id;
+  final String title;
+  final double amount;
+  final String currency;
+  final RecurrenceType recurrenceType;
+  final DateTime startDate;
+  final DateTime nextDueDate;
+  final String status;
+  final int? categoryId;
+  final String? notes;
+  final bool notifyBefore;
+  final int notifyDaysBefore;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const RecurringCommitmentRow(
+      {required this.id,
+      required this.title,
+      required this.amount,
+      required this.currency,
+      required this.recurrenceType,
+      required this.startDate,
+      required this.nextDueDate,
+      required this.status,
+      this.categoryId,
+      this.notes,
+      required this.notifyBefore,
+      required this.notifyDaysBefore,
+      required this.createdAt,
+      required this.updatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    map['amount'] = Variable<double>(amount);
+    map['currency'] = Variable<String>(currency);
+    {
+      map['recurrence_type'] = Variable<int>($RecurringCommitmentsTableTable
+          .$converterrecurrenceType
+          .toSql(recurrenceType));
+    }
+    map['start_date'] = Variable<DateTime>(startDate);
+    map['next_due_date'] = Variable<DateTime>(nextDueDate);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<int>(categoryId);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['notify_before'] = Variable<bool>(notifyBefore);
+    map['notify_days_before'] = Variable<int>(notifyDaysBefore);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  RecurringCommitmentsTableCompanion toCompanion(bool nullToAbsent) {
+    return RecurringCommitmentsTableCompanion(
+      id: Value(id),
+      title: Value(title),
+      amount: Value(amount),
+      currency: Value(currency),
+      recurrenceType: Value(recurrenceType),
+      startDate: Value(startDate),
+      nextDueDate: Value(nextDueDate),
+      status: Value(status),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
+      notes:
+          notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      notifyBefore: Value(notifyBefore),
+      notifyDaysBefore: Value(notifyDaysBefore),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory RecurringCommitmentRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecurringCommitmentRow(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      amount: serializer.fromJson<double>(json['amount']),
+      currency: serializer.fromJson<String>(json['currency']),
+      recurrenceType: $RecurringCommitmentsTableTable.$converterrecurrenceType
+          .fromJson(serializer.fromJson<int>(json['recurrenceType'])),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      nextDueDate: serializer.fromJson<DateTime>(json['nextDueDate']),
+      status: serializer.fromJson<String>(json['status']),
+      categoryId: serializer.fromJson<int?>(json['categoryId']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      notifyBefore: serializer.fromJson<bool>(json['notifyBefore']),
+      notifyDaysBefore: serializer.fromJson<int>(json['notifyDaysBefore']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'amount': serializer.toJson<double>(amount),
+      'currency': serializer.toJson<String>(currency),
+      'recurrenceType': serializer.toJson<int>($RecurringCommitmentsTableTable
+          .$converterrecurrenceType
+          .toJson(recurrenceType)),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'nextDueDate': serializer.toJson<DateTime>(nextDueDate),
+      'status': serializer.toJson<String>(status),
+      'categoryId': serializer.toJson<int?>(categoryId),
+      'notes': serializer.toJson<String?>(notes),
+      'notifyBefore': serializer.toJson<bool>(notifyBefore),
+      'notifyDaysBefore': serializer.toJson<int>(notifyDaysBefore),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  RecurringCommitmentRow copyWith(
+          {int? id,
+          String? title,
+          double? amount,
+          String? currency,
+          RecurrenceType? recurrenceType,
+          DateTime? startDate,
+          DateTime? nextDueDate,
+          String? status,
+          Value<int?> categoryId = const Value.absent(),
+          Value<String?> notes = const Value.absent(),
+          bool? notifyBefore,
+          int? notifyDaysBefore,
+          DateTime? createdAt,
+          DateTime? updatedAt}) =>
+      RecurringCommitmentRow(
+        id: id ?? this.id,
+        title: title ?? this.title,
+        amount: amount ?? this.amount,
+        currency: currency ?? this.currency,
+        recurrenceType: recurrenceType ?? this.recurrenceType,
+        startDate: startDate ?? this.startDate,
+        nextDueDate: nextDueDate ?? this.nextDueDate,
+        status: status ?? this.status,
+        categoryId: categoryId.present ? categoryId.value : this.categoryId,
+        notes: notes.present ? notes.value : this.notes,
+        notifyBefore: notifyBefore ?? this.notifyBefore,
+        notifyDaysBefore: notifyDaysBefore ?? this.notifyDaysBefore,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  RecurringCommitmentRow copyWithCompanion(
+      RecurringCommitmentsTableCompanion data) {
+    return RecurringCommitmentRow(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      recurrenceType: data.recurrenceType.present
+          ? data.recurrenceType.value
+          : this.recurrenceType,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      nextDueDate:
+          data.nextDueDate.present ? data.nextDueDate.value : this.nextDueDate,
+      status: data.status.present ? data.status.value : this.status,
+      categoryId:
+          data.categoryId.present ? data.categoryId.value : this.categoryId,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      notifyBefore: data.notifyBefore.present
+          ? data.notifyBefore.value
+          : this.notifyBefore,
+      notifyDaysBefore: data.notifyDaysBefore.present
+          ? data.notifyDaysBefore.value
+          : this.notifyDaysBefore,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurringCommitmentRow(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('recurrenceType: $recurrenceType, ')
+          ..write('startDate: $startDate, ')
+          ..write('nextDueDate: $nextDueDate, ')
+          ..write('status: $status, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('notes: $notes, ')
+          ..write('notifyBefore: $notifyBefore, ')
+          ..write('notifyDaysBefore: $notifyDaysBefore, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      title,
+      amount,
+      currency,
+      recurrenceType,
+      startDate,
+      nextDueDate,
+      status,
+      categoryId,
+      notes,
+      notifyBefore,
+      notifyDaysBefore,
+      createdAt,
+      updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecurringCommitmentRow &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.amount == this.amount &&
+          other.currency == this.currency &&
+          other.recurrenceType == this.recurrenceType &&
+          other.startDate == this.startDate &&
+          other.nextDueDate == this.nextDueDate &&
+          other.status == this.status &&
+          other.categoryId == this.categoryId &&
+          other.notes == this.notes &&
+          other.notifyBefore == this.notifyBefore &&
+          other.notifyDaysBefore == this.notifyDaysBefore &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class RecurringCommitmentsTableCompanion
+    extends UpdateCompanion<RecurringCommitmentRow> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<double> amount;
+  final Value<String> currency;
+  final Value<RecurrenceType> recurrenceType;
+  final Value<DateTime> startDate;
+  final Value<DateTime> nextDueDate;
+  final Value<String> status;
+  final Value<int?> categoryId;
+  final Value<String?> notes;
+  final Value<bool> notifyBefore;
+  final Value<int> notifyDaysBefore;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const RecurringCommitmentsTableCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.recurrenceType = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.nextDueDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.notifyBefore = const Value.absent(),
+    this.notifyDaysBefore = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  RecurringCommitmentsTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    required double amount,
+    this.currency = const Value.absent(),
+    required RecurrenceType recurrenceType,
+    required DateTime startDate,
+    required DateTime nextDueDate,
+    this.status = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.notifyBefore = const Value.absent(),
+    this.notifyDaysBefore = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  })  : title = Value(title),
+        amount = Value(amount),
+        recurrenceType = Value(recurrenceType),
+        startDate = Value(startDate),
+        nextDueDate = Value(nextDueDate);
+  static Insertable<RecurringCommitmentRow> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<double>? amount,
+    Expression<String>? currency,
+    Expression<int>? recurrenceType,
+    Expression<DateTime>? startDate,
+    Expression<DateTime>? nextDueDate,
+    Expression<String>? status,
+    Expression<int>? categoryId,
+    Expression<String>? notes,
+    Expression<bool>? notifyBefore,
+    Expression<int>? notifyDaysBefore,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (amount != null) 'amount': amount,
+      if (currency != null) 'currency': currency,
+      if (recurrenceType != null) 'recurrence_type': recurrenceType,
+      if (startDate != null) 'start_date': startDate,
+      if (nextDueDate != null) 'next_due_date': nextDueDate,
+      if (status != null) 'status': status,
+      if (categoryId != null) 'category_id': categoryId,
+      if (notes != null) 'notes': notes,
+      if (notifyBefore != null) 'notify_before': notifyBefore,
+      if (notifyDaysBefore != null) 'notify_days_before': notifyDaysBefore,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  RecurringCommitmentsTableCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? title,
+      Value<double>? amount,
+      Value<String>? currency,
+      Value<RecurrenceType>? recurrenceType,
+      Value<DateTime>? startDate,
+      Value<DateTime>? nextDueDate,
+      Value<String>? status,
+      Value<int?>? categoryId,
+      Value<String?>? notes,
+      Value<bool>? notifyBefore,
+      Value<int>? notifyDaysBefore,
+      Value<DateTime>? createdAt,
+      Value<DateTime>? updatedAt}) {
+    return RecurringCommitmentsTableCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      amount: amount ?? this.amount,
+      currency: currency ?? this.currency,
+      recurrenceType: recurrenceType ?? this.recurrenceType,
+      startDate: startDate ?? this.startDate,
+      nextDueDate: nextDueDate ?? this.nextDueDate,
+      status: status ?? this.status,
+      categoryId: categoryId ?? this.categoryId,
+      notes: notes ?? this.notes,
+      notifyBefore: notifyBefore ?? this.notifyBefore,
+      notifyDaysBefore: notifyDaysBefore ?? this.notifyDaysBefore,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (recurrenceType.present) {
+      map['recurrence_type'] = Variable<int>($RecurringCommitmentsTableTable
+          .$converterrecurrenceType
+          .toSql(recurrenceType.value));
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (nextDueDate.present) {
+      map['next_due_date'] = Variable<DateTime>(nextDueDate.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<int>(categoryId.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (notifyBefore.present) {
+      map['notify_before'] = Variable<bool>(notifyBefore.value);
+    }
+    if (notifyDaysBefore.present) {
+      map['notify_days_before'] = Variable<int>(notifyDaysBefore.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurringCommitmentsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('recurrenceType: $recurrenceType, ')
+          ..write('startDate: $startDate, ')
+          ..write('nextDueDate: $nextDueDate, ')
+          ..write('status: $status, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('notes: $notes, ')
+          ..write('notifyBefore: $notifyBefore, ')
+          ..write('notifyDaysBefore: $notifyDaysBefore, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FamilyTransfersTableTable extends FamilyTransfersTable
+    with TableInfo<$FamilyTransfersTableTable, FamilyTransferRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FamilyTransfersTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _recipientNameMeta =
+      const VerificationMeta('recipientName');
+  @override
+  late final GeneratedColumn<String> recipientName = GeneratedColumn<String>(
+      'recipient_name', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 100),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _relationshipMeta =
+      const VerificationMeta('relationship');
+  @override
+  late final GeneratedColumn<String> relationship = GeneratedColumn<String>(
+      'relationship', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('family'));
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+      'amount', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _currencyMeta =
+      const VerificationMeta('currency');
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+      'currency', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('SAR'));
+  static const VerificationMeta _amountInBaseCurrencyMeta =
+      const VerificationMeta('amountInBaseCurrency');
+  @override
+  late final GeneratedColumn<double> amountInBaseCurrency =
+      GeneratedColumn<double>('amount_in_base_currency', aliasedName, true,
+          type: DriftSqlType.double, requiredDuringInsert: false);
+  static const VerificationMeta _transferDateMeta =
+      const VerificationMeta('transferDate');
+  @override
+  late final GeneratedColumn<DateTime> transferDate = GeneratedColumn<DateTime>(
+      'transfer_date', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+      'notes', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('completed'));
+  static const VerificationMeta _smsProofIdMeta =
+      const VerificationMeta('smsProofId');
+  @override
+  late final GeneratedColumn<int> smsProofId = GeneratedColumn<int>(
+      'sms_proof_id', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES sms_records (id) ON DELETE SET NULL'));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        recipientName,
+        relationship,
+        amount,
+        currency,
+        amountInBaseCurrency,
+        transferDate,
+        notes,
+        status,
+        smsProofId,
+        createdAt,
+        updatedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'family_transfers';
+  @override
+  VerificationContext validateIntegrity(Insertable<FamilyTransferRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('recipient_name')) {
+      context.handle(
+          _recipientNameMeta,
+          recipientName.isAcceptableOrUnknown(
+              data['recipient_name']!, _recipientNameMeta));
+    } else if (isInserting) {
+      context.missing(_recipientNameMeta);
+    }
+    if (data.containsKey('relationship')) {
+      context.handle(
+          _relationshipMeta,
+          relationship.isAcceptableOrUnknown(
+              data['relationship']!, _relationshipMeta));
+    }
+    if (data.containsKey('amount')) {
+      context.handle(_amountMeta,
+          amount.isAcceptableOrUnknown(data['amount']!, _amountMeta));
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(_currencyMeta,
+          currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta));
+    }
+    if (data.containsKey('amount_in_base_currency')) {
+      context.handle(
+          _amountInBaseCurrencyMeta,
+          amountInBaseCurrency.isAcceptableOrUnknown(
+              data['amount_in_base_currency']!, _amountInBaseCurrencyMeta));
+    }
+    if (data.containsKey('transfer_date')) {
+      context.handle(
+          _transferDateMeta,
+          transferDate.isAcceptableOrUnknown(
+              data['transfer_date']!, _transferDateMeta));
+    } else if (isInserting) {
+      context.missing(_transferDateMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('sms_proof_id')) {
+      context.handle(
+          _smsProofIdMeta,
+          smsProofId.isAcceptableOrUnknown(
+              data['sms_proof_id']!, _smsProofIdMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FamilyTransferRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FamilyTransferRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      recipientName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}recipient_name'])!,
+      relationship: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}relationship'])!,
+      amount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}amount'])!,
+      currency: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}currency'])!,
+      amountInBaseCurrency: attachedDatabase.typeMapping.read(
+          DriftSqlType.double,
+          data['${effectivePrefix}amount_in_base_currency']),
+      transferDate: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}transfer_date'])!,
+      notes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}notes']),
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      smsProofId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}sms_proof_id']),
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+    );
+  }
+
+  @override
+  $FamilyTransfersTableTable createAlias(String alias) {
+    return $FamilyTransfersTableTable(attachedDatabase, alias);
+  }
+}
+
+class FamilyTransferRow extends DataClass
+    implements Insertable<FamilyTransferRow> {
+  final int id;
+  final String recipientName;
+  final String relationship;
+  final double amount;
+  final String currency;
+  final double? amountInBaseCurrency;
+  final DateTime transferDate;
+  final String? notes;
+  final String status;
+  final int? smsProofId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const FamilyTransferRow(
+      {required this.id,
+      required this.recipientName,
+      required this.relationship,
+      required this.amount,
+      required this.currency,
+      this.amountInBaseCurrency,
+      required this.transferDate,
+      this.notes,
+      required this.status,
+      this.smsProofId,
+      required this.createdAt,
+      required this.updatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['recipient_name'] = Variable<String>(recipientName);
+    map['relationship'] = Variable<String>(relationship);
+    map['amount'] = Variable<double>(amount);
+    map['currency'] = Variable<String>(currency);
+    if (!nullToAbsent || amountInBaseCurrency != null) {
+      map['amount_in_base_currency'] = Variable<double>(amountInBaseCurrency);
+    }
+    map['transfer_date'] = Variable<DateTime>(transferDate);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || smsProofId != null) {
+      map['sms_proof_id'] = Variable<int>(smsProofId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  FamilyTransfersTableCompanion toCompanion(bool nullToAbsent) {
+    return FamilyTransfersTableCompanion(
+      id: Value(id),
+      recipientName: Value(recipientName),
+      relationship: Value(relationship),
+      amount: Value(amount),
+      currency: Value(currency),
+      amountInBaseCurrency: amountInBaseCurrency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amountInBaseCurrency),
+      transferDate: Value(transferDate),
+      notes:
+          notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      status: Value(status),
+      smsProofId: smsProofId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(smsProofId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory FamilyTransferRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FamilyTransferRow(
+      id: serializer.fromJson<int>(json['id']),
+      recipientName: serializer.fromJson<String>(json['recipientName']),
+      relationship: serializer.fromJson<String>(json['relationship']),
+      amount: serializer.fromJson<double>(json['amount']),
+      currency: serializer.fromJson<String>(json['currency']),
+      amountInBaseCurrency:
+          serializer.fromJson<double?>(json['amountInBaseCurrency']),
+      transferDate: serializer.fromJson<DateTime>(json['transferDate']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      status: serializer.fromJson<String>(json['status']),
+      smsProofId: serializer.fromJson<int?>(json['smsProofId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'recipientName': serializer.toJson<String>(recipientName),
+      'relationship': serializer.toJson<String>(relationship),
+      'amount': serializer.toJson<double>(amount),
+      'currency': serializer.toJson<String>(currency),
+      'amountInBaseCurrency': serializer.toJson<double?>(amountInBaseCurrency),
+      'transferDate': serializer.toJson<DateTime>(transferDate),
+      'notes': serializer.toJson<String?>(notes),
+      'status': serializer.toJson<String>(status),
+      'smsProofId': serializer.toJson<int?>(smsProofId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  FamilyTransferRow copyWith(
+          {int? id,
+          String? recipientName,
+          String? relationship,
+          double? amount,
+          String? currency,
+          Value<double?> amountInBaseCurrency = const Value.absent(),
+          DateTime? transferDate,
+          Value<String?> notes = const Value.absent(),
+          String? status,
+          Value<int?> smsProofId = const Value.absent(),
+          DateTime? createdAt,
+          DateTime? updatedAt}) =>
+      FamilyTransferRow(
+        id: id ?? this.id,
+        recipientName: recipientName ?? this.recipientName,
+        relationship: relationship ?? this.relationship,
+        amount: amount ?? this.amount,
+        currency: currency ?? this.currency,
+        amountInBaseCurrency: amountInBaseCurrency.present
+            ? amountInBaseCurrency.value
+            : this.amountInBaseCurrency,
+        transferDate: transferDate ?? this.transferDate,
+        notes: notes.present ? notes.value : this.notes,
+        status: status ?? this.status,
+        smsProofId: smsProofId.present ? smsProofId.value : this.smsProofId,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  FamilyTransferRow copyWithCompanion(FamilyTransfersTableCompanion data) {
+    return FamilyTransferRow(
+      id: data.id.present ? data.id.value : this.id,
+      recipientName: data.recipientName.present
+          ? data.recipientName.value
+          : this.recipientName,
+      relationship: data.relationship.present
+          ? data.relationship.value
+          : this.relationship,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      amountInBaseCurrency: data.amountInBaseCurrency.present
+          ? data.amountInBaseCurrency.value
+          : this.amountInBaseCurrency,
+      transferDate: data.transferDate.present
+          ? data.transferDate.value
+          : this.transferDate,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      status: data.status.present ? data.status.value : this.status,
+      smsProofId:
+          data.smsProofId.present ? data.smsProofId.value : this.smsProofId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FamilyTransferRow(')
+          ..write('id: $id, ')
+          ..write('recipientName: $recipientName, ')
+          ..write('relationship: $relationship, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('amountInBaseCurrency: $amountInBaseCurrency, ')
+          ..write('transferDate: $transferDate, ')
+          ..write('notes: $notes, ')
+          ..write('status: $status, ')
+          ..write('smsProofId: $smsProofId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      recipientName,
+      relationship,
+      amount,
+      currency,
+      amountInBaseCurrency,
+      transferDate,
+      notes,
+      status,
+      smsProofId,
+      createdAt,
+      updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FamilyTransferRow &&
+          other.id == this.id &&
+          other.recipientName == this.recipientName &&
+          other.relationship == this.relationship &&
+          other.amount == this.amount &&
+          other.currency == this.currency &&
+          other.amountInBaseCurrency == this.amountInBaseCurrency &&
+          other.transferDate == this.transferDate &&
+          other.notes == this.notes &&
+          other.status == this.status &&
+          other.smsProofId == this.smsProofId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class FamilyTransfersTableCompanion extends UpdateCompanion<FamilyTransferRow> {
+  final Value<int> id;
+  final Value<String> recipientName;
+  final Value<String> relationship;
+  final Value<double> amount;
+  final Value<String> currency;
+  final Value<double?> amountInBaseCurrency;
+  final Value<DateTime> transferDate;
+  final Value<String?> notes;
+  final Value<String> status;
+  final Value<int?> smsProofId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const FamilyTransfersTableCompanion({
+    this.id = const Value.absent(),
+    this.recipientName = const Value.absent(),
+    this.relationship = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.amountInBaseCurrency = const Value.absent(),
+    this.transferDate = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.smsProofId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  FamilyTransfersTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String recipientName,
+    this.relationship = const Value.absent(),
+    required double amount,
+    this.currency = const Value.absent(),
+    this.amountInBaseCurrency = const Value.absent(),
+    required DateTime transferDate,
+    this.notes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.smsProofId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  })  : recipientName = Value(recipientName),
+        amount = Value(amount),
+        transferDate = Value(transferDate);
+  static Insertable<FamilyTransferRow> custom({
+    Expression<int>? id,
+    Expression<String>? recipientName,
+    Expression<String>? relationship,
+    Expression<double>? amount,
+    Expression<String>? currency,
+    Expression<double>? amountInBaseCurrency,
+    Expression<DateTime>? transferDate,
+    Expression<String>? notes,
+    Expression<String>? status,
+    Expression<int>? smsProofId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (recipientName != null) 'recipient_name': recipientName,
+      if (relationship != null) 'relationship': relationship,
+      if (amount != null) 'amount': amount,
+      if (currency != null) 'currency': currency,
+      if (amountInBaseCurrency != null)
+        'amount_in_base_currency': amountInBaseCurrency,
+      if (transferDate != null) 'transfer_date': transferDate,
+      if (notes != null) 'notes': notes,
+      if (status != null) 'status': status,
+      if (smsProofId != null) 'sms_proof_id': smsProofId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  FamilyTransfersTableCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? recipientName,
+      Value<String>? relationship,
+      Value<double>? amount,
+      Value<String>? currency,
+      Value<double?>? amountInBaseCurrency,
+      Value<DateTime>? transferDate,
+      Value<String?>? notes,
+      Value<String>? status,
+      Value<int?>? smsProofId,
+      Value<DateTime>? createdAt,
+      Value<DateTime>? updatedAt}) {
+    return FamilyTransfersTableCompanion(
+      id: id ?? this.id,
+      recipientName: recipientName ?? this.recipientName,
+      relationship: relationship ?? this.relationship,
+      amount: amount ?? this.amount,
+      currency: currency ?? this.currency,
+      amountInBaseCurrency: amountInBaseCurrency ?? this.amountInBaseCurrency,
+      transferDate: transferDate ?? this.transferDate,
+      notes: notes ?? this.notes,
+      status: status ?? this.status,
+      smsProofId: smsProofId ?? this.smsProofId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (recipientName.present) {
+      map['recipient_name'] = Variable<String>(recipientName.value);
+    }
+    if (relationship.present) {
+      map['relationship'] = Variable<String>(relationship.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (amountInBaseCurrency.present) {
+      map['amount_in_base_currency'] =
+          Variable<double>(amountInBaseCurrency.value);
+    }
+    if (transferDate.present) {
+      map['transfer_date'] = Variable<DateTime>(transferDate.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (smsProofId.present) {
+      map['sms_proof_id'] = Variable<int>(smsProofId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FamilyTransfersTableCompanion(')
+          ..write('id: $id, ')
+          ..write('recipientName: $recipientName, ')
+          ..write('relationship: $relationship, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('amountInBaseCurrency: $amountInBaseCurrency, ')
+          ..write('transferDate: $transferDate, ')
+          ..write('notes: $notes, ')
+          ..write('status: $status, ')
+          ..write('smsProofId: $smsProofId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SavingsGoalsTableTable extends SavingsGoalsTable
+    with TableInfo<$SavingsGoalsTableTable, SavingsGoalRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SavingsGoalsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 200),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _descriptionMeta =
+      const VerificationMeta('description');
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+      'description', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _targetAmountMeta =
+      const VerificationMeta('targetAmount');
+  @override
+  late final GeneratedColumn<double> targetAmount = GeneratedColumn<double>(
+      'target_amount', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _currentAmountMeta =
+      const VerificationMeta('currentAmount');
+  @override
+  late final GeneratedColumn<double> currentAmount = GeneratedColumn<double>(
+      'current_amount', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _currencyMeta =
+      const VerificationMeta('currency');
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+      'currency', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('SAR'));
+  static const VerificationMeta _targetDateMeta =
+      const VerificationMeta('targetDate');
+  @override
+  late final GeneratedColumn<DateTime> targetDate = GeneratedColumn<DateTime>(
+      'target_date', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _categoryIdMeta =
+      const VerificationMeta('categoryId');
+  @override
+  late final GeneratedColumn<int> categoryId = GeneratedColumn<int>(
+      'category_id', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('active'));
+  static const VerificationMeta _notifyOnProgressMeta =
+      const VerificationMeta('notifyOnProgress');
+  @override
+  late final GeneratedColumn<bool> notifyOnProgress = GeneratedColumn<bool>(
+      'notify_on_progress', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("notify_on_progress" IN (0, 1))'),
+      defaultValue: const Constant(true));
+  static const VerificationMeta _notifyPercentageMeta =
+      const VerificationMeta('notifyPercentage');
+  @override
+  late final GeneratedColumn<int> notifyPercentage = GeneratedColumn<int>(
+      'notify_percentage', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(50));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        title,
+        description,
+        targetAmount,
+        currentAmount,
+        currency,
+        targetDate,
+        categoryId,
+        status,
+        notifyOnProgress,
+        notifyPercentage,
+        createdAt,
+        updatedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'savings_goals';
+  @override
+  VerificationContext validateIntegrity(Insertable<SavingsGoalRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+          _descriptionMeta,
+          description.isAcceptableOrUnknown(
+              data['description']!, _descriptionMeta));
+    }
+    if (data.containsKey('target_amount')) {
+      context.handle(
+          _targetAmountMeta,
+          targetAmount.isAcceptableOrUnknown(
+              data['target_amount']!, _targetAmountMeta));
+    } else if (isInserting) {
+      context.missing(_targetAmountMeta);
+    }
+    if (data.containsKey('current_amount')) {
+      context.handle(
+          _currentAmountMeta,
+          currentAmount.isAcceptableOrUnknown(
+              data['current_amount']!, _currentAmountMeta));
+    }
+    if (data.containsKey('currency')) {
+      context.handle(_currencyMeta,
+          currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta));
+    }
+    if (data.containsKey('target_date')) {
+      context.handle(
+          _targetDateMeta,
+          targetDate.isAcceptableOrUnknown(
+              data['target_date']!, _targetDateMeta));
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+          _categoryIdMeta,
+          categoryId.isAcceptableOrUnknown(
+              data['category_id']!, _categoryIdMeta));
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('notify_on_progress')) {
+      context.handle(
+          _notifyOnProgressMeta,
+          notifyOnProgress.isAcceptableOrUnknown(
+              data['notify_on_progress']!, _notifyOnProgressMeta));
+    }
+    if (data.containsKey('notify_percentage')) {
+      context.handle(
+          _notifyPercentageMeta,
+          notifyPercentage.isAcceptableOrUnknown(
+              data['notify_percentage']!, _notifyPercentageMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SavingsGoalRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SavingsGoalRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      description: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}description']),
+      targetAmount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}target_amount'])!,
+      currentAmount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}current_amount'])!,
+      currency: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}currency'])!,
+      targetDate: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}target_date']),
+      categoryId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}category_id']),
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      notifyOnProgress: attachedDatabase.typeMapping.read(
+          DriftSqlType.bool, data['${effectivePrefix}notify_on_progress'])!,
+      notifyPercentage: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}notify_percentage'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+    );
+  }
+
+  @override
+  $SavingsGoalsTableTable createAlias(String alias) {
+    return $SavingsGoalsTableTable(attachedDatabase, alias);
+  }
+}
+
+class SavingsGoalRow extends DataClass implements Insertable<SavingsGoalRow> {
+  final int id;
+  final String title;
+  final String? description;
+  final double targetAmount;
+  final double currentAmount;
+  final String currency;
+  final DateTime? targetDate;
+  final int? categoryId;
+  final String status;
+  final bool notifyOnProgress;
+  final int notifyPercentage;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const SavingsGoalRow(
+      {required this.id,
+      required this.title,
+      this.description,
+      required this.targetAmount,
+      required this.currentAmount,
+      required this.currency,
+      this.targetDate,
+      this.categoryId,
+      required this.status,
+      required this.notifyOnProgress,
+      required this.notifyPercentage,
+      required this.createdAt,
+      required this.updatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    map['target_amount'] = Variable<double>(targetAmount);
+    map['current_amount'] = Variable<double>(currentAmount);
+    map['currency'] = Variable<String>(currency);
+    if (!nullToAbsent || targetDate != null) {
+      map['target_date'] = Variable<DateTime>(targetDate);
+    }
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<int>(categoryId);
+    }
+    map['status'] = Variable<String>(status);
+    map['notify_on_progress'] = Variable<bool>(notifyOnProgress);
+    map['notify_percentage'] = Variable<int>(notifyPercentage);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SavingsGoalsTableCompanion toCompanion(bool nullToAbsent) {
+    return SavingsGoalsTableCompanion(
+      id: Value(id),
+      title: Value(title),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      targetAmount: Value(targetAmount),
+      currentAmount: Value(currentAmount),
+      currency: Value(currency),
+      targetDate: targetDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetDate),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
+      status: Value(status),
+      notifyOnProgress: Value(notifyOnProgress),
+      notifyPercentage: Value(notifyPercentage),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SavingsGoalRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SavingsGoalRow(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      description: serializer.fromJson<String?>(json['description']),
+      targetAmount: serializer.fromJson<double>(json['targetAmount']),
+      currentAmount: serializer.fromJson<double>(json['currentAmount']),
+      currency: serializer.fromJson<String>(json['currency']),
+      targetDate: serializer.fromJson<DateTime?>(json['targetDate']),
+      categoryId: serializer.fromJson<int?>(json['categoryId']),
+      status: serializer.fromJson<String>(json['status']),
+      notifyOnProgress: serializer.fromJson<bool>(json['notifyOnProgress']),
+      notifyPercentage: serializer.fromJson<int>(json['notifyPercentage']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'description': serializer.toJson<String?>(description),
+      'targetAmount': serializer.toJson<double>(targetAmount),
+      'currentAmount': serializer.toJson<double>(currentAmount),
+      'currency': serializer.toJson<String>(currency),
+      'targetDate': serializer.toJson<DateTime?>(targetDate),
+      'categoryId': serializer.toJson<int?>(categoryId),
+      'status': serializer.toJson<String>(status),
+      'notifyOnProgress': serializer.toJson<bool>(notifyOnProgress),
+      'notifyPercentage': serializer.toJson<int>(notifyPercentage),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SavingsGoalRow copyWith(
+          {int? id,
+          String? title,
+          Value<String?> description = const Value.absent(),
+          double? targetAmount,
+          double? currentAmount,
+          String? currency,
+          Value<DateTime?> targetDate = const Value.absent(),
+          Value<int?> categoryId = const Value.absent(),
+          String? status,
+          bool? notifyOnProgress,
+          int? notifyPercentage,
+          DateTime? createdAt,
+          DateTime? updatedAt}) =>
+      SavingsGoalRow(
+        id: id ?? this.id,
+        title: title ?? this.title,
+        description: description.present ? description.value : this.description,
+        targetAmount: targetAmount ?? this.targetAmount,
+        currentAmount: currentAmount ?? this.currentAmount,
+        currency: currency ?? this.currency,
+        targetDate: targetDate.present ? targetDate.value : this.targetDate,
+        categoryId: categoryId.present ? categoryId.value : this.categoryId,
+        status: status ?? this.status,
+        notifyOnProgress: notifyOnProgress ?? this.notifyOnProgress,
+        notifyPercentage: notifyPercentage ?? this.notifyPercentage,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  SavingsGoalRow copyWithCompanion(SavingsGoalsTableCompanion data) {
+    return SavingsGoalRow(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      description:
+          data.description.present ? data.description.value : this.description,
+      targetAmount: data.targetAmount.present
+          ? data.targetAmount.value
+          : this.targetAmount,
+      currentAmount: data.currentAmount.present
+          ? data.currentAmount.value
+          : this.currentAmount,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      targetDate:
+          data.targetDate.present ? data.targetDate.value : this.targetDate,
+      categoryId:
+          data.categoryId.present ? data.categoryId.value : this.categoryId,
+      status: data.status.present ? data.status.value : this.status,
+      notifyOnProgress: data.notifyOnProgress.present
+          ? data.notifyOnProgress.value
+          : this.notifyOnProgress,
+      notifyPercentage: data.notifyPercentage.present
+          ? data.notifyPercentage.value
+          : this.notifyPercentage,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavingsGoalRow(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('targetAmount: $targetAmount, ')
+          ..write('currentAmount: $currentAmount, ')
+          ..write('currency: $currency, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('status: $status, ')
+          ..write('notifyOnProgress: $notifyOnProgress, ')
+          ..write('notifyPercentage: $notifyPercentage, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      title,
+      description,
+      targetAmount,
+      currentAmount,
+      currency,
+      targetDate,
+      categoryId,
+      status,
+      notifyOnProgress,
+      notifyPercentage,
+      createdAt,
+      updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SavingsGoalRow &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.description == this.description &&
+          other.targetAmount == this.targetAmount &&
+          other.currentAmount == this.currentAmount &&
+          other.currency == this.currency &&
+          other.targetDate == this.targetDate &&
+          other.categoryId == this.categoryId &&
+          other.status == this.status &&
+          other.notifyOnProgress == this.notifyOnProgress &&
+          other.notifyPercentage == this.notifyPercentage &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SavingsGoalsTableCompanion extends UpdateCompanion<SavingsGoalRow> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<String?> description;
+  final Value<double> targetAmount;
+  final Value<double> currentAmount;
+  final Value<String> currency;
+  final Value<DateTime?> targetDate;
+  final Value<int?> categoryId;
+  final Value<String> status;
+  final Value<bool> notifyOnProgress;
+  final Value<int> notifyPercentage;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const SavingsGoalsTableCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.description = const Value.absent(),
+    this.targetAmount = const Value.absent(),
+    this.currentAmount = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.targetDate = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.status = const Value.absent(),
+    this.notifyOnProgress = const Value.absent(),
+    this.notifyPercentage = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  SavingsGoalsTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    this.description = const Value.absent(),
+    required double targetAmount,
+    this.currentAmount = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.targetDate = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.status = const Value.absent(),
+    this.notifyOnProgress = const Value.absent(),
+    this.notifyPercentage = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  })  : title = Value(title),
+        targetAmount = Value(targetAmount);
+  static Insertable<SavingsGoalRow> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<String>? description,
+    Expression<double>? targetAmount,
+    Expression<double>? currentAmount,
+    Expression<String>? currency,
+    Expression<DateTime>? targetDate,
+    Expression<int>? categoryId,
+    Expression<String>? status,
+    Expression<bool>? notifyOnProgress,
+    Expression<int>? notifyPercentage,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (description != null) 'description': description,
+      if (targetAmount != null) 'target_amount': targetAmount,
+      if (currentAmount != null) 'current_amount': currentAmount,
+      if (currency != null) 'currency': currency,
+      if (targetDate != null) 'target_date': targetDate,
+      if (categoryId != null) 'category_id': categoryId,
+      if (status != null) 'status': status,
+      if (notifyOnProgress != null) 'notify_on_progress': notifyOnProgress,
+      if (notifyPercentage != null) 'notify_percentage': notifyPercentage,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  SavingsGoalsTableCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? title,
+      Value<String?>? description,
+      Value<double>? targetAmount,
+      Value<double>? currentAmount,
+      Value<String>? currency,
+      Value<DateTime?>? targetDate,
+      Value<int?>? categoryId,
+      Value<String>? status,
+      Value<bool>? notifyOnProgress,
+      Value<int>? notifyPercentage,
+      Value<DateTime>? createdAt,
+      Value<DateTime>? updatedAt}) {
+    return SavingsGoalsTableCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      targetAmount: targetAmount ?? this.targetAmount,
+      currentAmount: currentAmount ?? this.currentAmount,
+      currency: currency ?? this.currency,
+      targetDate: targetDate ?? this.targetDate,
+      categoryId: categoryId ?? this.categoryId,
+      status: status ?? this.status,
+      notifyOnProgress: notifyOnProgress ?? this.notifyOnProgress,
+      notifyPercentage: notifyPercentage ?? this.notifyPercentage,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (targetAmount.present) {
+      map['target_amount'] = Variable<double>(targetAmount.value);
+    }
+    if (currentAmount.present) {
+      map['current_amount'] = Variable<double>(currentAmount.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (targetDate.present) {
+      map['target_date'] = Variable<DateTime>(targetDate.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<int>(categoryId.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (notifyOnProgress.present) {
+      map['notify_on_progress'] = Variable<bool>(notifyOnProgress.value);
+    }
+    if (notifyPercentage.present) {
+      map['notify_percentage'] = Variable<int>(notifyPercentage.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavingsGoalsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('targetAmount: $targetAmount, ')
+          ..write('currentAmount: $currentAmount, ')
+          ..write('currency: $currency, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('status: $status, ')
+          ..write('notifyOnProgress: $notifyOnProgress, ')
+          ..write('notifyPercentage: $notifyPercentage, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2336,12 +4273,24 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $OrdersTableTable ordersTable = $OrdersTableTable(this);
   late final $InvoicesTableTable invoicesTable = $InvoicesTableTable(this);
   late final $UserPlansTableTable userPlansTable = $UserPlansTableTable(this);
+  late final $RecurringCommitmentsTableTable recurringCommitmentsTable =
+      $RecurringCommitmentsTableTable(this);
+  late final $FamilyTransfersTableTable familyTransfersTable =
+      $FamilyTransfersTableTable(this);
+  late final $SavingsGoalsTableTable savingsGoalsTable =
+      $SavingsGoalsTableTable(this);
   late final OrdersDao ordersDao = OrdersDao(this as AppDatabase);
   late final InvoicesDao invoicesDao = InvoicesDao(this as AppDatabase);
   late final SmsDao smsDao = SmsDao(this as AppDatabase);
   late final CategoriesDao categoriesDao = CategoriesDao(this as AppDatabase);
   late final PlansDao plansDao = PlansDao(this as AppDatabase);
   late final ReportDao reportDao = ReportDao(this as AppDatabase);
+  late final RecurringCommitmentsDao recurringCommitmentsDao =
+      RecurringCommitmentsDao(this as AppDatabase);
+  late final FamilyTransfersDao familyTransfersDao =
+      FamilyTransfersDao(this as AppDatabase);
+  late final SavingsGoalsDao savingsGoalsDao =
+      SavingsGoalsDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2351,7 +4300,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         smsRecordsTable,
         ordersTable,
         invoicesTable,
-        userPlansTable
+        userPlansTable,
+        recurringCommitmentsTable,
+        familyTransfersTable,
+        savingsGoalsTable
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
@@ -2375,6 +4327,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
                 limitUpdateKind: UpdateKind.delete),
             result: [
               TableUpdate('invoices', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('sms_records',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('family_transfers', kind: UpdateKind.update),
             ],
           ),
         ],
@@ -2713,6 +4672,25 @@ final class $$SmsRecordsTableTableReferences
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
+
+  static MultiTypedResultKey<$FamilyTransfersTableTable,
+      List<FamilyTransferRow>> _familyTransfersTableRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.familyTransfersTable,
+          aliasName: $_aliasNameGenerator(
+              db.smsRecordsTable.id, db.familyTransfersTable.smsProofId));
+
+  $$FamilyTransfersTableTableProcessedTableManager
+      get familyTransfersTableRefs {
+    final manager =
+        $$FamilyTransfersTableTableTableManager($_db, $_db.familyTransfersTable)
+            .filter((f) => f.smsProofId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_familyTransfersTableRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
 }
 
 class $$SmsRecordsTableTableFilterComposer
@@ -2775,6 +4753,28 @@ class $$SmsRecordsTableTableFilterComposer
             $$OrdersTableTableFilterComposer(
               $db: $db,
               $table: $db.ordersTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> familyTransfersTableRefs(
+      Expression<bool> Function($$FamilyTransfersTableTableFilterComposer f)
+          f) {
+    final $$FamilyTransfersTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.familyTransfersTable,
+        getReferencedColumn: (t) => t.smsProofId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$FamilyTransfersTableTableFilterComposer(
+              $db: $db,
+              $table: $db.familyTransfersTable,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -2897,6 +4897,29 @@ class $$SmsRecordsTableTableAnnotationComposer
             ));
     return f(composer);
   }
+
+  Expression<T> familyTransfersTableRefs<T extends Object>(
+      Expression<T> Function($$FamilyTransfersTableTableAnnotationComposer a)
+          f) {
+    final $$FamilyTransfersTableTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.familyTransfersTable,
+            getReferencedColumn: (t) => t.smsProofId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$FamilyTransfersTableTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.familyTransfersTable,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
 }
 
 class $$SmsRecordsTableTableTableManager extends RootTableManager<
@@ -2910,7 +4933,8 @@ class $$SmsRecordsTableTableTableManager extends RootTableManager<
     $$SmsRecordsTableTableUpdateCompanionBuilder,
     (SmsRecordRow, $$SmsRecordsTableTableReferences),
     SmsRecordRow,
-    PrefetchHooks Function({bool ordersTableRefs})> {
+    PrefetchHooks Function(
+        {bool ordersTableRefs, bool familyTransfersTableRefs})> {
   $$SmsRecordsTableTableTableManager(
       _$AppDatabase db, $SmsRecordsTableTable table)
       : super(TableManagerState(
@@ -2984,10 +5008,14 @@ class $$SmsRecordsTableTableTableManager extends RootTableManager<
                     $$SmsRecordsTableTableReferences(db, table, e)
                   ))
               .toList(),
-          prefetchHooksCallback: ({ordersTableRefs = false}) {
+          prefetchHooksCallback: (
+              {ordersTableRefs = false, familyTransfersTableRefs = false}) {
             return PrefetchHooks(
               db: db,
-              explicitlyWatchedTables: [if (ordersTableRefs) db.ordersTable],
+              explicitlyWatchedTables: [
+                if (ordersTableRefs) db.ordersTable,
+                if (familyTransfersTableRefs) db.familyTransfersTable
+              ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
@@ -3003,6 +5031,19 @@ class $$SmsRecordsTableTableTableManager extends RootTableManager<
                         referencedItemsForCurrentItem: (item,
                                 referencedItems) =>
                             referencedItems.where((e) => e.smsId == item.id),
+                        typedResults: items),
+                  if (familyTransfersTableRefs)
+                    await $_getPrefetchedData<SmsRecordRow,
+                            $SmsRecordsTableTable, FamilyTransferRow>(
+                        currentTable: table,
+                        referencedTable: $$SmsRecordsTableTableReferences
+                            ._familyTransfersTableRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$SmsRecordsTableTableReferences(db, table, p0)
+                                .familyTransfersTableRefs,
+                        referencedItemsForCurrentItem:
+                            (item, referencedItems) => referencedItems
+                                .where((e) => e.smsProofId == item.id),
                         typedResults: items)
                 ];
               },
@@ -3022,7 +5063,8 @@ typedef $$SmsRecordsTableTableProcessedTableManager = ProcessedTableManager<
     $$SmsRecordsTableTableUpdateCompanionBuilder,
     (SmsRecordRow, $$SmsRecordsTableTableReferences),
     SmsRecordRow,
-    PrefetchHooks Function({bool ordersTableRefs})>;
+    PrefetchHooks Function(
+        {bool ordersTableRefs, bool familyTransfersTableRefs})>;
 typedef $$OrdersTableTableCreateCompanionBuilder = OrdersTableCompanion
     Function({
   Value<int> id,
@@ -4051,6 +6093,1003 @@ typedef $$UserPlansTableTableProcessedTableManager = ProcessedTableManager<
     ),
     UserPlanRow,
     PrefetchHooks Function()>;
+typedef $$RecurringCommitmentsTableTableCreateCompanionBuilder
+    = RecurringCommitmentsTableCompanion Function({
+  Value<int> id,
+  required String title,
+  required double amount,
+  Value<String> currency,
+  required RecurrenceType recurrenceType,
+  required DateTime startDate,
+  required DateTime nextDueDate,
+  Value<String> status,
+  Value<int?> categoryId,
+  Value<String?> notes,
+  Value<bool> notifyBefore,
+  Value<int> notifyDaysBefore,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+typedef $$RecurringCommitmentsTableTableUpdateCompanionBuilder
+    = RecurringCommitmentsTableCompanion Function({
+  Value<int> id,
+  Value<String> title,
+  Value<double> amount,
+  Value<String> currency,
+  Value<RecurrenceType> recurrenceType,
+  Value<DateTime> startDate,
+  Value<DateTime> nextDueDate,
+  Value<String> status,
+  Value<int?> categoryId,
+  Value<String?> notes,
+  Value<bool> notifyBefore,
+  Value<int> notifyDaysBefore,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+
+class $$RecurringCommitmentsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $RecurringCommitmentsTableTable> {
+  $$RecurringCommitmentsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get amount => $composableBuilder(
+      column: $table.amount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currency => $composableBuilder(
+      column: $table.currency, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<RecurrenceType, RecurrenceType, int>
+      get recurrenceType => $composableBuilder(
+          column: $table.recurrenceType,
+          builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+      column: $table.startDate, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get nextDueDate => $composableBuilder(
+      column: $table.nextDueDate, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get categoryId => $composableBuilder(
+      column: $table.categoryId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get notifyBefore => $composableBuilder(
+      column: $table.notifyBefore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get notifyDaysBefore => $composableBuilder(
+      column: $table.notifyDaysBefore,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$RecurringCommitmentsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecurringCommitmentsTableTable> {
+  $$RecurringCommitmentsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+      column: $table.amount, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+      column: $table.currency, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get recurrenceType => $composableBuilder(
+      column: $table.recurrenceType,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+      column: $table.startDate, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get nextDueDate => $composableBuilder(
+      column: $table.nextDueDate, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get categoryId => $composableBuilder(
+      column: $table.categoryId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get notifyBefore => $composableBuilder(
+      column: $table.notifyBefore,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get notifyDaysBefore => $composableBuilder(
+      column: $table.notifyDaysBefore,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$RecurringCommitmentsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecurringCommitmentsTableTable> {
+  $$RecurringCommitmentsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<RecurrenceType, int> get recurrenceType =>
+      $composableBuilder(
+          column: $table.recurrenceType, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get nextDueDate => $composableBuilder(
+      column: $table.nextDueDate, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get categoryId => $composableBuilder(
+      column: $table.categoryId, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get notifyBefore => $composableBuilder(
+      column: $table.notifyBefore, builder: (column) => column);
+
+  GeneratedColumn<int> get notifyDaysBefore => $composableBuilder(
+      column: $table.notifyDaysBefore, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$RecurringCommitmentsTableTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $RecurringCommitmentsTableTable,
+    RecurringCommitmentRow,
+    $$RecurringCommitmentsTableTableFilterComposer,
+    $$RecurringCommitmentsTableTableOrderingComposer,
+    $$RecurringCommitmentsTableTableAnnotationComposer,
+    $$RecurringCommitmentsTableTableCreateCompanionBuilder,
+    $$RecurringCommitmentsTableTableUpdateCompanionBuilder,
+    (
+      RecurringCommitmentRow,
+      BaseReferences<_$AppDatabase, $RecurringCommitmentsTableTable,
+          RecurringCommitmentRow>
+    ),
+    RecurringCommitmentRow,
+    PrefetchHooks Function()> {
+  $$RecurringCommitmentsTableTableTableManager(
+      _$AppDatabase db, $RecurringCommitmentsTableTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecurringCommitmentsTableTableFilterComposer(
+                  $db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RecurringCommitmentsTableTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RecurringCommitmentsTableTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> title = const Value.absent(),
+            Value<double> amount = const Value.absent(),
+            Value<String> currency = const Value.absent(),
+            Value<RecurrenceType> recurrenceType = const Value.absent(),
+            Value<DateTime> startDate = const Value.absent(),
+            Value<DateTime> nextDueDate = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<int?> categoryId = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+            Value<bool> notifyBefore = const Value.absent(),
+            Value<int> notifyDaysBefore = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              RecurringCommitmentsTableCompanion(
+            id: id,
+            title: title,
+            amount: amount,
+            currency: currency,
+            recurrenceType: recurrenceType,
+            startDate: startDate,
+            nextDueDate: nextDueDate,
+            status: status,
+            categoryId: categoryId,
+            notes: notes,
+            notifyBefore: notifyBefore,
+            notifyDaysBefore: notifyDaysBefore,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String title,
+            required double amount,
+            Value<String> currency = const Value.absent(),
+            required RecurrenceType recurrenceType,
+            required DateTime startDate,
+            required DateTime nextDueDate,
+            Value<String> status = const Value.absent(),
+            Value<int?> categoryId = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+            Value<bool> notifyBefore = const Value.absent(),
+            Value<int> notifyDaysBefore = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              RecurringCommitmentsTableCompanion.insert(
+            id: id,
+            title: title,
+            amount: amount,
+            currency: currency,
+            recurrenceType: recurrenceType,
+            startDate: startDate,
+            nextDueDate: nextDueDate,
+            status: status,
+            categoryId: categoryId,
+            notes: notes,
+            notifyBefore: notifyBefore,
+            notifyDaysBefore: notifyDaysBefore,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$RecurringCommitmentsTableTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $RecurringCommitmentsTableTable,
+        RecurringCommitmentRow,
+        $$RecurringCommitmentsTableTableFilterComposer,
+        $$RecurringCommitmentsTableTableOrderingComposer,
+        $$RecurringCommitmentsTableTableAnnotationComposer,
+        $$RecurringCommitmentsTableTableCreateCompanionBuilder,
+        $$RecurringCommitmentsTableTableUpdateCompanionBuilder,
+        (
+          RecurringCommitmentRow,
+          BaseReferences<_$AppDatabase, $RecurringCommitmentsTableTable,
+              RecurringCommitmentRow>
+        ),
+        RecurringCommitmentRow,
+        PrefetchHooks Function()>;
+typedef $$FamilyTransfersTableTableCreateCompanionBuilder
+    = FamilyTransfersTableCompanion Function({
+  Value<int> id,
+  required String recipientName,
+  Value<String> relationship,
+  required double amount,
+  Value<String> currency,
+  Value<double?> amountInBaseCurrency,
+  required DateTime transferDate,
+  Value<String?> notes,
+  Value<String> status,
+  Value<int?> smsProofId,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+typedef $$FamilyTransfersTableTableUpdateCompanionBuilder
+    = FamilyTransfersTableCompanion Function({
+  Value<int> id,
+  Value<String> recipientName,
+  Value<String> relationship,
+  Value<double> amount,
+  Value<String> currency,
+  Value<double?> amountInBaseCurrency,
+  Value<DateTime> transferDate,
+  Value<String?> notes,
+  Value<String> status,
+  Value<int?> smsProofId,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+
+final class $$FamilyTransfersTableTableReferences extends BaseReferences<
+    _$AppDatabase, $FamilyTransfersTableTable, FamilyTransferRow> {
+  $$FamilyTransfersTableTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $SmsRecordsTableTable _smsProofIdTable(_$AppDatabase db) =>
+      db.smsRecordsTable.createAlias($_aliasNameGenerator(
+          db.familyTransfersTable.smsProofId, db.smsRecordsTable.id));
+
+  $$SmsRecordsTableTableProcessedTableManager? get smsProofId {
+    final $_column = $_itemColumn<int>('sms_proof_id');
+    if ($_column == null) return null;
+    final manager =
+        $$SmsRecordsTableTableTableManager($_db, $_db.smsRecordsTable)
+            .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_smsProofIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$FamilyTransfersTableTableFilterComposer
+    extends Composer<_$AppDatabase, $FamilyTransfersTableTable> {
+  $$FamilyTransfersTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get recipientName => $composableBuilder(
+      column: $table.recipientName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get relationship => $composableBuilder(
+      column: $table.relationship, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get amount => $composableBuilder(
+      column: $table.amount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currency => $composableBuilder(
+      column: $table.currency, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get amountInBaseCurrency => $composableBuilder(
+      column: $table.amountInBaseCurrency,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get transferDate => $composableBuilder(
+      column: $table.transferDate, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  $$SmsRecordsTableTableFilterComposer get smsProofId {
+    final $$SmsRecordsTableTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.smsProofId,
+        referencedTable: $db.smsRecordsTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$SmsRecordsTableTableFilterComposer(
+              $db: $db,
+              $table: $db.smsRecordsTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$FamilyTransfersTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $FamilyTransfersTableTable> {
+  $$FamilyTransfersTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get recipientName => $composableBuilder(
+      column: $table.recipientName,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get relationship => $composableBuilder(
+      column: $table.relationship,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+      column: $table.amount, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+      column: $table.currency, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get amountInBaseCurrency => $composableBuilder(
+      column: $table.amountInBaseCurrency,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get transferDate => $composableBuilder(
+      column: $table.transferDate,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  $$SmsRecordsTableTableOrderingComposer get smsProofId {
+    final $$SmsRecordsTableTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.smsProofId,
+        referencedTable: $db.smsRecordsTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$SmsRecordsTableTableOrderingComposer(
+              $db: $db,
+              $table: $db.smsRecordsTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$FamilyTransfersTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FamilyTransfersTableTable> {
+  $$FamilyTransfersTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get recipientName => $composableBuilder(
+      column: $table.recipientName, builder: (column) => column);
+
+  GeneratedColumn<String> get relationship => $composableBuilder(
+      column: $table.relationship, builder: (column) => column);
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<double> get amountInBaseCurrency => $composableBuilder(
+      column: $table.amountInBaseCurrency, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get transferDate => $composableBuilder(
+      column: $table.transferDate, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$SmsRecordsTableTableAnnotationComposer get smsProofId {
+    final $$SmsRecordsTableTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.smsProofId,
+        referencedTable: $db.smsRecordsTable,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$SmsRecordsTableTableAnnotationComposer(
+              $db: $db,
+              $table: $db.smsRecordsTable,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$FamilyTransfersTableTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $FamilyTransfersTableTable,
+    FamilyTransferRow,
+    $$FamilyTransfersTableTableFilterComposer,
+    $$FamilyTransfersTableTableOrderingComposer,
+    $$FamilyTransfersTableTableAnnotationComposer,
+    $$FamilyTransfersTableTableCreateCompanionBuilder,
+    $$FamilyTransfersTableTableUpdateCompanionBuilder,
+    (FamilyTransferRow, $$FamilyTransfersTableTableReferences),
+    FamilyTransferRow,
+    PrefetchHooks Function({bool smsProofId})> {
+  $$FamilyTransfersTableTableTableManager(
+      _$AppDatabase db, $FamilyTransfersTableTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FamilyTransfersTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FamilyTransfersTableTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FamilyTransfersTableTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> recipientName = const Value.absent(),
+            Value<String> relationship = const Value.absent(),
+            Value<double> amount = const Value.absent(),
+            Value<String> currency = const Value.absent(),
+            Value<double?> amountInBaseCurrency = const Value.absent(),
+            Value<DateTime> transferDate = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<int?> smsProofId = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              FamilyTransfersTableCompanion(
+            id: id,
+            recipientName: recipientName,
+            relationship: relationship,
+            amount: amount,
+            currency: currency,
+            amountInBaseCurrency: amountInBaseCurrency,
+            transferDate: transferDate,
+            notes: notes,
+            status: status,
+            smsProofId: smsProofId,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String recipientName,
+            Value<String> relationship = const Value.absent(),
+            required double amount,
+            Value<String> currency = const Value.absent(),
+            Value<double?> amountInBaseCurrency = const Value.absent(),
+            required DateTime transferDate,
+            Value<String?> notes = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<int?> smsProofId = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              FamilyTransfersTableCompanion.insert(
+            id: id,
+            recipientName: recipientName,
+            relationship: relationship,
+            amount: amount,
+            currency: currency,
+            amountInBaseCurrency: amountInBaseCurrency,
+            transferDate: transferDate,
+            notes: notes,
+            status: status,
+            smsProofId: smsProofId,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable(table),
+                    $$FamilyTransfersTableTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({smsProofId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (smsProofId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.smsProofId,
+                    referencedTable: $$FamilyTransfersTableTableReferences
+                        ._smsProofIdTable(db),
+                    referencedColumn: $$FamilyTransfersTableTableReferences
+                        ._smsProofIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$FamilyTransfersTableTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $FamilyTransfersTableTable,
+        FamilyTransferRow,
+        $$FamilyTransfersTableTableFilterComposer,
+        $$FamilyTransfersTableTableOrderingComposer,
+        $$FamilyTransfersTableTableAnnotationComposer,
+        $$FamilyTransfersTableTableCreateCompanionBuilder,
+        $$FamilyTransfersTableTableUpdateCompanionBuilder,
+        (FamilyTransferRow, $$FamilyTransfersTableTableReferences),
+        FamilyTransferRow,
+        PrefetchHooks Function({bool smsProofId})>;
+typedef $$SavingsGoalsTableTableCreateCompanionBuilder
+    = SavingsGoalsTableCompanion Function({
+  Value<int> id,
+  required String title,
+  Value<String?> description,
+  required double targetAmount,
+  Value<double> currentAmount,
+  Value<String> currency,
+  Value<DateTime?> targetDate,
+  Value<int?> categoryId,
+  Value<String> status,
+  Value<bool> notifyOnProgress,
+  Value<int> notifyPercentage,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+typedef $$SavingsGoalsTableTableUpdateCompanionBuilder
+    = SavingsGoalsTableCompanion Function({
+  Value<int> id,
+  Value<String> title,
+  Value<String?> description,
+  Value<double> targetAmount,
+  Value<double> currentAmount,
+  Value<String> currency,
+  Value<DateTime?> targetDate,
+  Value<int?> categoryId,
+  Value<String> status,
+  Value<bool> notifyOnProgress,
+  Value<int> notifyPercentage,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+
+class $$SavingsGoalsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $SavingsGoalsTableTable> {
+  $$SavingsGoalsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get description => $composableBuilder(
+      column: $table.description, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get targetAmount => $composableBuilder(
+      column: $table.targetAmount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get currentAmount => $composableBuilder(
+      column: $table.currentAmount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currency => $composableBuilder(
+      column: $table.currency, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get targetDate => $composableBuilder(
+      column: $table.targetDate, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get categoryId => $composableBuilder(
+      column: $table.categoryId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get notifyOnProgress => $composableBuilder(
+      column: $table.notifyOnProgress,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get notifyPercentage => $composableBuilder(
+      column: $table.notifyPercentage,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$SavingsGoalsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $SavingsGoalsTableTable> {
+  $$SavingsGoalsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get description => $composableBuilder(
+      column: $table.description, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get targetAmount => $composableBuilder(
+      column: $table.targetAmount,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get currentAmount => $composableBuilder(
+      column: $table.currentAmount,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+      column: $table.currency, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get targetDate => $composableBuilder(
+      column: $table.targetDate, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get categoryId => $composableBuilder(
+      column: $table.categoryId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get notifyOnProgress => $composableBuilder(
+      column: $table.notifyOnProgress,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get notifyPercentage => $composableBuilder(
+      column: $table.notifyPercentage,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$SavingsGoalsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SavingsGoalsTableTable> {
+  $$SavingsGoalsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+      column: $table.description, builder: (column) => column);
+
+  GeneratedColumn<double> get targetAmount => $composableBuilder(
+      column: $table.targetAmount, builder: (column) => column);
+
+  GeneratedColumn<double> get currentAmount => $composableBuilder(
+      column: $table.currentAmount, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get targetDate => $composableBuilder(
+      column: $table.targetDate, builder: (column) => column);
+
+  GeneratedColumn<int> get categoryId => $composableBuilder(
+      column: $table.categoryId, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<bool> get notifyOnProgress => $composableBuilder(
+      column: $table.notifyOnProgress, builder: (column) => column);
+
+  GeneratedColumn<int> get notifyPercentage => $composableBuilder(
+      column: $table.notifyPercentage, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$SavingsGoalsTableTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $SavingsGoalsTableTable,
+    SavingsGoalRow,
+    $$SavingsGoalsTableTableFilterComposer,
+    $$SavingsGoalsTableTableOrderingComposer,
+    $$SavingsGoalsTableTableAnnotationComposer,
+    $$SavingsGoalsTableTableCreateCompanionBuilder,
+    $$SavingsGoalsTableTableUpdateCompanionBuilder,
+    (
+      SavingsGoalRow,
+      BaseReferences<_$AppDatabase, $SavingsGoalsTableTable, SavingsGoalRow>
+    ),
+    SavingsGoalRow,
+    PrefetchHooks Function()> {
+  $$SavingsGoalsTableTableTableManager(
+      _$AppDatabase db, $SavingsGoalsTableTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SavingsGoalsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SavingsGoalsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SavingsGoalsTableTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> title = const Value.absent(),
+            Value<String?> description = const Value.absent(),
+            Value<double> targetAmount = const Value.absent(),
+            Value<double> currentAmount = const Value.absent(),
+            Value<String> currency = const Value.absent(),
+            Value<DateTime?> targetDate = const Value.absent(),
+            Value<int?> categoryId = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<bool> notifyOnProgress = const Value.absent(),
+            Value<int> notifyPercentage = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              SavingsGoalsTableCompanion(
+            id: id,
+            title: title,
+            description: description,
+            targetAmount: targetAmount,
+            currentAmount: currentAmount,
+            currency: currency,
+            targetDate: targetDate,
+            categoryId: categoryId,
+            status: status,
+            notifyOnProgress: notifyOnProgress,
+            notifyPercentage: notifyPercentage,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String title,
+            Value<String?> description = const Value.absent(),
+            required double targetAmount,
+            Value<double> currentAmount = const Value.absent(),
+            Value<String> currency = const Value.absent(),
+            Value<DateTime?> targetDate = const Value.absent(),
+            Value<int?> categoryId = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<bool> notifyOnProgress = const Value.absent(),
+            Value<int> notifyPercentage = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              SavingsGoalsTableCompanion.insert(
+            id: id,
+            title: title,
+            description: description,
+            targetAmount: targetAmount,
+            currentAmount: currentAmount,
+            currency: currency,
+            targetDate: targetDate,
+            categoryId: categoryId,
+            status: status,
+            notifyOnProgress: notifyOnProgress,
+            notifyPercentage: notifyPercentage,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$SavingsGoalsTableTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $SavingsGoalsTableTable,
+    SavingsGoalRow,
+    $$SavingsGoalsTableTableFilterComposer,
+    $$SavingsGoalsTableTableOrderingComposer,
+    $$SavingsGoalsTableTableAnnotationComposer,
+    $$SavingsGoalsTableTableCreateCompanionBuilder,
+    $$SavingsGoalsTableTableUpdateCompanionBuilder,
+    (
+      SavingsGoalRow,
+      BaseReferences<_$AppDatabase, $SavingsGoalsTableTable, SavingsGoalRow>
+    ),
+    SavingsGoalRow,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4065,4 +7104,11 @@ class $AppDatabaseManager {
       $$InvoicesTableTableTableManager(_db, _db.invoicesTable);
   $$UserPlansTableTableTableManager get userPlansTable =>
       $$UserPlansTableTableTableManager(_db, _db.userPlansTable);
+  $$RecurringCommitmentsTableTableTableManager get recurringCommitmentsTable =>
+      $$RecurringCommitmentsTableTableTableManager(
+          _db, _db.recurringCommitmentsTable);
+  $$FamilyTransfersTableTableTableManager get familyTransfersTable =>
+      $$FamilyTransfersTableTableTableManager(_db, _db.familyTransfersTable);
+  $$SavingsGoalsTableTableTableManager get savingsGoalsTable =>
+      $$SavingsGoalsTableTableTableManager(_db, _db.savingsGoalsTable);
 }
