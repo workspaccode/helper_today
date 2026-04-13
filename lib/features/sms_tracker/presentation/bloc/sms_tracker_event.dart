@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:helper_today/core/services/sms_auto_link_service.dart';
 import 'package:helper_today/features/sms_tracker/domain/entities/sms_record_entity.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_filter.dart';
 
@@ -81,4 +82,34 @@ class SmsFilterChanged extends SmsTrackerEvent {
 
   @override
   List<Object?> get props => [filter];
+}
+
+/// Find potential auto-link matches
+class AutoLinkFindMatches extends SmsTrackerEvent {
+  const AutoLinkFindMatches();
+}
+
+/// Run auto-linking for all high-confidence matches
+class AutoLinkExecuteAll extends SmsTrackerEvent {
+  const AutoLinkExecuteAll({this.onlyHighConfidence = true});
+
+  final bool onlyHighConfidence;
+
+  @override
+  List<Object?> get props => [onlyHighConfidence];
+}
+
+/// Link a specific match
+class AutoLinkExecuteMatch extends SmsTrackerEvent {
+  const AutoLinkExecuteMatch(this.match);
+
+  final AutoLinkMatch match;
+
+  @override
+  List<Object?> get props => [match];
+}
+
+/// Clear auto-link matches
+class AutoLinkClearMatches extends SmsTrackerEvent {
+  const AutoLinkClearMatches();
 }

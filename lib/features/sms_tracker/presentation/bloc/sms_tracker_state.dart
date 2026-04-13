@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:helper_today/core/services/sms_auto_link_service.dart';
 import 'package:helper_today/features/sms_tracker/domain/entities/sms_record_entity.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_filter.dart';
 
@@ -10,6 +11,8 @@ class SmsTrackerState extends Equatable {
   final String? error;
   final SmsFilter filter;
   final SmsRecordEntity? selectedRecord;
+  final List<AutoLinkMatch> autoLinkMatches;
+  final AutoLinkResult? autoLinkResult;
 
   const SmsTrackerState({
     this.records = const [],
@@ -19,6 +22,8 @@ class SmsTrackerState extends Equatable {
     this.error,
     this.filter = SmsFilter.all,
     this.selectedRecord,
+    this.autoLinkMatches = const [],
+    this.autoLinkResult,
   });
 
   SmsTrackerState copyWith({
@@ -29,8 +34,11 @@ class SmsTrackerState extends Equatable {
     String? error,
     SmsFilter? filter,
     SmsRecordEntity? selectedRecord,
+    List<AutoLinkMatch>? autoLinkMatches,
+    AutoLinkResult? autoLinkResult,
     bool clearError = false,
     bool clearSelected = false,
+    bool clearAutoLink = false,
   }) {
     return SmsTrackerState(
       records: records ?? this.records,
@@ -41,6 +49,10 @@ class SmsTrackerState extends Equatable {
       filter: filter ?? this.filter,
       selectedRecord:
           clearSelected ? null : selectedRecord ?? this.selectedRecord,
+      autoLinkMatches:
+          clearAutoLink ? const [] : autoLinkMatches ?? this.autoLinkMatches,
+      autoLinkResult:
+          clearAutoLink ? null : autoLinkResult ?? this.autoLinkResult,
     );
   }
 
@@ -58,6 +70,11 @@ class SmsTrackerState extends Equatable {
   int get linkedCount => records.where((r) => r.isLinked).length;
   int get unlinkedCount => records.where((r) => !r.isLinked).length;
 
+  int get highConfidenceMatchCount =>
+      autoLinkMatches.where((m) => m.isHighConfidence).length;
+  int get mediumConfidenceMatchCount =>
+      autoLinkMatches.where((m) => m.isMediumConfidence).length;
+
   @override
   List<Object?> get props => [
         records,
@@ -67,5 +84,7 @@ class SmsTrackerState extends Equatable {
         error,
         filter,
         selectedRecord,
+        autoLinkMatches,
+        autoLinkResult,
       ];
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
+import 'package:helper_today/features/settings/domain/repositories/settings_repository.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_bloc.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_event.dart';
 
@@ -121,11 +122,19 @@ class SmsPermissionsPage extends StatelessWidget {
 
   void _requestPermission(BuildContext context) {
     context.read<SmsTrackerBloc>().add(const SmsPermissionRequested());
-    context.go('/orders');
+    _completePermission(context);
   }
 
   void _skipPermission(BuildContext context) {
-    context.go('/orders');
+    _completePermission(context);
+  }
+
+  Future<void> _completePermission(BuildContext context) async {
+    final settingsRepo = context.read<SettingsRepository>();
+    await settingsRepo.setSmsPermissionAsked(true);
+    if (context.mounted) {
+      context.go('/onboarding/notifications');
+    }
   }
 }
 

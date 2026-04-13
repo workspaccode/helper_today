@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/plans/domain/entities/user_plan_entity.dart';
 import 'package:helper_today/features/plans/presentation/cubit/plan_cubit.dart';
+import 'package:helper_today/features/settings/domain/repositories/settings_repository.dart';
 
 class PlanSelectionPage extends StatelessWidget {
   const PlanSelectionPage({super.key, this.onComplete});
@@ -94,7 +95,7 @@ class PlanSelectionPage extends StatelessWidget {
                               BorderRadius.circular(AppSpacing.radiusLg),
                         ),
                       ),
-                      onPressed: () => context.go('/orders'),
+                      onPressed: () => _skipPlan(context),
                       child: Text(
                         'تخطي للآن',
                         style: theme.textTheme.titleMedium,
@@ -120,9 +121,23 @@ class PlanSelectionPage extends StatelessWidget {
           monthlyBudget: 5000.0,
           currency: currency,
         );
-    onComplete?.call();
+
+    final settingsRepo = context.read<SettingsRepository>();
+    await settingsRepo.setPlanSelected(true);
+    await settingsRepo
+        .setPlanType(type == PlanType.normal ? 'normal' : 'expat');
+    await settingsRepo.setMonthlyBudget(5000.0);
+
     if (context.mounted) {
-      context.go('/orders');
+      context.go('/onboarding/permissions');
+    }
+  }
+
+  Future<void> _skipPlan(BuildContext context) async {
+    final settingsRepo = context.read<SettingsRepository>();
+    await settingsRepo.setPlanSelected(true);
+    if (context.mounted) {
+      context.go('/onboarding/permissions');
     }
   }
 }

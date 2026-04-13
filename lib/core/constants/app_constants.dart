@@ -32,4 +32,14 @@ class AppConstants {
   static const String prefLocale = 'locale';
   static const String prefSmsAutoRead = 'sms_auto_read';
   static const String prefActivePlanId = 'active_plan_id';
+
+  // Onboarding Flow Keys (SSOT)
+  static const String prefOnboardingDone = 'onboarding_done';
+  static const String prefPlanSelected = 'plan_selected';
+  static const String prefPlanType = 'plan_type';
+  static const String prefMonthlyBudget = 'monthly_budget';
+  static const String prefSmsPermissionAsked = 'sms_permission_asked';
+  static const String prefNotificationsAsked = 'notifications_asked';
+  static const String prefAppLockEnabled = 'app_lock_enabled';
+  static const String prefFirstLaunchDate = 'first_launch_date';
 }

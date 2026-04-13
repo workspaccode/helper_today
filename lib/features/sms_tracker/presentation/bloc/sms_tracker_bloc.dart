@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helper_today/core/platform/sms_listener_service.dart';
 import 'package:helper_today/core/platform/sms_permission_service.dart';
+import 'package:helper_today/core/services/sms_auto_link_service.dart';
 import 'package:helper_today/features/invoices/domain/entities/invoice_entity.dart';
 import 'package:helper_today/features/invoices/domain/repositories/invoice_repository.dart';
 import 'package:helper_today/features/orders/domain/repositories/order_repository.dart';
@@ -18,6 +19,7 @@ class SmsTrackerBloc extends Bloc<SmsTrackerEvent, SmsTrackerState> {
   final SmsListenerService _listenerService;
   final InvoiceRepository _invoiceRepository;
   final OrderRepository _orderRepository;
+  final SmsAutoLinkService _autoLinkService;
 
   StreamSubscription? _smsSubscription;
   StreamSubscription? _recordsSubscription;
@@ -28,6 +30,7 @@ class SmsTrackerBloc extends Bloc<SmsTrackerEvent, SmsTrackerState> {
     this._listenerService,
     this._invoiceRepository,
     this._orderRepository,
+    this._autoLinkService,
   ) : super(const SmsTrackerState()) {
     on<SmsTrackerStarted>(_onStarted);
     on<SmsPermissionRequested>(_onPermissionRequested);
@@ -39,6 +42,10 @@ class SmsTrackerBloc extends Bloc<SmsTrackerEvent, SmsTrackerState> {
     on<SmsLinkedToOrder>(_onLinkedToOrder);
     on<SmsRecordDeleted>(_onRecordDeleted);
     on<SmsFilterChanged>(_onFilterChanged);
+    on<AutoLinkFindMatches>(_onAutoLinkFindMatches);
+    on<AutoLinkExecuteAll>(_onAutoLinkExecuteAll);
+    on<AutoLinkExecuteMatch>(_onAutoLinkExecuteMatch);
+    on<AutoLinkClearMatches>(_onAutoLinkClearMatches);
   }
 
   Future<void> _onStarted(
@@ -228,6 +235,85 @@ class SmsTrackerBloc extends Bloc<SmsTrackerEvent, SmsTrackerState> {
     Emitter<SmsTrackerState> emit,
   ) {
     emit(state.copyWith(filter: event.filter));
+  }
+
+  Future<void> _onAutoLinkFindMatches(
+    AutoLinkFindMatches event,
+    Emitter<SmsTrackerState> emit,
+  ) async {
+    emit(state.copyWith(isLoading: true, clearError: true));
+
+    try {
+      final matches = await _autoLinkService.findPotentialMatches();
+
+      emit(state.copyWith(
+        isLoading: false,
+        autoLinkMatches: matches,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        isLoading: false,
+        error: 'فشل البحث عن تطابقات: $e',
+      ));
+    }
+  }
+
+  Future<void> _onAutoLinkExecuteAll(
+    AutoLinkExecuteAll event,
+    Emitter<SmsTrackerState> emit,
+  ) async {
+    emit(state.copyWith(isLoading: true, clearError: true));
+
+    try {
+      final result = await _autoLinkService.autoLinkAll(
+        onlyHighConfidence: event.onlyHighConfidence,
+      );
+
+      emit(state.copyWith(
+        isLoading: false,
+        autoLinkResult: result,
+        autoLinkMatches: [],
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        isLoading: false,
+        error: 'فشل الربط التلقائي: $e',
+      ));
+    }
+  }
+
+  Future<void> _onAutoLinkExecuteMatch(
+    AutoLinkExecuteMatch event,
+    Emitter<SmsTrackerState> emit,
+  ) async {
+    emit(state.copyWith(isLoading: true, clearError: true));
+
+    try {
+      await _autoLinkService.linkSmsToOrder(
+        event.match.smsId,
+        event.match.orderId,
+      );
+
+      final updatedMatches =
+          state.autoLinkMatches.where((m) => m != event.match).toList();
+
+      emit(state.copyWith(
+        isLoading: false,
+        autoLinkMatches: updatedMatches,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        isLoading: false,
+        error: 'فشل ربط الرسالة: $e',
+      ));
+    }
+  }
+
+  void _onAutoLinkClearMatches(
+    AutoLinkClearMatches event,
+    Emitter<SmsTrackerState> emit,
+  ) {
+    emit(state.copyWith(clearAutoLink: true));
   }
 
   @override

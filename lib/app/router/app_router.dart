@@ -7,6 +7,7 @@ import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.
 import 'package:helper_today/features/invoices/presentation/pages/invoices_page.dart';
 import 'package:helper_today/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:helper_today/features/onboarding/presentation/pages/onboarding_page.dart';
+import 'package:helper_today/features/onboarding/presentation/pages/notification_permissions_page.dart';
 import 'package:helper_today/features/onboarding/presentation/pages/security_lock_page.dart';
 import 'package:helper_today/features/onboarding/presentation/pages/sms_permissions_page.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
@@ -26,10 +27,11 @@ import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_
 import 'package:helper_today/features/sms_tracker/presentation/pages/bank_management_page.dart';
 import 'package:helper_today/features/sms_tracker/presentation/pages/sms_detail_page.dart';
 import 'package:helper_today/features/sms_tracker/presentation/pages/sms_inbox_page.dart';
+import 'package:helper_today/features/sms_tracker/presentation/pages/smart_linking_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: '/orders',
+    initialLocation: '/onboarding',
     debugLogDiagnostics: true,
     routes: routes,
   );
@@ -45,6 +47,10 @@ class AppRouter {
         create: (_) => getIt<SmsTrackerBloc>(),
         child: const SmsPermissionsPage(),
       ),
+    ),
+    GoRoute(
+      path: '/onboarding/notifications',
+      builder: (context, state) => const NotificationPermissionsPage(),
     ),
     GoRoute(
       path: '/onboarding/security',
@@ -170,6 +176,13 @@ class AppRouter {
     GoRoute(
       path: '/banks',
       builder: (context, state) => const BankManagementPage(),
+    ),
+    GoRoute(
+      path: '/auto-link',
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<SmsTrackerBloc>(),
+        child: const AutoLinkingHubPage(),
+      ),
     ),
   ];
 }

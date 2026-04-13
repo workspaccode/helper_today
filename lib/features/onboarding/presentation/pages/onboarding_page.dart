@@ -209,7 +209,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   Future<void> _completeOnboarding(BuildContext context) async {
     final settingsRepo = context.read<SettingsRepository>();
-    await settingsRepo.setOnboardingCompleted(true);
+    await settingsRepo.setOnboardingDone(true);
     if (context.mounted) {
       context.go('/plans');
     }

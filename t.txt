@@ -1,0 +1,267 @@
+بالظبط — أنت بتفكر في **Flow المستخدم الصح** مع **جدولة تنبيهات ذكية** بـ `awesome_notifications`. خليني أرسم الصورة الكاملة:
+
+***
+
+## 🗺️ App Flow — الترتيب الصحيح الكامل
+
+```
+┌─────────────────────────────────────────────────────┐
+│                  FIRST LAUNCH FLOW                  │
+└─────────────────────────────────────────────────────┘
+
+[0] Splash Screen
+      │ checks SharedPreferences flags
+      ├── onboardingDone = false  ──────────────────────┐
+      └── onboardingDone = true   ──→ [App Lock Gate]   │
+                                                        │
+                                                        ▼
+ [github](https://github.com/flutter/flutter/issues/42087) Onboarding Step 1 — Welcome (مرحباً)
+ [pub](https://pub.dev/packages/awesome_notifications) Onboarding Step 2 — Features Tour (الميزات)
+ [stackoverflow](https://stackoverflow.com/questions/79730476/flutter-scheduled-time-based-notifications-don-t-fire-on-android-immediate-n) Onboarding Step 3 — SMS Explanation (كيف يعمل؟)
+      │ saves: onboardingDone = true
+      ▼
+ [freecodecamp](https://www.freecodecamp.org/news/how-to-use-local-notifications-in-flutter/) Plan Selection Page ← شاشة مستقلة منفصلة
+      │ اختيار: مقيم عادي / مغترب
+      │ + تحديد الميزانية الشهرية
+      │ saves: planSelected = true + planType
+      ▼
+ [github](https://github.com/rafaelsetragni/awesome_notifications/blob/master/CHANGELOG.md) SMS Permission Page ← شاشة مستقلة
+      │ [السماح] أو [تخطي]
+      │ saves: smsPermissionAsked = true
+      ▼
+ [youtube](https://www.youtube.com/watch?v=i98p9dJ4lhI) Notifications Permission Page ← شاشة جديدة بـ awesome_notifications
+      │ [تفعيل التنبيهات] أو [لاحقاً]
+      │ saves: notificationsAsked = true
+      │ Registers all Channels هنا
+      ▼
+ [youtube](https://www.youtube.com/watch?v=ukdr4IL1aag) Main App Shell ✅
+```
+
+***
+
+## 🔄 Route Guard Logic (GoRouter)
+
+```dart
+// route_guards.dart
+String? appGuard(BuildContext context, GoRouterState state) {
+  final prefs = GetIt.I<SharedPreferences>();
+
+  final onboardingDone   = prefs.getBool('onboardingDone')   ?? false;
+  final planSelected     = prefs.getBool('planSelected')     ?? false;
+  final smsAsked         = prefs.getBool('smsPermissionAsked') ?? false;
+  final notifAsked       = prefs.getBool('notificationsAsked') ?? false;
+
+  if (!onboardingDone)  return '/onboarding';      // [1-3]
+  if (!planSelected)    return '/plan-selection';  //  [freecodecamp](https://www.freecodecamp.org/news/how-to-use-local-notifications-in-flutter/)
+  if (!smsAsked)        return '/sms-permission';  //  [github](https://github.com/rafaelsetragni/awesome_notifications/blob/master/CHANGELOG.md)
+  if (!notifAsked)      return '/notif-permission';//  [youtube](https://www.youtube.com/watch?v=i98p9dJ4lhI)
+
+  return null; // ✅ دخول للـ Shell
+}
+```
+
+***
+
+## 🔔 Notifications Architecture — `awesome_notifications`
+
+### الـ Channels (5 قنوات مستقلة)
+
+```dart
+// notification_service.dart
+
+AwesomeNotifications().initialize(
+  'resource://drawable/app_icon',
+  [
+    // ─── Channel 1: الطلبات المتأخرة ───
+    NotificationChannel(
+      channelKey: 'overdue_orders',
+      channelName: 'طلبات متأخرة',
+      channelDescription: 'تذكير بالطلبات التي تجاوزت تاريخ الاستحقاق',
+      defaultColor: Color(0xFFEF5350),     // statusOverdue
+      ledColor: Color(0xFFEF5350),
+      importance: NotificationImportance.High,
+      defaultRingtoneType: DefaultRingtoneType.Alarm,
+      locked: false,
+    ),
+
+    // ─── Channel 2: تنبيهات الميزانية ───
+    NotificationChannel(
+      channelKey: 'budget_alerts',
+      channelName: 'تنبيهات الميزانية',
+      channelDescription: 'تحذيرات عند اقتراب تجاوز الميزانية',
+      defaultColor: Color(0xFFFFA726),     // secondary/amber
+      importance: NotificationImportance.High,
+    ),
+
+    // ─── Channel 3: رسائل SMS جديدة ───
+    NotificationChannel(
+      channelKey: 'sms_detected',
+      channelName: 'رسائل بنكية',
+      channelDescription: 'إشعار عند اكتشاف رسالة بنكية جديدة',
+      defaultColor: Color(0xFF00897B),     // primary
+      importance: NotificationImportance.Default,
+      playSound: true,
+    ),
+
+    // ─── Channel 4: الطلبات المتكررة ───
+    NotificationChannel(
+      channelKey: 'recurring_reminders',
+      channelName: 'تذكير طلبات متكررة',
+      channelDescription: 'تذكير قبل 2 يوم من الطلبات المتكررة',
+      defaultColor: Color(0xFF00897B),
+      importance: NotificationImportance.Default,
+    ),
+
+    // ─── Channel 5: الملخص الأسبوعي ───
+    NotificationChannel(
+      channelKey: 'weekly_summary',
+      channelName: 'ملخص أسبوعي',
+      channelDescription: 'ملخص إنفاقك كل أحد الساعة 9 صباحاً',
+      defaultColor: Color(0xFF00897B),
+      importance: NotificationImportance.Low,
+    ),
+  ],
+);
+```
+
+***
+
+### جدول التنبيهات الكامل
+
+| الـ Channel | متى يُرسَل؟ | النوع | Action Buttons |
+|------------|-----------|-------|---------------|
+| `overdue_orders` | كل يوم 9ص — إذا وُجد طلب متأخر | Scheduled Daily | ✅ دفع الآن / 👁️ عرض |
+| `budget_alerts` | لحظياً عند بلوغ 80% و 100% | Instant | 📊 عرض التقارير |
+| `sms_detected` | لحظياً عند استقبال SMS بنكي | Instant (من SmsListenerService) | 🔗 ربط الآن / ⏰ لاحقاً |
+| `recurring_reminders` | قبل يومين من تاريخ الطلب المتكرر | Scheduled Exact | ✅ تأكيد / ✏️ تعديل |
+| `weekly_summary` | كل أحد 9ص | Scheduled Weekly | 📊 عرض التفاصيل |
+
+***
+
+### النماذج الذكية للتنبيهات
+
+```dart
+// ─── 1. طلب متأخر ───
+AwesomeNotifications().createNotification(
+  content: NotificationContent(
+    id: order.id,
+    channelKey: 'overdue_orders',
+    title: '⏰ طلب متأخر: ${order.title}',
+    body: 'استحق منذ ${daysOverdue} أيام — ${order.amount} ريال',
+    notificationLayout: NotificationLayout.BigText,
+    bigPicture: null,
+    badge: overdueCount,   // عدد الطلبات المتأخرة كلها
+    payload: {'orderId': order.id.toString(), 'route': '/orders/${order.id}'},
+  ),
+  actionButtons: [
+    NotificationActionButton(key: 'PAY_NOW',   label: 'دفع الآن ✅'),
+    NotificationActionButton(key: 'VIEW_ORDER', label: 'عرض', actionType: ActionType.Default),
+  ],
+);
+
+// ─── 2. تحذير الميزانية (80%) ───
+AwesomeNotifications().createNotification(
+  content: NotificationContent(
+    id: BUDGET_NOTIF_ID,
+    channelKey: 'budget_alerts',
+    title: '⚠️ اقتربت من حد الميزانية',
+    body: 'أنفقت ${percent}% من ميزانيتك (${spent} / ${budget} ريال)',
+    notificationLayout: NotificationLayout.ProgressBar,
+    progress: percent.toInt(),
+    payload: {'route': '/reports'},
+  ),
+);
+
+// ─── 3. SMS بنكي جديد ───
+AwesomeNotifications().createNotification(
+  content: NotificationContent(
+    id: sms.id,
+    channelKey: 'sms_detected',
+    title: '💳 ${sms.bankName} — ${sms.amount} ريال',
+    body: sms.body.substring(0, 80),   // أول 80 حرف
+    notificationLayout: NotificationLayout.Messaging,
+    payload: {'smsId': sms.id.toString(), 'route': '/sms/${sms.id}'},
+  ),
+  actionButtons: [
+    NotificationActionButton(key: 'LINK_SMS', label: '🔗 ربط بطلب'),
+    NotificationActionButton(key: 'DISMISS',  label: 'تجاهل', actionType: ActionType.DismissAction),
+  ],
+);
+
+// ─── 4. ملخص أسبوعي (كل أحد 9ص) ───
+AwesomeNotifications().createNotification(
+  content: NotificationContent(
+    id: WEEKLY_SUMMARY_ID,
+    channelKey: 'weekly_summary',
+    title: '📊 ملخص أسبوعك المالي',
+    body: 'أنفقت ${weeklyTotal} ريال في ${ordersCount} طلبات هذا الأسبوع',
+    notificationLayout: NotificationLayout.BigText,
+  ),
+  schedule: NotificationCalendar(
+    weekday: DateTime.sunday,
+    hour: 9, minute: 0, second: 0,
+    repeats: true,
+  ),
+);
+```
+
+***
+
+## 📱 شاشة  — Notifications Permission (الجديدة) [github](https://github.com/flutter/flutter/issues/42087)
+
+```
+┌─────────────────────────────────┐
+│                                 │
+│      [🔔 Lottie Animation]      │  ← notification bell animation
+│                                 │
+│   لا تفوتك أي دفعة!            │  ← titleLarge Bold
+│                                 │
+│   سنُذكّرك بـ:                  │
+│   ┌───────────────────────────┐ │
+│   │ ⏰ الطلبات المتأخرة       │ │  ← قائمة مرئية
+│   │ ⚠️ اقتراب حد الميزانية   │ │
+│   │ 💳 رسائل بنكية جديدة     │ │
+│   │ 📊 ملخص أسبوعي كل أحد   │ │
+│   └───────────────────────────┘ │
+│                                 │
+│   ┌────────────────────────┐   │
+│   │  🔔 تفعيل التنبيهات    │   │  ← ElevatedButton primary
+│   └────────────────────────┘   │
+│                                 │
+│   [ليس الآن — سأفعّله لاحقاً]   │  ← TextButton muted
+│                                 │
+└─────────────────────────────────┘
+```
+
+***
+
+## 📋 SharedPreferences Flags — SSOT للـ Flow
+
+```dart
+// app_constants.dart
+class OnboardingKeys {
+  static const onboardingDone      = 'onboarding_done';
+  static const planSelected        = 'plan_selected';
+  static const planType            = 'plan_type';          // normal | expat
+  static const monthlyBudget       = 'monthly_budget';
+  static const smsPermissionAsked  = 'sms_permission_asked';
+  static const notificationsAsked  = 'notifications_asked';
+  static const appLockEnabled      = 'app_lock_enabled';
+  static const firstLaunchDate     = 'first_launch_date';
+}
+```
+
+***
+
+## 🔑 القرار الذي كنت تفكر فيه 🎯
+
+> **شاشة  Notifications Permission** هي الشاشة المفقودة من الـ Flow — وبدونها `awesome_notifications` لن تعمل على Android 13+ لأن طلب الصلاحية `POST_NOTIFICATIONS` إلزامي وليس تلقائياً. [pub](https://pub.dev/packages/awesome_notifications)
+
+الترتيب الصح بالكامل الآن:
+
+```
+Splash → Onboarding(3) → Plan Selection → SMS Permission 
+       → Notifications Permission → Main Shell ✅
+```
+
+كل gate يُحفظ بـ SharedPreferences وـ GoRouter Guard يتحقق منها بالترتيب. هل نبدأ بكود الـ Splash Screen + Guard Logic؟
