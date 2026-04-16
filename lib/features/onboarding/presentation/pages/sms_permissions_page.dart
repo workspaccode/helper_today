@@ -15,106 +15,126 @@ class SmsPermissionsPage extends StatelessWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            children: [
-              const Spacer(),
-              Container(
-                width: 160,
-                height: 160,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      theme.colorScheme.secondaryContainer
-                          .withValues(alpha: 0.5),
-                      theme.colorScheme.secondaryContainer
-                          .withValues(alpha: 0.2)
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                ),
-                child: Icon(
-                  Icons.sms_outlined,
-                  size: 80,
-                  color: theme.colorScheme.secondary,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xxxl),
-              Text(
-                'صلاحية قراءة الرسائل',
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: theme.colorScheme.onSurface,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.base),
-              Text(
-                'نحتاج صلاحية قراءة رسائل البنوك لاستخراج المعلومات المالية تلقائياً',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                  height: 1.5,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.xxl),
-              const _PermissionItem(
-                icon: Icons.message_outlined,
-                title: 'قراءة رسائل البنوك',
-                description: 'لاستخراج المبالغ والمعاملات المالية',
-              ),
-              const SizedBox(height: AppSpacing.base),
-              const _PermissionItem(
-                icon: Icons.notifications_outlined,
-                title: 'تلقي الإشعارات',
-                description: 'للتنبيه بالمعاملات الجديدة',
-              ),
-              const Spacer(),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: theme.colorScheme.primary,
-                    foregroundColor: theme.colorScheme.onPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      children: [
+                        Container(
+                          width: 160,
+                          height: 160,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                theme.colorScheme.secondaryContainer
+                                    .withValues(alpha: 0.5),
+                                theme.colorScheme.secondaryContainer
+                                    .withValues(alpha: 0.2)
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius:
+                                BorderRadius.circular(AppSpacing.radiusXl),
+                          ),
+                          child: Icon(
+                            Icons.sms_outlined,
+                            size: 80,
+                            color: theme.colorScheme.secondary,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        Text(
+                          'صلاحية قراءة الرسائل',
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: theme.colorScheme.onSurface,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: AppSpacing.base),
+                        Text(
+                          'نحتاج صلاحية قراءة رسائل البنوك لاستخراج المعلومات المالية تلقائياً',
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                            height: 1.5,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        const _PermissionItem(
+                          icon: Icons.message_outlined,
+                          title: 'قراءة رسائل البنوك',
+                          description: 'لاستخراج المبالغ والمعاملات المالية',
+                        ),
+                        const SizedBox(height: AppSpacing.base),
+                        const _PermissionItem(
+                          icon: Icons.notifications_outlined,
+                          title: 'تلقي الإشعارات',
+                          description: 'للتنبيه بالمعاملات الجديدة',
+                        ),
+                      ],
                     ),
-                  ),
-                  onPressed: () => _requestPermission(context),
-                  child: Text(
-                    'منح الصلاحية',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.onPrimary,
-                      fontWeight: FontWeight.w600,
+                    const SizedBox(height: AppSpacing.xl),
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          height: 56,
+                          child: FilledButton(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: theme.colorScheme.primary,
+                              foregroundColor: theme.colorScheme.onPrimary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(AppSpacing.radiusLg),
+                              ),
+                            ),
+                            onPressed: () => _requestPermission(context),
+                            child: Text(
+                              'منح الصلاحية',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: theme.colorScheme.onPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.base),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 56,
+                          child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor:
+                                  theme.colorScheme.onSurfaceVariant,
+                              side:
+                                  BorderSide(color: theme.colorScheme.outline),
+                              shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(AppSpacing.radiusLg),
+                              ),
+                            ),
+                            onPressed: () => _skipPermission(context),
+                            child: Text(
+                              'تخطي للآن',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.base),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: theme.colorScheme.onSurfaceVariant,
-                    side: BorderSide(color: theme.colorScheme.outline),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                    ),
-                  ),
-                  onPressed: () => _skipPermission(context),
-                  child: Text(
-                    'تخطي للآن',
-                    style: theme.textTheme.titleMedium,
-                  ),
-                ),
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );

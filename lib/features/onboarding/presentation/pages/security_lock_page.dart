@@ -22,93 +22,112 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            children: [
-              const Spacer(),
-              Container(
-                width: 120,
-                height: 120,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      theme.colorScheme.primaryContainer.withValues(alpha: 0.5),
-                      theme.colorScheme.primaryContainer.withValues(alpha: 0.2)
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                ),
-                child: Icon(
-                  _isConfirming ? Icons.lock_outline : Icons.lock_open_outlined,
-                  size: 60,
-                  color: theme.colorScheme.primary,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xxl),
-              Text(
-                _isConfirming ? 'أكد الرمز السري' : 'إنشاء قفل الأمان',
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: theme.colorScheme.onSurface,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                _isConfirming
-                    ? 'أعد إدخال الرمز للتأكيد'
-                    : 'أدخل رمزاً سرياً مكوناً من 4 أرقام',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.xxl),
-              // PIN dots
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(4, (index) {
-                  return Container(
-                    margin:
-                        const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                    width: 16,
-                    height: 16,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: index < _pin.length
-                          ? theme.colorScheme.primary
-                          : theme.colorScheme.outline,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      children: [
+                        Container(
+                          width: 120,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                theme.colorScheme.primaryContainer
+                                    .withValues(alpha: 0.5),
+                                theme.colorScheme.primaryContainer
+                                    .withValues(alpha: 0.2)
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius:
+                                BorderRadius.circular(AppSpacing.radiusXl),
+                          ),
+                          child: Icon(
+                            _isConfirming
+                                ? Icons.lock_outline
+                                : Icons.lock_open_outlined,
+                            size: 60,
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        Text(
+                          _isConfirming
+                              ? 'أكد الرمز السري'
+                              : 'إنشاء قفل الأمان',
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: theme.colorScheme.onSurface,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          _isConfirming
+                              ? 'أعد إدخال الرمز للتأكيد'
+                              : 'أدخل رمزاً سرياً مكوناً من 4 أرقام',
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(4, (index) {
+                            return Container(
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.sm),
+                              width: 16,
+                              height: 16,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: index < _pin.length
+                                    ? theme.colorScheme.primary
+                                    : theme.colorScheme.outline,
+                              ),
+                            );
+                          }),
+                        ),
+                        if (_errorMessage.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.base),
+                          Text(
+                            _errorMessage,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.error,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
-                  );
-                }),
-              ),
-              if (_errorMessage.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.base),
-                Text(
-                  _errorMessage,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.error,
-                  ),
-                ),
-              ],
-              const Spacer(),
-              // Keypad
-              _buildKeypad(),
-              const SizedBox(height: AppSpacing.base),
-              TextButton(
-                onPressed: () => context.go('/orders'),
-                child: Text(
-                  'تخطي',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
+                    Column(
+                      children: [
+                        _buildKeypad(),
+                        const SizedBox(height: AppSpacing.base),
+                        TextButton(
+                          onPressed: () => context.go('/orders'),
+                          child: Text(
+                            'تخطي',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
