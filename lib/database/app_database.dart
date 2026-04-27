@@ -22,7 +22,6 @@ import 'package:helper_today/database/tables/sms_records_table.dart';
 import 'package:helper_today/database/tables/user_plans_table.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:sqlite3_flutter_libs/sqlite3_flutter_libs.dart';
 
 part 'app_database.g.dart';
 
@@ -76,7 +75,6 @@ class AppDatabase extends _$AppDatabase {
 
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
-    await applyWorkaroundToOpenSqlite3OnOldAndroidVersions();
     final dir = await getApplicationDocumentsDirectory();
     final file = p.join(dir.path, 'helper_today.sqlite');
     if (kDebugMode) {

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
+import 'package:helper_today/features/orders/domain/repositories/order_repository.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_event.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_state.dart';
@@ -133,7 +134,91 @@ class _OrdersPageState extends State<OrdersPage> {
   }
 
   void _showFilterSheet() {
-    // TODO: implement filter bottom sheet
+    final currentFilter = context.read<OrdersBloc>().state is OrdersLoaded
+        ? (context.read<OrdersBloc>().state as OrdersLoaded).filter
+        : null;
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) {
+        OrderStatus? selectedStatus = currentFilter?.status;
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            final theme = Theme.of(context);
+            final statusOptions = [
+              (null, 'الكل', Icons.all_inclusive),
+              (OrderStatus.pending, 'معلق', Icons.schedule),
+              (OrderStatus.paid, 'مدفوع', Icons.check_circle_outline),
+              (OrderStatus.overdue, 'متأخر', Icons.warning_amber_outlined),
+            ];
+            return Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('تصفية الطلبات',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: AppSpacing.lg),
+                  Text('الحالة',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant)),
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: statusOptions.map((opt) {
+                      final isSelected = selectedStatus == opt.$1;
+                      return ChoiceChip(
+                        avatar: Icon(opt.$3, size: 16),
+                        label: Text(opt.$2),
+                        selected: isSelected,
+                        onSelected: (_) =>
+                            setModalState(() => selectedStatus = opt.$1),
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            context.read<OrdersBloc>().add(
+                                const OrdersLoadRequested());
+                            Navigator.pop(ctx);
+                          },
+                          child: const Text('إعادة تعيين'),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.base),
+                      Expanded(
+                        child: FilledButton(
+                          onPressed: () {
+                            final filter = selectedStatus != null
+                                ? OrderFilter(status: selectedStatus)
+                                : null;
+                            context.read<OrdersBloc>().add(
+                                OrdersLoadRequested(filter: filter));
+                            Navigator.pop(ctx);
+                          },
+                          child: const Text('تطبيق'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.base),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 }
 
@@ -179,7 +264,7 @@ class _OrderCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
         child: InkWell(
           borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-          onTap: () => context.push('/orders/${order.id}'),
+          onTap: () => context.push('/orders/${order.id}', extra: order),
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.base),
             child: Row(

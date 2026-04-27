@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 
@@ -255,8 +256,9 @@ class _SecurityLockPageState extends State<SecurityLockPage> {
     }
   }
 
-  void _savePinAndContinue() {
-    // TODO: Save PIN to secure storage
-    context.go('/orders');
+  Future<void> _savePinAndContinue() async {
+    const storage = FlutterSecureStorage();
+    await storage.write(key: 'app_pin', value: _pin);
+    if (mounted) context.go('/orders');
   }
 }

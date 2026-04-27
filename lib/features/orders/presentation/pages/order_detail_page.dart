@@ -34,7 +34,7 @@ class OrderDetailPage extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.edit_outlined),
-            onPressed: () => context.push('/orders/${order.id}/edit'),
+            onPressed: () => context.push('/orders/${order.id}/edit', extra: order),
           ),
           IconButton(
             icon: Icon(Icons.delete_outline,
