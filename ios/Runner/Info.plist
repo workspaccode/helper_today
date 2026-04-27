@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>نحتاج الكاميرا لمسح الإيصالات واستخراج بيانات المعاملات</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>نحتاج الوصول للصور لاختيار إيصالات من مكتبة الصور</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>نستخدم Face ID لتأمين التطبيق وحماية بياناتك المالية</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

@@ -24,6 +24,7 @@ import 'package:helper_today/features/orders/presentation/pages/monthly_commitme
 import 'package:helper_today/features/orders/presentation/pages/order_detail_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/order_form_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/orders_page.dart';
+import 'package:helper_today/features/orders/presentation/pages/scan_receipt_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/recurring_orders_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/weekly_plan_page.dart';
 import 'package:helper_today/features/plans/presentation/pages/plan_selection_page.dart';
@@ -36,6 +37,7 @@ import 'package:helper_today/features/salary_report/presentation/pages/salary_re
 import 'package:helper_today/features/savings_goals/presentation/cubit/savings_goals_cubit.dart';
 import 'package:helper_today/features/savings_goals/presentation/pages/savings_goals_page.dart';
 import 'package:helper_today/features/search/presentation/pages/search_page.dart';
+import 'package:helper_today/features/settings/presentation/pages/backup_page.dart';
 import 'package:helper_today/features/settings/presentation/pages/settings_page.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_bloc.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_event.dart';
@@ -102,6 +104,10 @@ class AppRouter {
             GoRoute(
               path: 'new',
               builder: (context, state) => const OrderFormPage(),
+            ),
+            GoRoute(
+              path: 'scan',
+              builder: (context, state) => const ScanReceiptPage(),
             ),
             GoRoute(
               path: ':id',
@@ -191,6 +197,10 @@ class AppRouter {
         GoRoute(
           path: '/settings',
           builder: (context, state) => const SettingsPage(),
+        ),
+        GoRoute(
+          path: '/settings/backup',
+          builder: (context, state) => const BackupPage(),
         ),
         GoRoute(
           path: '/family-transfers',

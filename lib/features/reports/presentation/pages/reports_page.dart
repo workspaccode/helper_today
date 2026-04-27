@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:csv/csv.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -5,6 +8,8 @@ import 'package:helper_today/features/reports/domain/entities/report_entity.dart
 import 'package:helper_today/features/reports/presentation/cubit/report_cubit.dart';
 import 'package:helper_today/features/reports/presentation/widgets/budget_alert_widget.dart';
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ReportsPage extends StatefulWidget {
   const ReportsPage({super.key});
@@ -33,6 +38,17 @@ class _ReportsPageState extends State<ReportsPage> {
             ),
           ),
           centerTitle: true,
+          actions: [
+            BlocBuilder<ReportCubit, ReportState>(
+              builder: (context, state) => IconButton(
+                icon: const Icon(Icons.file_download_outlined),
+                tooltip: 'تصدير CSV',
+                onPressed: state is ReportLoaded
+                    ? () => _exportCsv(context, state.report)
+                    : null,
+              ),
+            ),
+          ],
         ),
         body: Column(
           children: [
@@ -67,6 +83,37 @@ class _ReportsPageState extends State<ReportsPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> _exportCsv(BuildContext context, ReportEntity report) async {
+    final rows = <List<dynamic>>[
+      ['التقرير', 'القيمة', 'العملة'],
+      ['إجمالي الطلبات', report.totalOrders, ''],
+      ['مدفوع', report.paidOrders, ''],
+      ['معلق', report.pendingOrders, ''],
+      ['متأخر', report.overdueOrders, ''],
+      ['إجمالي المدفوع', report.totalSpent, report.currency],
+      ['إجمالي المعلق', report.totalPending, report.currency],
+      [],
+      ['الشهر', 'الإجمالي', report.currency],
+      ...report.monthlyTotals.map((m) => [m.label, m.total, report.currency]),
+      [],
+      ['الفئة', 'المبلغ', report.currency],
+      ...report.categoryBreakdown.entries
+          .map((e) => [e.key, e.value, report.currency]),
+    ];
+
+    final csv = const ListToCsvConverter().convert(rows);
+    final dir = await getTemporaryDirectory();
+    final file = File(
+        '${dir.path}/report_${DateFormat('yyyy_MM_dd').format(DateTime.now())}.csv');
+    await file.writeAsString(csv);
+
+    if (!context.mounted) return;
+    await Share.shareXFiles(
+      [XFile(file.path)],
+      subject: 'تقرير Helper Today',
     );
   }
 }

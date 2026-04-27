@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:helper_today/app/di/injection.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
+import 'package:helper_today/core/services/category_suggestion_service.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/domain/usecases/create_order.dart';
 import 'package:helper_today/features/orders/domain/usecases/update_order.dart';
@@ -23,6 +25,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
   late final TextEditingController _titleCtrl;
   late final TextEditingController _amountCtrl;
   late final TextEditingController _notesCtrl;
+  final _suggestionService = getIt<CategorySuggestionService>();
 
   @override
   void initState() {
@@ -82,7 +85,10 @@ class _OrderFormPageState extends State<OrderFormPage> {
                   label: 'اسم الطلب *',
                   hint: 'مثال: إيجار شهر يونيو',
                   icon: Icons.title,
-                  onChanged: context.read<OrderFormCubit>().setTitle,
+                  onChanged: (v) {
+                    context.read<OrderFormCubit>().setTitle(v);
+                    _suggestCategory(v);
+                  },
                   validator: (v) =>
                       v == null || v.isEmpty ? 'الرجاء إدخال اسم الطلب' : null,
                 ),
@@ -426,6 +432,16 @@ class _OrderFormPageState extends State<OrderFormPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _suggestCategory(String title) async {
+    if (title.length < 3) return;
+    final cubit = context.read<OrderFormCubit>();
+    if (cubit.state.categoryId != null) return; // already selected
+    final suggested = await _suggestionService.suggest(title);
+    if (suggested != null && mounted) {
+      cubit.setCategory(suggested);
+    }
   }
 
   void _showDeleteConfirmation(BuildContext context) {

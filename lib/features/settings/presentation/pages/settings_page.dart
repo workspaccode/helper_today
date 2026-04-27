@@ -121,6 +121,12 @@ class SettingsPage extends StatelessWidget {
                 icon: Icons.storage_outlined,
               ),
               _SettingsTile(
+                icon: Icons.backup_outlined,
+                title: 'النسخ الاحتياطي',
+                subtitle: 'تصدير واستيراد بياناتك',
+                onTap: () => context.push('/settings/backup'),
+              ),
+              _SettingsTile(
                 icon: Icons.delete_forever,
                 title: 'مسح جميع البيانات',
                 subtitle: 'حذف قاعدة البيانات والإعدادات',

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:helper_today/app/di/injection.dart';
+import 'package:helper_today/core/design_system/tokens/app_colors.dart';
+import 'package:helper_today/core/services/currency_service.dart';
 import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/features/family_transfers/presentation/cubit/family_transfers_cubit.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 
 class FamilyTransfersPage extends StatefulWidget {
   const FamilyTransfersPage({super.key});
@@ -43,6 +45,7 @@ class _FamilyTransfersPageState extends State<FamilyTransfersPage> {
           return Column(
             children: [
               _buildSummaryCards(state),
+              const _CurrencyRatesBar(),
               Expanded(child: _buildTransfersList(state)),
             ],
           );
@@ -330,6 +333,78 @@ class _SummaryCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _CurrencyRatesBar extends StatefulWidget {
+  const _CurrencyRatesBar();
+
+  @override
+  State<_CurrencyRatesBar> createState() => _CurrencyRatesBarState();
+}
+
+class _CurrencyRatesBarState extends State<_CurrencyRatesBar> {
+  final _currency = getIt<CurrencyService>();
+  bool _loading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshIfNeeded();
+  }
+
+  Future<void> _refreshIfNeeded() async {
+    if (_currency.needsRefresh) {
+      setState(() => _loading = true);
+      await _currency.fetchIfNeeded();
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _refresh() async {
+    setState(() => _loading = true);
+    await _currency.fetchRates();
+    if (mounted) setState(() => _loading = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final rates = [
+      _currency.rateLabel('SAR', 'EGP'),
+      _currency.rateLabel('SAR', 'USD'),
+    ];
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      color: colorScheme.secondaryContainer.withValues(alpha: 0.3),
+      child: Row(
+        children: [
+          Icon(Icons.currency_exchange, size: 16, color: colorScheme.secondary),
+          const SizedBox(width: 8),
+          if (_loading)
+            const SizedBox(
+                width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+          else
+            Expanded(
+              child: Text(
+                rates.join('  ·  '),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSecondaryContainer,
+                    ),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          IconButton(
+            icon: const Icon(Icons.refresh, size: 16),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            color: colorScheme.secondary,
+            onPressed: _loading ? null : _refresh,
+          ),
+        ],
       ),
     );
   }

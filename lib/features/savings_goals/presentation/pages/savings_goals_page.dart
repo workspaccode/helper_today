@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:helper_today/core/design_system/tokens/app_colors.dart';
+import 'package:helper_today/core/design_system/widgets/empty_state.dart';
 import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/features/savings_goals/presentation/cubit/savings_goals_cubit.dart';
-import 'package:helper_today/core/design_system/tokens/app_colors.dart';
 
 class SavingsGoalsPage extends StatefulWidget {
   const SavingsGoalsPage({super.key});
@@ -56,7 +57,11 @@ class _SavingsGoalsPageState extends State<SavingsGoalsPage> {
               ),
               if (state.activeGoals.isEmpty)
                 const SliverFillRemaining(
-                  child: Center(child: Text('لا توجد أهداف نشطة')),
+                  child: EmptyState(
+                    icon: Icons.savings_outlined,
+                    title: 'لا توجد أهداف نشطة',
+                    subtitle: 'اضغط + لإضافة هدف ادخار جديد',
+                  ),
                 )
               else
                 SliverList(

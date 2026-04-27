@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
+import 'package:helper_today/core/design_system/widgets/empty_state.dart';
+import 'package:helper_today/core/design_system/widgets/error_banner.dart';
 import 'package:helper_today/features/invoices/domain/entities/invoice_entity.dart';
 import 'package:helper_today/features/invoices/presentation/cubit/invoice_cubit.dart';
 import 'package:intl/intl.dart';
@@ -39,42 +41,17 @@ class _InvoicesView extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
           if (state is InvoiceError) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
-                  const SizedBox(height: 16),
-                  Text(state.message),
-                ],
-              ),
+            return ErrorBanner(
+              message: state.message,
+              onRetry: () => context.read<InvoiceCubit>().watchAll(),
             );
           }
           if (state is InvoiceLoaded) {
             if (state.invoices.isEmpty) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.receipt_long_outlined,
-                      size: 64,
-                      color: theme.colorScheme.outline,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'لا توجد فواتير',
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'أنشئ فاتورة من الطلبات',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.outline,
-                      ),
-                    ),
-                  ],
-                ),
+              return const EmptyState(
+                icon: Icons.receipt_long_outlined,
+                title: 'لا توجد فواتير',
+                subtitle: 'أنشئ فاتورة من الطلبات',
               );
             }
             return ListView.builder(

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
+import 'package:helper_today/core/design_system/widgets/empty_state.dart';
+import 'package:helper_today/core/design_system/widgets/error_banner.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/domain/repositories/order_repository.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
@@ -28,9 +30,14 @@ class _OrdersPageState extends State<OrdersPage> {
       appBar: AppBar(
         title: const Text('الطلبات'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.filter_list),
-            onPressed: _showFilterSheet,
+          Semantics(
+            label: 'تصفية الطلبات',
+            button: true,
+            child: IconButton(
+              icon: const Icon(Icons.filter_list),
+              onPressed: _showFilterSheet,
+              tooltip: 'تصفية',
+            ),
           ),
         ],
       ),
@@ -40,11 +47,11 @@ class _OrdersPageState extends State<OrdersPage> {
             return const Center(child: CircularProgressIndicator());
           }
           if (state is OrdersError) {
-            return Center(
-              child: Text(
-                state.message,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
+            return ErrorBanner(
+              message: state.message,
+              onRetry: () => context
+                  .read<OrdersBloc>()
+                  .add(const OrdersLoadRequested()),
             );
           }
           if (state is OrdersLoaded) {
@@ -56,43 +63,40 @@ class _OrdersPageState extends State<OrdersPage> {
           return const SizedBox.shrink();
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => context.push('/orders/new'),
-        tooltip: 'إضافة طلب',
-        child: const Icon(Icons.add),
-      ),
-    );
-  }
-
-  Widget _buildEmpty() {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.receipt_long_outlined,
-            size: 64,
-            color: colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(height: AppSpacing.base),
-          Text(
-            'لا توجد طلبات بعد',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+          Semantics(
+            label: 'مسح إيصال بالكاميرا',
+            button: true,
+            child: FloatingActionButton.small(
+              heroTag: 'scan',
+              onPressed: () => context.push('/orders/scan'),
+              tooltip: 'مسح إيصال',
+              child: const Icon(Icons.document_scanner_outlined),
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            'اضغط + لإضافة طلب جديد',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+          Semantics(
+            label: 'إضافة طلب جديد',
+            button: true,
+            child: FloatingActionButton(
+              heroTag: 'add',
+              onPressed: () => context.push('/orders/new'),
+              tooltip: 'إضافة طلب',
+              child: const Icon(Icons.add),
+            ),
           ),
         ],
       ),
     );
   }
+
+  Widget _buildEmpty() => const EmptyState(
+        icon: Icons.receipt_long_outlined,
+        title: 'لا توجد طلبات بعد',
+        subtitle: 'اضغط + لإضافة طلب جديد',
+      );
 
   Widget _buildList(OrdersLoaded state) => Column(
         children: [
