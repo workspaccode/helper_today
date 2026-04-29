@@ -46,10 +46,8 @@ class AndroidBiometricService implements BiometricService {
     try {
       final didAuthenticate = await _localAuth.authenticate(
         localizedReason: reason,
-        options: const AuthenticationOptions(
-          stickyAuth: true,
-          biometricOnly: false,
-        ),
+       // stickyAuth: true,
+        biometricOnly: false,
       );
       return didAuthenticate;
     } catch (e) {

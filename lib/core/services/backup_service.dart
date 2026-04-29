@@ -7,11 +7,9 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/database/tables/recurring_commitments_table.dart';
-import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-@lazySingleton
 class BackupService {
   BackupService(this._db, this._prefs);
 

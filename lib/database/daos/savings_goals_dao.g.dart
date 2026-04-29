@@ -6,4 +6,13 @@ part of 'savings_goals_dao.dart';
 mixin _$SavingsGoalsDaoMixin on DatabaseAccessor<AppDatabase> {
   $SavingsGoalsTableTable get savingsGoalsTable =>
       attachedDatabase.savingsGoalsTable;
+  SavingsGoalsDaoManager get managers => SavingsGoalsDaoManager(this);
+}
+
+class SavingsGoalsDaoManager {
+  final _$SavingsGoalsDaoMixin _db;
+  SavingsGoalsDaoManager(this._db);
+  $$SavingsGoalsTableTableTableManager get savingsGoalsTable =>
+      $$SavingsGoalsTableTableTableManager(
+          _db.attachedDatabase, _db.savingsGoalsTable);
 }

@@ -6,4 +6,14 @@ part of 'recurring_commitments_dao.dart';
 mixin _$RecurringCommitmentsDaoMixin on DatabaseAccessor<AppDatabase> {
   $RecurringCommitmentsTableTable get recurringCommitmentsTable =>
       attachedDatabase.recurringCommitmentsTable;
+  RecurringCommitmentsDaoManager get managers =>
+      RecurringCommitmentsDaoManager(this);
+}
+
+class RecurringCommitmentsDaoManager {
+  final _$RecurringCommitmentsDaoMixin _db;
+  RecurringCommitmentsDaoManager(this._db);
+  $$RecurringCommitmentsTableTableTableManager get recurringCommitmentsTable =>
+      $$RecurringCommitmentsTableTableTableManager(
+          _db.attachedDatabase, _db.recurringCommitmentsTable);
 }

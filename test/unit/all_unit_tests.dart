@@ -47,21 +47,21 @@ void main() {
       test('should calculate correct percentage', () {
         const spent = 1500.0;
         const budget = 2000.0;
-        final percentage = (spent / budget) * 100;
+        const percentage = (spent / budget) * 100;
         expect(percentage, 75.0);
       });
 
       test('should handle zero budget gracefully', () {
         const spent = 100.0;
         const budget = 0.0;
-        final percentage = budget > 0 ? (spent / budget) * 100 : 0.0;
+        const percentage = budget > 0 ? (spent / budget) * 100 : 0.0;
         expect(percentage, 0.0);
       });
 
       test('should handle exceeded budget', () {
         const spent = 2500.0;
         const budget = 2000.0;
-        final percentage = (spent / budget) * 100;
+        const percentage = (spent / budget) * 100;
         expect(percentage, 125.0);
       });
     });
@@ -189,7 +189,7 @@ void main() {
 
   group('AutoLinkMatch', () {
     test('should identify high confidence match', () {
-      final match = AutoLinkMatch(
+      const match = AutoLinkMatch(
         smsId: 1,
         orderId: 1,
         confidence: 0.90,
@@ -204,7 +204,7 @@ void main() {
     });
 
     test('should identify medium confidence match', () {
-      final match = AutoLinkMatch(
+      const match = AutoLinkMatch(
         smsId: 1,
         orderId: 1,
         confidence: 0.80,
@@ -221,7 +221,7 @@ void main() {
 
   group('AutoLinkResult', () {
     test('should count high confidence matches correctly', () {
-      final result = AutoLinkResult(
+      const result = AutoLinkResult(
         matches: [
           AutoLinkMatch(
             smsId: 1,

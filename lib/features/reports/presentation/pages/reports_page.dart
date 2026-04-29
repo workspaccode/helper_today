@@ -104,16 +104,18 @@ class _ReportsPageState extends State<ReportsPage> {
           .map((e) => [e.key, e.value, report.currency]),
     ];
 
-    final csv = const ListToCsvConverter().convert(rows);
+    final csv = const CsvEncoder().convert(rows);
     final dir = await getTemporaryDirectory();
     final file = File(
         '${dir.path}/report_${DateFormat('yyyy_MM_dd').format(DateTime.now())}.csv');
     await file.writeAsString(csv);
 
     if (!context.mounted) return;
-    await Share.shareXFiles(
-      [XFile(file.path)],
-      subject: 'تقرير Helper Today',
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path)],
+        subject: 'تقرير Helper Today',
+      ),
     );
   }
 }

@@ -279,7 +279,7 @@ class _BackupPageState extends State<BackupPage> {
   }
 
   Future<void> _importBackup(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['htb'],
     );

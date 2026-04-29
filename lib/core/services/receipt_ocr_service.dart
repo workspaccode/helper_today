@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:injectable/injectable.dart';
+import 'package:vision_text_recognition/vision_text_recognition.dart';
 
 class OcrResult {
   const OcrResult({
@@ -21,12 +21,10 @@ class OcrResult {
 
 @lazySingleton
 class ReceiptOcrService {
-  final _recognizer = TextRecognizer(script: TextRecognitionScript.latin);
-
   Future<OcrResult> scanImage(File imageFile) async {
-    final inputImage = InputImage.fromFile(imageFile);
-    final recognized = await _recognizer.processImage(inputImage);
-    final text = recognized.text;
+    final imageBytes = await imageFile.readAsBytes();
+    final result = await VisionTextRecognition.recognizeText(imageBytes);
+    final text = result.fullText;
 
     return OcrResult(
       rawText: text,
@@ -36,7 +34,7 @@ class ReceiptOcrService {
     );
   }
 
-  void dispose() => _recognizer.close();
+  void dispose() {}
 
   // ── Extraction helpers ────────────────────────────────────────────────────
 
