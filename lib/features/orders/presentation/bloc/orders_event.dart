@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:helper_today/features/categories/domain/entities/category_entity.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/domain/repositories/order_repository.dart';
 

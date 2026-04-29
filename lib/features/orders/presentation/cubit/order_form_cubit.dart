@@ -11,7 +11,7 @@ class OrderFormState extends Equatable {
     this.dueDate,
     this.categoryId,
     this.notes,
-    this.planType = PlanType.normal,
+    this.frequency = Frequency.oneTime,
     this.isSubmitting = false,
     this.errorMessage,
   });
@@ -22,7 +22,7 @@ class OrderFormState extends Equatable {
   final DateTime? dueDate;
   final int? categoryId;
   final String? notes;
-  final PlanType planType;
+  final Frequency frequency;
   final bool isSubmitting;
   final String? errorMessage;
 
@@ -36,7 +36,7 @@ class OrderFormState extends Equatable {
     DateTime? dueDate,
     int? categoryId,
     String? notes,
-    PlanType? planType,
+    Frequency? frequency,
     bool? isSubmitting,
     String? errorMessage,
   }) =>
@@ -47,7 +47,7 @@ class OrderFormState extends Equatable {
         dueDate: dueDate ?? this.dueDate,
         categoryId: categoryId ?? this.categoryId,
         notes: notes ?? this.notes,
-        planType: planType ?? this.planType,
+        frequency: frequency ?? this.frequency,
         isSubmitting: isSubmitting ?? this.isSubmitting,
         errorMessage: errorMessage,
       );
@@ -55,7 +55,7 @@ class OrderFormState extends Equatable {
   @override
   List<Object?> get props => [
         title, amount, currency, dueDate,
-        categoryId, notes, planType, isSubmitting, errorMessage,
+        categoryId, notes, frequency, isSubmitting, errorMessage,
       ];
 }
 
@@ -69,7 +69,7 @@ class OrderFormCubit extends Cubit<OrderFormState> {
   void setDueDate(DateTime v) => emit(state.copyWith(dueDate: v));
   void setCategory(int? v) => emit(state.copyWith(categoryId: v));
   void setNotes(String? v) => emit(state.copyWith(notes: v));
-  void setPlanType(PlanType v) => emit(state.copyWith(planType: v));
+  void setFrequency(Frequency v) => emit(state.copyWith(frequency: v));
 
   void initFromEntity(OrderEntity order) => emit(
         OrderFormState(
@@ -79,7 +79,7 @@ class OrderFormCubit extends Cubit<OrderFormState> {
           dueDate: order.dueDate,
           categoryId: order.categoryId,
           notes: order.notes,
-          planType: order.planType,
+          frequency: order.frequency,
         ),
       );
 

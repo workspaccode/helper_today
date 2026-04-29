@@ -15,6 +15,22 @@ class UpdateOrderStatus implements UseCase<void, UpdateOrderStatusParams> {
   final OrderRepository _repository;
 
   @override
-  Future<void> call(UpdateOrderStatusParams params) =>
-      _repository.updateStatus(params.id, params.status);
+  Future<void> call(UpdateOrderStatusParams params) async {
+    await _repository.updateStatus(params.id, params.status);
+
+    // Auto-create next occurrence for recurring orders when marked as paid
+    if (params.status == OrderStatus.paid) {
+      final order = await _repository.getById(params.id);
+      if (order != null && order.isRecurring) {
+        final next = order.copyWith(
+          id: 0,
+          status: OrderStatus.pending,
+          dueDate: order.frequency.nextDueDate(order.dueDate),
+          createdAt: DateTime.now(),
+          updatedAt: DateTime.now(),
+        );
+        await _repository.create(next);
+      }
+    }
+  }
 }

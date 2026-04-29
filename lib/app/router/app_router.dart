@@ -1,21 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:helper_today/features/home/presentation/pages/home_page.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/pages/order_detail_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/order_form_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/orders_page.dart';
-import 'package:helper_today/features/plans/presentation/pages/plan_selection_page.dart';
+import 'package:helper_today/features/settings/presentation/pages/settings_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: '/orders',
+    initialLocation: '/home',
     debugLogDiagnostics: true,
     routes: [
       ShellRoute(
         builder: (context, state, child) => _AppShell(child: child),
         routes: [
           GoRoute(
-            path: '/orders',
+            path: '/home',
+            builder: (context, state) => const HomePage(),
+          ),
+          GoRoute(
+            path: '/expenses',
             builder: (context, state) => const OrdersPage(),
             routes: [
               GoRoute(
@@ -28,7 +33,7 @@ class AppRouter {
                   final order = state.extra as OrderEntity?;
                   if (order == null) {
                     return const Scaffold(
-                      body: Center(child: Text('طلب غير موجود')),
+                      body: Center(child: Text('مصروف غير موجود')),
                     );
                   }
                   return OrderDetailPage(order: order);
@@ -46,20 +51,13 @@ class AppRouter {
             ],
           ),
           GoRoute(
-            path: '/plans',
-            builder: (context, state) => const PlanSelectionPage(),
-          ),
-          GoRoute(
-            path: '/invoices',
-            builder: (context, state) => const _PlaceholderPage(title: 'الفواتير'),
-          ),
-          GoRoute(
             path: '/reports',
-            builder: (context, state) => const _PlaceholderPage(title: 'التقارير'),
+            builder: (context, state) =>
+                const _PlaceholderPage(title: 'التقارير'),
           ),
           GoRoute(
             path: '/settings',
-            builder: (context, state) => const _PlaceholderPage(title: 'الإعدادات'),
+            builder: (context, state) => const SettingsPage(),
           ),
         ],
       ),
@@ -72,10 +70,10 @@ class _AppShell extends StatelessWidget {
   final Widget child;
 
   static const _destinations = [
-    (path: '/orders', icon: Icons.receipt_long, label: 'الطلبات'),
-    (path: '/invoices', icon: Icons.description, label: 'الفواتير'),
+    (path: '/home', icon: Icons.home_outlined, label: 'الرئيسية'),
+    (path: '/expenses', icon: Icons.receipt_long, label: 'المصاريف'),
     (path: '/reports', icon: Icons.bar_chart, label: 'التقارير'),
-    (path: '/settings', icon: Icons.settings, label: 'الإعدادات'),
+    (path: '/settings', icon: Icons.settings_outlined, label: 'الإعدادات'),
   ];
 
   @override

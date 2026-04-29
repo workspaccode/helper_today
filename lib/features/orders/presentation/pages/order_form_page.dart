@@ -5,6 +5,7 @@ import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/domain/usecases/create_order.dart';
 import 'package:helper_today/features/orders/domain/usecases/update_order.dart';
 import 'package:helper_today/features/orders/presentation/cubit/order_form_cubit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 class OrderFormPage extends StatefulWidget {
@@ -49,7 +50,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
     final isEditing = widget.existingOrder != null;
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEditing ? 'تعديل الطلب' : 'طلب جديد'),
+        title: Text(isEditing ? 'تعديل المصروف' : 'مصروف جديد'),
       ),
       body: BlocBuilder<OrderFormCubit, OrderFormState>(
         builder: (context, state) {
@@ -61,13 +62,13 @@ class _OrderFormPageState extends State<OrderFormPage> {
                 TextFormField(
                   controller: _titleCtrl,
                   decoration: const InputDecoration(
-                    labelText: 'اسم الطلب *',
-                    hintText: 'مثال: إيجار شهر يونيو',
-                    prefixIcon: Icon(Icons.title),
+                    labelText: 'الاسم *',
+                    hintText: 'مثال: إيجار، باقة انترنت',
+                    prefixIcon: Icon(Icons.label_outline),
                   ),
                   onChanged: context.read<OrderFormCubit>().setTitle,
                   validator: (v) =>
-                      v == null || v.isEmpty ? 'الرجاء إدخال اسم الطلب' : null,
+                      v == null || v.isEmpty ? 'الرجاء إدخال الاسم' : null,
                 ),
                 const SizedBox(height: AppSpacing.base),
                 TextFormField(
@@ -78,7 +79,8 @@ class _OrderFormPageState extends State<OrderFormPage> {
                     prefixIcon: Icon(Icons.attach_money),
                     suffixText: 'ر.س',
                   ),
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
                   onChanged: (v) {
                     final amount = double.tryParse(v) ?? 0.0;
                     context.read<OrderFormCubit>().setAmount(amount);
@@ -92,17 +94,51 @@ class _OrderFormPageState extends State<OrderFormPage> {
                   },
                 ),
                 const SizedBox(height: AppSpacing.base),
+                // Frequency picker
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'التكرار',
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    SegmentedButton<Frequency>(
+                      segments: Frequency.values
+                          .map((f) => ButtonSegment<Frequency>(
+                                value: f,
+                                label: Text(f.label),
+                              ))
+                          .toList(),
+                      selected: {state.frequency},
+                      onSelectionChanged: (s) =>
+                          context.read<OrderFormCubit>().setFrequency(s.first),
+                      style: const ButtonStyle(
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.base),
+                // Due date
                 ListTile(
+                  contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.calendar_today),
                   title: Text(
                     state.dueDate != null
                         ? DateFormat('yyyy/MM/dd').format(state.dueDate!)
                         : 'اختر تاريخ الاستحقاق *',
+                    style: state.dueDate == null
+                        ? Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(color: Theme.of(context).hintColor)
+                        : null,
                   ),
                   onTap: () => _pickDate(context),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                    side: BorderSide(color: Colors.grey.shade300),
+                    side: BorderSide(color: Theme.of(context).dividerColor),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.base),
@@ -134,7 +170,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Text(isEditing ? 'حفظ التغييرات' : 'إضافة الطلب'),
+                      : Text(isEditing ? 'حفظ التغييرات' : 'إضافة المصروف'),
                 ),
               ],
             ),
@@ -145,27 +181,28 @@ class _OrderFormPageState extends State<OrderFormPage> {
   }
 
   Future<void> _pickDate(BuildContext context) async {
+    final cubit = context.read<OrderFormCubit>();
     final date = await showDatePicker(
       context: context,
-      initialDate: context.read<OrderFormCubit>().state.dueDate ??
-          DateTime.now().add(const Duration(days: 7)),
-      firstDate: DateTime.now(),
+      initialDate: cubit.state.dueDate ?? DateTime.now(),
+      firstDate: DateTime.now().subtract(const Duration(days: 365)),
       lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
     );
     if (date != null && mounted) {
-      context.read<OrderFormCubit>().setDueDate(date);
+      cubit.setDueDate(date);
     }
   }
 
   Future<void> _submit(BuildContext context) async {
     if (!_formKey.currentState!.validate()) return;
-    final state = context.read<OrderFormCubit>().state;
+    final cubit = context.read<OrderFormCubit>();
+    final state = cubit.state;
     if (state.dueDate == null) {
-      context.read<OrderFormCubit>().setError('الرجاء اختيار تاريخ الاستحقاق');
+      cubit.setError('الرجاء اختيار تاريخ الاستحقاق');
       return;
     }
 
-    context.read<OrderFormCubit>().setSubmitting(true);
+    cubit.setSubmitting(true);
     try {
       final isEditing = widget.existingOrder != null;
       if (isEditing) {
@@ -174,6 +211,7 @@ class _OrderFormPageState extends State<OrderFormPage> {
           amount: state.amount,
           currency: state.currency,
           dueDate: state.dueDate,
+          frequency: state.frequency,
           categoryId: state.categoryId,
           notes: state.notes,
         );
@@ -185,17 +223,25 @@ class _OrderFormPageState extends State<OrderFormPage> {
                 amount: state.amount,
                 currency: state.currency,
                 dueDate: state.dueDate!,
-                planType: state.planType,
+                frequency: state.frequency,
                 categoryId: state.categoryId,
                 notes: state.notes,
               ),
             );
       }
-      if (mounted) Navigator.of(context).pop();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(isEditing ? 'تم تحديث المصروف' : 'تمت إضافة المصروف'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        context.pop();
+      }
     } catch (e) {
-      context.read<OrderFormCubit>().setError(e.toString());
+      cubit.setError(e.toString());
     } finally {
-      if (mounted) context.read<OrderFormCubit>().setSubmitting(false);
+      if (mounted) cubit.setSubmitting(false);
     }
   }
 }

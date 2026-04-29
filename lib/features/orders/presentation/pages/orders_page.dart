@@ -26,7 +26,7 @@ class _OrdersPageState extends State<OrdersPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('الطلبات'),
+        title: const Text('المصاريف'),
         actions: [
           IconButton(
             icon: const Icon(Icons.filter_list),
@@ -57,8 +57,8 @@ class _OrdersPageState extends State<OrdersPage> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.push('/orders/new'),
-        tooltip: 'إضافة طلب',
+        onPressed: () => context.push('/expenses/new'),
+        tooltip: 'إضافة مصروف',
         child: const Icon(Icons.add),
       ),
     );
@@ -75,7 +75,7 @@ class _OrdersPageState extends State<OrdersPage> {
             ),
             const SizedBox(height: AppSpacing.base),
             Text(
-              'لا توجد طلبات بعد',
+              'لا توجد مصاريف بعد',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -175,7 +175,7 @@ class _OrderCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
         child: InkWell(
           borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-          onTap: () => context.push('/orders/${order.id}', extra: order),
+          onTap: () => context.push('/expenses/${order.id}', extra: order),
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.base),
             child: Row(

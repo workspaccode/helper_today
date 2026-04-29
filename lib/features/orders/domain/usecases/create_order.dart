@@ -9,7 +9,7 @@ class CreateOrderParams {
     required this.amount,
     required this.currency,
     required this.dueDate,
-    required this.planType,
+    required this.frequency,
     this.categoryId,
     this.notes,
   });
@@ -17,7 +17,7 @@ class CreateOrderParams {
   final double amount;
   final String currency;
   final DateTime dueDate;
-  final PlanType planType;
+  final Frequency frequency;
   final int? categoryId;
   final String? notes;
 }
@@ -36,7 +36,7 @@ class CreateOrder implements UseCase<int, CreateOrderParams> {
       currency: params.currency,
       dueDate: params.dueDate,
       status: OrderStatus.pending,
-      planType: params.planType,
+      frequency: params.frequency,
       categoryId: params.categoryId,
       notes: params.notes,
       createdAt: DateTime.now(),

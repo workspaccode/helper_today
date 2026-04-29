@@ -21,7 +21,7 @@ class OrderDetailPage extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.edit),
             onPressed: () =>
-                context.push('/orders/${order.id}/edit', extra: order),
+                context.push('/expenses/${order.id}/edit', extra: order),
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
@@ -138,12 +138,9 @@ class _InfoCard extends StatelessWidget {
             _infoRow(context, 'تاريخ الاستحقاق',
                 DateFormat('yyyy/MM/dd').format(order.dueDate)),
             _infoRow(context, 'العملة', order.currency),
-            _infoRow(context, 'نوع الخطة',
-                order.planType == PlanType.expat ? 'مغترب' : 'عادي'),
+            _infoRow(context, 'التكرار', order.frequency.label),
             if (order.notes != null && order.notes!.isNotEmpty)
               _infoRow(context, 'ملاحظات', order.notes!),
-            if (order.hasLinkedSms)
-              _infoRow(context, 'رسالة SMS', 'مرتبطة ✓'),
           ],
         ),
       ),

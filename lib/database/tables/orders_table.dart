@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart';
 import 'package:helper_today/database/tables/categories_table.dart';
-import 'package:helper_today/database/tables/sms_records_table.dart';
 
 @DataClassName('OrderRow')
 class OrdersTable extends Table {
@@ -15,14 +14,11 @@ class OrdersTable extends Table {
   DateTimeColumn get dueDate => dateTime()();
   TextColumn get status =>
       text().withDefault(const Constant('pending'))();
+  TextColumn get frequency =>
+      text().withDefault(const Constant('oneTime'))();
   IntColumn get categoryId => integer()
       .nullable()
       .references(CategoriesTable, #id, onDelete: KeyAction.setNull)();
-  IntColumn get smsId => integer()
-      .nullable()
-      .references(SmsRecordsTable, #id, onDelete: KeyAction.setNull)();
-  TextColumn get planType =>
-      text().withDefault(const Constant('normal'))();
   TextColumn get notes => text().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();

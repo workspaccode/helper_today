@@ -2,13 +2,48 @@ import 'package:equatable/equatable.dart';
 import 'package:helper_today/features/categories/domain/entities/category_entity.dart';
 
 enum OrderStatus { pending, paid, overdue, cancelled }
-enum PlanType { normal, expat }
+enum Frequency { oneTime, daily, weekly, monthly }
 
 extension OrderStatusExt on OrderStatus {
   String get value => name;
   static OrderStatus fromString(String s) =>
       OrderStatus.values.firstWhere((e) => e.name == s,
           orElse: () => OrderStatus.pending);
+}
+
+extension FrequencyExt on Frequency {
+  String get label {
+    switch (this) {
+      case Frequency.oneTime:
+        return 'مرة واحدة';
+      case Frequency.daily:
+        return 'يومي';
+      case Frequency.weekly:
+        return 'أسبوعي';
+      case Frequency.monthly:
+        return 'شهري';
+    }
+  }
+
+  bool get isRecurring => this != Frequency.oneTime;
+
+  /// Returns the next due date based on frequency
+  DateTime nextDueDate(DateTime from) {
+    switch (this) {
+      case Frequency.oneTime:
+        return from;
+      case Frequency.daily:
+        return from.add(const Duration(days: 1));
+      case Frequency.weekly:
+        return from.add(const Duration(days: 7));
+      case Frequency.monthly:
+        return DateTime(from.year, from.month + 1, from.day);
+    }
+  }
+
+  static Frequency fromString(String s) =>
+      Frequency.values.firstWhere((e) => e.name == s,
+          orElse: () => Frequency.oneTime);
 }
 
 class OrderEntity extends Equatable {
@@ -19,11 +54,10 @@ class OrderEntity extends Equatable {
     required this.currency,
     required this.dueDate,
     required this.status,
-    required this.planType,
+    required this.frequency,
     required this.createdAt,
     required this.updatedAt,
     this.categoryId,
-    this.smsId,
     this.notes,
     this.category,
   });
@@ -34,11 +68,10 @@ class OrderEntity extends Equatable {
   final String currency;
   final DateTime dueDate;
   final OrderStatus status;
-  final PlanType planType;
+  final Frequency frequency;
   final DateTime createdAt;
   final DateTime updatedAt;
   final int? categoryId;
-  final int? smsId;
   final String? notes;
   final CategoryEntity? category;
 
@@ -46,7 +79,7 @@ class OrderEntity extends Equatable {
   bool get isPending => status == OrderStatus.pending;
   bool get isOverdue => status == OrderStatus.overdue;
   bool get isCancelled => status == OrderStatus.cancelled;
-  bool get hasLinkedSms => smsId != null;
+  bool get isRecurring => frequency.isRecurring;
 
   OrderEntity copyWith({
     int? id,
@@ -55,11 +88,10 @@ class OrderEntity extends Equatable {
     String? currency,
     DateTime? dueDate,
     OrderStatus? status,
-    PlanType? planType,
+    Frequency? frequency,
     DateTime? createdAt,
     DateTime? updatedAt,
     int? categoryId,
-    int? smsId,
     String? notes,
     CategoryEntity? category,
   }) =>
@@ -70,11 +102,10 @@ class OrderEntity extends Equatable {
         currency: currency ?? this.currency,
         dueDate: dueDate ?? this.dueDate,
         status: status ?? this.status,
-        planType: planType ?? this.planType,
+        frequency: frequency ?? this.frequency,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
         categoryId: categoryId ?? this.categoryId,
-        smsId: smsId ?? this.smsId,
         notes: notes ?? this.notes,
         category: category ?? this.category,
       );
@@ -82,6 +113,6 @@ class OrderEntity extends Equatable {
   @override
   List<Object?> get props => [
         id, title, amount, currency, dueDate, status,
-        planType, createdAt, updatedAt, categoryId, smsId,
+        frequency, createdAt, updatedAt, categoryId,
       ];
 }

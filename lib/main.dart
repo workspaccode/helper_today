@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:helper_today/app/app.dart';
 import 'package:helper_today/app/di/injection.dart';
 import 'package:helper_today/app/observers/app_bloc_observer.dart';
-import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/features/categories/presentation/cubit/category_cubit.dart';
 import 'package:helper_today/features/orders/domain/usecases/create_order.dart';
 import 'package:helper_today/features/orders/domain/usecases/delete_order.dart';
@@ -12,23 +11,17 @@ import 'package:helper_today/features/orders/domain/usecases/update_order.dart';
 import 'package:helper_today/features/orders/domain/usecases/update_order_status.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
 import 'package:helper_today/features/orders/presentation/cubit/order_form_cubit.dart';
-import 'package:helper_today/features/plans/presentation/cubit/plan_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Setup BLoC observer
   Bloc.observer = AppBlocObserver();
 
-  // Configure dependency injection
   await configureDependencies();
 
   runApp(
     MultiBlocProvider(
       providers: [
-        BlocProvider<PlanCubit>(
-          create: (_) => getIt<PlanCubit>()..init(),
-        ),
         BlocProvider<OrdersBloc>(
           create: (_) => getIt<OrdersBloc>(),
         ),

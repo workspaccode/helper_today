@@ -2,22 +2,10 @@ import 'package:drift/drift.dart';
 import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/database/tables/categories_table.dart';
 import 'package:helper_today/database/tables/orders_table.dart';
-import 'package:helper_today/database/tables/sms_records_table.dart';
 
 part 'orders_dao.g.dart';
 
-class OrderWithDetails {
-  const OrderWithDetails({
-    required this.order,
-    this.category,
-    this.smsRecord,
-  });
-  final OrderRow order;
-  final CategoryRow? category;
-  final SmsRecordRow? smsRecord;
-}
-
-@DriftAccessor(tables: [OrdersTable, CategoriesTable, SmsRecordsTable])
+@DriftAccessor(tables: [OrdersTable, CategoriesTable])
 class OrdersDao extends DatabaseAccessor<AppDatabase>
     with _$OrdersDaoMixin {
   OrdersDao(super.db);
@@ -76,6 +64,12 @@ class OrdersDao extends DatabaseAccessor<AppDatabase>
         .get();
   }
 
+  Future<List<OrderRow>> getByFrequency(String frequency) =>
+      (select(ordersTable)
+            ..where((t) => t.frequency.equals(frequency))
+            ..orderBy([(t) => OrderingTerm.asc(t.dueDate)]))
+          .get();
+
   Future<int> insertOrder(OrdersTableCompanion entry) =>
       into(ordersTable).insert(entry);
 
@@ -86,14 +80,6 @@ class OrdersDao extends DatabaseAccessor<AppDatabase>
       (update(ordersTable)..where((t) => t.id.equals(id))).write(
         OrdersTableCompanion(
           status: Value(status),
-          updatedAt: Value(DateTime.now()),
-        ),
-      );
-
-  Future<void> linkSms(int orderId, int smsId) =>
-      (update(ordersTable)..where((t) => t.id.equals(orderId))).write(
-        OrdersTableCompanion(
-          smsId: Value(smsId),
           updatedAt: Value(DateTime.now()),
         ),
       );

@@ -48,8 +48,8 @@ class OrderRepositoryImpl implements OrderRepository {
           currency: Value(order.currency),
           dueDate: order.dueDate,
           status: Value(order.status.name),
+          frequency: Value(order.frequency.name),
           categoryId: Value(order.categoryId),
-          planType: Value(order.planType.name),
           notes: Value(order.notes),
           createdAt: Value(DateTime.now()),
           updatedAt: Value(DateTime.now()),
@@ -65,9 +65,8 @@ class OrderRepositoryImpl implements OrderRepository {
           currency: Value(order.currency),
           dueDate: Value(order.dueDate),
           status: Value(order.status.name),
+          frequency: Value(order.frequency.name),
           categoryId: Value(order.categoryId),
-          smsId: Value(order.smsId),
-          planType: Value(order.planType.name),
           notes: Value(order.notes),
           updatedAt: Value(DateTime.now()),
         ),
@@ -76,10 +75,6 @@ class OrderRepositoryImpl implements OrderRepository {
   @override
   Future<void> updateStatus(int id, OrderStatus status) =>
       _dao.updateStatus(id, status.name);
-
-  @override
-  Future<void> linkSms(int orderId, int smsId) =>
-      _dao.linkSms(orderId, smsId);
 
   @override
   Future<void> delete(int id) => _dao.deleteOrder(id);
@@ -95,19 +90,20 @@ class OrderRepositoryImpl implements OrderRepository {
       entities = entities.where((e) => e.status == filter.status).toList();
     }
     if (filter.categoryId != null) {
-      entities = entities
-          .where((e) => e.categoryId == filter.categoryId)
-          .toList();
+      entities = entities.where((e) => e.categoryId == filter.categoryId).toList();
     }
-    if (filter.planType != null) {
-      entities =
-          entities.where((e) => e.planType == filter.planType).toList();
+    if (filter.frequency != null) {
+      entities = entities.where((e) => e.frequency == filter.frequency).toList();
     }
     if (filter.searchQuery != null && filter.searchQuery!.isNotEmpty) {
       final q = filter.searchQuery!.toLowerCase();
-      entities = entities
-          .where((e) => e.title.toLowerCase().contains(q))
-          .toList();
+      entities = entities.where((e) => e.title.toLowerCase().contains(q)).toList();
+    }
+    if (filter.dateFrom != null) {
+      entities = entities.where((e) => !e.dueDate.isBefore(filter.dateFrom!)).toList();
+    }
+    if (filter.dateTo != null) {
+      entities = entities.where((e) => !e.dueDate.isAfter(filter.dateTo!)).toList();
     }
     return entities;
   }
@@ -122,12 +118,8 @@ class OrderRepositoryImpl implements OrderRepository {
           (s) => s.name == row.status,
           orElse: () => OrderStatus.pending,
         ),
-        planType: PlanType.values.firstWhere(
-          (p) => p.name == row.planType,
-          orElse: () => PlanType.normal,
-        ),
+        frequency: FrequencyExt.fromString(row.frequency),
         categoryId: row.categoryId,
-        smsId: row.smsId,
         notes: row.notes,
         createdAt: row.createdAt,
         updatedAt: row.updatedAt,

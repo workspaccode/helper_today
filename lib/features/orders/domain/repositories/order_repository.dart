@@ -4,7 +4,7 @@ class OrderFilter {
   const OrderFilter({
     this.status,
     this.categoryId,
-    this.planType,
+    this.frequency,
     this.searchQuery,
     this.dateFrom,
     this.dateTo,
@@ -12,7 +12,7 @@ class OrderFilter {
 
   final OrderStatus? status;
   final int? categoryId;
-  final PlanType? planType;
+  final Frequency? frequency;
   final String? searchQuery;
   final DateTime? dateFrom;
   final DateTime? dateTo;
@@ -20,7 +20,7 @@ class OrderFilter {
   OrderFilter copyWith({
     OrderStatus? status,
     int? categoryId,
-    PlanType? planType,
+    Frequency? frequency,
     String? searchQuery,
     DateTime? dateFrom,
     DateTime? dateTo,
@@ -28,7 +28,7 @@ class OrderFilter {
       OrderFilter(
         status: status ?? this.status,
         categoryId: categoryId ?? this.categoryId,
-        planType: planType ?? this.planType,
+        frequency: frequency ?? this.frequency,
         searchQuery: searchQuery ?? this.searchQuery,
         dateFrom: dateFrom ?? this.dateFrom,
         dateTo: dateTo ?? this.dateTo,
@@ -45,7 +45,6 @@ abstract class OrderRepository {
   Future<int> create(OrderEntity order);
   Future<void> update(OrderEntity order);
   Future<void> updateStatus(int id, OrderStatus status);
-  Future<void> linkSms(int orderId, int smsId);
   Future<void> delete(int id);
   Future<int> batchUpdateOverdue();
 }

@@ -100,26 +100,26 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i623.SmsDao>(),
           gh<_i285.SmsInboxService>(),
         ));
-    gh.factory<_i653.GetActivePlan>(
-        () => _i653.GetActivePlan(gh<_i746.PlanRepository>()));
     gh.factory<_i520.SwitchPlan>(
         () => _i520.SwitchPlan(gh<_i746.PlanRepository>()));
+    gh.factory<_i653.GetActivePlan>(
+        () => _i653.GetActivePlan(gh<_i746.PlanRepository>()));
     gh.factory<_i93.CategoryCubit>(
         () => _i93.CategoryCubit(gh<_i266.CategoryRepository>()));
-    gh.factory<_i725.CreateOrder>(
-        () => _i725.CreateOrder(gh<_i543.OrderRepository>()));
-    gh.factory<_i227.DeleteOrder>(
-        () => _i227.DeleteOrder(gh<_i543.OrderRepository>()));
     gh.factory<_i941.GetOrders>(
         () => _i941.GetOrders(gh<_i543.OrderRepository>()));
-    gh.factory<_i787.LinkSmsToOrder>(
-        () => _i787.LinkSmsToOrder(gh<_i543.OrderRepository>()));
     gh.factory<_i502.UpdateOrder>(
         () => _i502.UpdateOrder(gh<_i543.OrderRepository>()));
+    gh.factory<_i227.DeleteOrder>(
+        () => _i227.DeleteOrder(gh<_i543.OrderRepository>()));
+    gh.factory<_i725.CreateOrder>(
+        () => _i725.CreateOrder(gh<_i543.OrderRepository>()));
     gh.factory<_i407.UpdateOrderStatus>(
         () => _i407.UpdateOrderStatus(gh<_i543.OrderRepository>()));
     gh.factory<_i432.WatchOverdueOrders>(
         () => _i432.WatchOverdueOrders(gh<_i543.OrderRepository>()));
+    gh.factory<_i787.LinkSmsToOrder>(
+        () => _i787.LinkSmsToOrder(gh<_i543.OrderRepository>()));
     gh.factory<_i472.PlanCubit>(() => _i472.PlanCubit(
           gh<_i653.GetActivePlan>(),
           gh<_i520.SwitchPlan>(),
