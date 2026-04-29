@@ -12,17 +12,10 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
-import '../../core/platform/sms_inbox_service.dart' as _i285;
-import '../../core/platform/sms_listener_service.dart' as _i166;
-import '../../core/platform/sms_permission_service.dart' as _i62;
-import '../../core/platform/telephony_sms_service.dart' as _i1035;
 import '../../database/app_database.dart' as _i234;
 import '../../database/daos/categories_dao.dart' as _i658;
-import '../../database/daos/invoices_dao.dart' as _i47;
 import '../../database/daos/orders_dao.dart' as _i382;
-import '../../database/daos/plans_dao.dart' as _i556;
 import '../../database/daos/report_dao.dart' as _i213;
-import '../../database/daos/sms_dao.dart' as _i623;
 import '../../features/categories/data/repositories/category_repository_impl.dart'
     as _i894;
 import '../../features/categories/domain/repositories/category_repository.dart'
@@ -31,31 +24,16 @@ import '../../features/categories/presentation/cubit/category_cubit.dart'
     as _i93;
 import '../../features/orders/data/repositories/order_repository_impl.dart'
     as _i376;
-import '../../features/orders/data/services/order_linking_service.dart'
-    as _i513;
 import '../../features/orders/domain/repositories/order_repository.dart'
     as _i543;
 import '../../features/orders/domain/usecases/create_order.dart' as _i725;
 import '../../features/orders/domain/usecases/delete_order.dart' as _i227;
 import '../../features/orders/domain/usecases/get_orders.dart' as _i941;
-import '../../features/orders/domain/usecases/link_sms_to_order.dart' as _i787;
 import '../../features/orders/domain/usecases/update_order.dart' as _i502;
 import '../../features/orders/domain/usecases/update_order_status.dart'
     as _i407;
-import '../../features/orders/domain/usecases/watch_overdue_orders.dart'
-    as _i432;
 import '../../features/orders/presentation/bloc/orders_bloc.dart' as _i349;
 import '../../features/orders/presentation/cubit/order_form_cubit.dart' as _i90;
-import '../../features/plans/data/repositories/plan_repository_impl.dart'
-    as _i761;
-import '../../features/plans/domain/repositories/plan_repository.dart' as _i746;
-import '../../features/plans/domain/usecases/get_active_plan.dart' as _i653;
-import '../../features/plans/domain/usecases/switch_plan.dart' as _i520;
-import '../../features/plans/presentation/cubit/plan_cubit.dart' as _i472;
-import '../../features/sms_tracker/data/repositories/sms_repository_impl.dart'
-    as _i971;
-import '../../features/sms_tracker/domain/repositories/sms_repository.dart'
-    as _i529;
 import 'database_module.dart' as _i384;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -70,40 +48,18 @@ extension GetItInjectableX on _i174.GetIt {
       environmentFilter,
     );
     final databaseModule = _$DatabaseModule();
-    gh.factory<_i513.OrderLinkingService>(() => _i513.OrderLinkingService());
     gh.factory<_i90.OrderFormCubit>(() => _i90.OrderFormCubit());
     gh.singleton<_i234.AppDatabase>(() => databaseModule.database);
-    gh.factory<_i62.SmsPermissionService>(
-        () => _i1035.AndroidSmsPermissionService());
-    gh.factory<_i166.SmsListenerService>(
-        () => _i1035.AndroidSmsListenerService());
-    gh.factory<_i285.SmsInboxService>(() => _i1035.AndroidSmsInboxService());
     gh.singleton<_i382.OrdersDao>(
         () => databaseModule.ordersDao(gh<_i234.AppDatabase>()));
-    gh.singleton<_i47.InvoicesDao>(
-        () => databaseModule.invoicesDao(gh<_i234.AppDatabase>()));
-    gh.singleton<_i623.SmsDao>(
-        () => databaseModule.smsDao(gh<_i234.AppDatabase>()));
     gh.singleton<_i658.CategoriesDao>(
         () => databaseModule.categoriesDao(gh<_i234.AppDatabase>()));
-    gh.singleton<_i556.PlansDao>(
-        () => databaseModule.plansDao(gh<_i234.AppDatabase>()));
     gh.singleton<_i213.ReportDao>(
         () => databaseModule.reportDao(gh<_i234.AppDatabase>()));
     gh.factory<_i266.CategoryRepository>(
         () => _i894.CategoryRepositoryImpl(gh<_i658.CategoriesDao>()));
-    gh.factory<_i746.PlanRepository>(
-        () => _i761.PlanRepositoryImpl(gh<_i556.PlansDao>()));
     gh.factory<_i543.OrderRepository>(
         () => _i376.OrderRepositoryImpl(gh<_i382.OrdersDao>()));
-    gh.factory<_i529.SmsRepository>(() => _i971.SmsRepositoryImpl(
-          gh<_i623.SmsDao>(),
-          gh<_i285.SmsInboxService>(),
-        ));
-    gh.factory<_i520.SwitchPlan>(
-        () => _i520.SwitchPlan(gh<_i746.PlanRepository>()));
-    gh.factory<_i653.GetActivePlan>(
-        () => _i653.GetActivePlan(gh<_i746.PlanRepository>()));
     gh.factory<_i93.CategoryCubit>(
         () => _i93.CategoryCubit(gh<_i266.CategoryRepository>()));
     gh.factory<_i941.GetOrders>(
@@ -116,14 +72,6 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i725.CreateOrder(gh<_i543.OrderRepository>()));
     gh.factory<_i407.UpdateOrderStatus>(
         () => _i407.UpdateOrderStatus(gh<_i543.OrderRepository>()));
-    gh.factory<_i432.WatchOverdueOrders>(
-        () => _i432.WatchOverdueOrders(gh<_i543.OrderRepository>()));
-    gh.factory<_i787.LinkSmsToOrder>(
-        () => _i787.LinkSmsToOrder(gh<_i543.OrderRepository>()));
-    gh.factory<_i472.PlanCubit>(() => _i472.PlanCubit(
-          gh<_i653.GetActivePlan>(),
-          gh<_i520.SwitchPlan>(),
-        ));
     gh.factory<_i349.OrdersBloc>(() => _i349.OrdersBloc(
           gh<_i941.GetOrders>(),
           gh<_i227.DeleteOrder>(),
