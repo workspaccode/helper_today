@@ -1,5 +1,6 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:helper_today/core/usecases/usecase.dart';
 import 'package:helper_today/features/plans/domain/entities/user_plan_entity.dart';
 import 'package:helper_today/features/plans/domain/usecases/get_active_plan.dart';
 import 'package:helper_today/features/plans/domain/usecases/switch_plan.dart';
@@ -24,9 +25,11 @@ class PlanCubit extends Cubit<PlanState> {
 
   final GetActivePlan _getActivePlan;
   final SwitchPlan _switchPlan;
+  StreamSubscription<UserPlanEntity?>? _subscription;
 
   void init() {
-    _getActivePlan.watch().listen(
+    _subscription?.cancel();
+    _subscription = _getActivePlan.watch().listen(
       (plan) => emit(PlanLoaded(plan)),
       onError: (e) => emit(PlanError(e.toString())),
     );
@@ -49,5 +52,11 @@ class PlanCubit extends Cubit<PlanState> {
     } catch (e) {
       emit(PlanError(e.toString()));
     }
+  }
+
+  @override
+  Future<void> close() {
+    _subscription?.cancel();
+    return super.close();
   }
 }

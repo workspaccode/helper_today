@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/pages/order_detail_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/order_form_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/orders_page.dart';
@@ -24,15 +25,21 @@ class AppRouter {
               GoRoute(
                 path: ':id',
                 builder: (context, state) {
-                  // Detail page - placeholder, needs order loaded from ID
-                  return const Scaffold(
-                    body: Center(child: CircularProgressIndicator()),
-                  );
+                  final order = state.extra as OrderEntity?;
+                  if (order == null) {
+                    return const Scaffold(
+                      body: Center(child: Text('طلب غير موجود')),
+                    );
+                  }
+                  return OrderDetailPage(order: order);
                 },
                 routes: [
                   GoRoute(
                     path: 'edit',
-                    builder: (context, state) => const OrderFormPage(),
+                    builder: (context, state) {
+                      final order = state.extra as OrderEntity?;
+                      return OrderFormPage(existingOrder: order);
+                    },
                   ),
                 ],
               ),
@@ -44,15 +51,15 @@ class AppRouter {
           ),
           GoRoute(
             path: '/invoices',
-            builder: (context, state) => _PlaceholderPage(title: 'الفواتير'),
+            builder: (context, state) => const _PlaceholderPage(title: 'الفواتير'),
           ),
           GoRoute(
             path: '/reports',
-            builder: (context, state) => _PlaceholderPage(title: 'التقارير'),
+            builder: (context, state) => const _PlaceholderPage(title: 'التقارير'),
           ),
           GoRoute(
             path: '/settings',
-            builder: (context, state) => _PlaceholderPage(title: 'الإعدادات'),
+            builder: (context, state) => const _PlaceholderPage(title: 'الإعدادات'),
           ),
         ],
       ),
@@ -60,18 +67,11 @@ class AppRouter {
   );
 }
 
-class _AppShell extends StatefulWidget {
+class _AppShell extends StatelessWidget {
   const _AppShell({required this.child});
   final Widget child;
 
-  @override
-  State<_AppShell> createState() => _AppShellState();
-}
-
-class _AppShellState extends State<_AppShell> {
-  int _currentIndex = 0;
-
-  final _destinations = const [
+  static const _destinations = [
     (path: '/orders', icon: Icons.receipt_long, label: 'الطلبات'),
     (path: '/invoices', icon: Icons.description, label: 'الفواتير'),
     (path: '/reports', icon: Icons.bar_chart, label: 'التقارير'),
@@ -80,14 +80,16 @@ class _AppShellState extends State<_AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    final location = GoRouterState.of(context).uri.path;
+    final currentIndex = _destinations.indexWhere(
+      (d) => location.startsWith(d.path),
+    );
+
     return Scaffold(
-      body: widget.child,
+      body: child,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: (i) {
-          setState(() => _currentIndex = i);
-          context.go(_destinations[i].path);
-        },
+        selectedIndex: currentIndex < 0 ? 0 : currentIndex,
+        onDestinationSelected: (i) => context.go(_destinations[i].path),
         destinations: _destinations
             .map(
               (d) => NavigationDestination(

@@ -49,7 +49,8 @@ class PlanRepositoryImpl implements PlanRepository {
     await _dao.setActivePlan(id);
 
     final row = await _dao.getActivePlan();
-    return UserPlanModel.fromRow(row!);
+    if (row == null) throw StateError('Failed to retrieve created plan');
+    return UserPlanModel.fromRow(row);
   }
 
   @override
