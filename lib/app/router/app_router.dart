@@ -17,9 +17,11 @@ import 'package:helper_today/features/onboarding/presentation/pages/onboarding_p
 import 'package:helper_today/features/onboarding/presentation/pages/notification_permissions_page.dart';
 import 'package:helper_today/features/onboarding/presentation/pages/security_lock_page.dart';
 import 'package:helper_today/features/onboarding/presentation/pages/sms_permissions_page.dart';
+import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
 import 'package:helper_today/features/orders/presentation/bloc/orders_event.dart';
 import 'package:helper_today/features/orders/presentation/pages/monthly_commitments_page.dart';
+import 'package:helper_today/features/orders/presentation/pages/order_detail_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/order_form_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/orders_page.dart';
 import 'package:helper_today/features/orders/presentation/pages/recurring_orders_page.dart';
@@ -104,15 +106,21 @@ class AppRouter {
             GoRoute(
               path: ':id',
               builder: (context, state) {
-                // Detail page - placeholder, needs order loaded from ID
-                return const Scaffold(
-                  body: Center(child: CircularProgressIndicator()),
-                );
+                final order = state.extra as OrderEntity?;
+                if (order == null) {
+                  return const Scaffold(
+                    body: Center(child: Text('الطلب غير موجود')),
+                  );
+                }
+                return OrderDetailPage(order: order);
               },
               routes: [
                 GoRoute(
                   path: 'edit',
-                  builder: (context, state) => const OrderFormPage(),
+                  builder: (context, state) {
+                    final order = state.extra as OrderEntity?;
+                    return OrderFormPage(existingOrder: order);
+                  },
                 ),
               ],
             ),

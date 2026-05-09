@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:helper_today/app/di/injection.dart';
 import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
+import 'package:helper_today/core/services/sms_auto_link_service.dart';
+import 'package:helper_today/database/app_database.dart';
 import 'package:helper_today/features/sms_tracker/domain/entities/sms_record_entity.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_bloc.dart';
 import 'package:helper_today/features/sms_tracker/presentation/bloc/sms_tracker_event.dart';
@@ -287,15 +290,60 @@ class SmsDetailPage extends StatelessWidget {
   }
 
   void _showLinkToOrderDialog(BuildContext context, SmsRecordEntity record) {
-    // TODO: Implement order selection dialog
+    final bloc = context.read<SmsTrackerBloc>();
+    final autoLinkService = getIt<SmsAutoLinkService>();
+
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('ربط بطلب'),
-        content: const Text('اختر الطلب للربط...'),
+      builder: (ctx) => AlertDialog(
+        title: const Text('اختر الطلب للربط'),
+        contentPadding: const EdgeInsets.fromLTRB(
+            AppSpacing.base, AppSpacing.base, AppSpacing.base, 0),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: FutureBuilder<List<OrderRow>>(
+            future: autoLinkService.getSuggestedOrdersForSms(record.id),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const SizedBox(
+                  height: 100,
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              final orders = snapshot.data ?? [];
+              if (orders.isEmpty) {
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+                  child: Text('لا توجد طلبات مقترحة للربط'),
+                );
+              }
+              return ListView.separated(
+                shrinkWrap: true,
+                itemCount: orders.length,
+                separatorBuilder: (_, __) => const Divider(height: 1),
+                itemBuilder: (context, i) {
+                  final order = orders[i];
+                  return ListTile(
+                    title: Text(order.title),
+                    subtitle: Text(
+                        'ر.س ${order.amount.toStringAsFixed(2)} · ${order.dueDate.day}/${order.dueDate.month}/${order.dueDate.year}'),
+                    trailing: const Icon(Icons.link),
+                    onTap: () {
+                      bloc.add(SmsLinkedToOrder(
+                        smsId: record.id,
+                        orderId: order.id,
+                      ));
+                      Navigator.pop(ctx);
+                    },
+                  );
+                },
+              );
+            },
+          ),
+        ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(ctx),
             child: const Text('إلغاء'),
           ),
         ],

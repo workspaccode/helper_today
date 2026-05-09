@@ -5,6 +5,8 @@ import 'package:helper_today/core/design_system/tokens/app_spacing.dart';
 import 'package:helper_today/features/orders/domain/entities/order_entity.dart';
 import 'package:helper_today/features/orders/domain/usecases/create_order.dart';
 import 'package:helper_today/features/orders/domain/usecases/update_order.dart';
+import 'package:helper_today/features/orders/presentation/bloc/orders_bloc.dart';
+import 'package:helper_today/features/orders/presentation/bloc/orders_event.dart';
 import 'package:helper_today/features/orders/presentation/cubit/order_form_cubit.dart';
 import 'package:intl/intl.dart';
 
@@ -442,7 +444,9 @@ class _OrderFormPageState extends State<OrderFormPage> {
             style: FilledButton.styleFrom(
                 backgroundColor: theme.colorScheme.error),
             onPressed: () {
-              // TODO: Implement delete
+              context.read<OrdersBloc>().add(
+                    OrderDeleteRequested(widget.existingOrder!.id),
+                  );
               context.pop();
               context.pop();
             },
