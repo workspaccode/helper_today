@@ -118,7 +118,7 @@ class _FamilyTransfersPageState extends State<FamilyTransfersPage> {
                 children: [
                   Text(_formatMonthYear(key),
                       style: const TextStyle(fontWeight: FontWeight.bold)),
-                  Text('${monthTotal.toStringAsFixed(2)}',
+                  Text(monthTotal.toStringAsFixed(2),
                       style: const TextStyle(color: AppColors.primary)),
                 ],
               ),
@@ -148,8 +148,8 @@ class _FamilyTransfersPageState extends State<FamilyTransfersPage> {
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           if (transfer.smsProofId != null)
-            Padding(
-              padding: const EdgeInsets.only(left: 4),
+            const Padding(
+              padding: EdgeInsets.only(left: 4),
               child: Icon(Icons.link, size: 16, color: AppColors.success),
             ),
         ],
@@ -201,7 +201,7 @@ class _FamilyTransfersPageState extends State<FamilyTransfersPage> {
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
-                  value: relationship,
+                  initialValue: relationship,
                   decoration: const InputDecoration(labelText: 'العلاقة'),
                   items: const [
                     DropdownMenuItem(value: 'family', child: Text('عائلة')),
@@ -225,7 +225,7 @@ class _FamilyTransfersPageState extends State<FamilyTransfersPage> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        value: currency,
+                        initialValue: currency,
                         items: const [
                           DropdownMenuItem(value: 'SAR', child: Text('SAR')),
                           DropdownMenuItem(value: 'EGP', child: Text('EGP')),
@@ -324,7 +324,7 @@ class _SummaryCard extends StatelessWidget {
             Text(label, style: TextStyle(color: color, fontSize: 12)),
             const SizedBox(height: 4),
             Text(
-              '${amount.toStringAsFixed(0)}',
+              amount.toStringAsFixed(0),
               style: TextStyle(
                   color: color, fontWeight: FontWeight.bold, fontSize: 16),
             ),

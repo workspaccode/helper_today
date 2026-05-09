@@ -78,7 +78,7 @@ class _SavingsGoalsPageState extends State<SavingsGoalsPage> {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
+        gradient: const LinearGradient(
           colors: [AppColors.primary, AppColors.primaryDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -157,9 +157,7 @@ class _SavingsGoalsPageState extends State<SavingsGoalsPage> {
         ? (goal.currentAmount / goal.targetAmount) * 100
         : 0.0;
     final remaining = goal.targetAmount - goal.currentAmount;
-    final daysLeft = goal.targetDate != null
-        ? goal.targetDate!.difference(DateTime.now()).inDays
-        : null;
+    final daysLeft = goal.targetDate?.difference(DateTime.now()).inDays;
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

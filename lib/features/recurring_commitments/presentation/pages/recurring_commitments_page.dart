@@ -79,7 +79,7 @@ class _RecurringCommitmentsPageState extends State<RecurringCommitmentsPage>
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
+        gradient: const LinearGradient(
           colors: [AppColors.primary, AppColors.primaryDark],
         ),
         borderRadius: BorderRadius.circular(12),
@@ -326,7 +326,7 @@ class _RecurringCommitmentsPageState extends State<RecurringCommitmentsPage>
                     const SizedBox(width: 8),
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        value: currency,
+                        initialValue: currency,
                         items: const [
                           DropdownMenuItem(value: 'SAR', child: Text('SAR')),
                           DropdownMenuItem(value: 'EGP', child: Text('EGP')),
@@ -339,7 +339,7 @@ class _RecurringCommitmentsPageState extends State<RecurringCommitmentsPage>
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<RecurrenceType>(
-                  value: recurrenceType,
+                  initialValue: recurrenceType,
                   decoration: const InputDecoration(labelText: 'التكرار'),
                   items: RecurrenceType.values.map((type) {
                     return DropdownMenuItem(

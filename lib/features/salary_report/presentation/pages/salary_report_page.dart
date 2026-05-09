@@ -68,7 +68,7 @@ class _SalaryReportPageState extends State<SalaryReportPage> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
+        gradient: const LinearGradient(
           colors: [AppColors.primary, AppColors.primaryDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -116,19 +116,19 @@ class _SalaryReportPageState extends State<SalaryReportPage> {
           children: [
             _buildSummaryItem(
               'الراتب',
-              '${state.salary.toStringAsFixed(0)}',
+              state.salary.toStringAsFixed(0),
               AppColors.primary,
             ),
             Container(width: 1, height: 40, color: Colors.grey[300]),
             _buildSummaryItem(
               'المصروفات',
-              '${state.monthlyExpenses.toStringAsFixed(0)}',
+              state.monthlyExpenses.toStringAsFixed(0),
               AppColors.error,
             ),
             Container(width: 1, height: 40, color: Colors.grey[300]),
             _buildSummaryItem(
               'الصافي',
-              '${state.netIncome.toStringAsFixed(0)}',
+              state.netIncome.toStringAsFixed(0),
               AppColors.success,
             ),
           ],
@@ -224,7 +224,7 @@ class _SalaryReportPageState extends State<SalaryReportPage> {
                 children: [
                   Text(label, style: const TextStyle(fontSize: 14)),
                   Text(
-                    '${amount.toStringAsFixed(2)}',
+                    amount.toStringAsFixed(2),
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ],
@@ -255,11 +255,11 @@ class _SalaryReportPageState extends State<SalaryReportPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            const Row(
               children: [
                 Icon(Icons.savings, color: AppColors.success),
-                const SizedBox(width: 8),
-                const Text(
+                SizedBox(width: 8),
+                Text(
                   'الادخار الحالي',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),

@@ -197,8 +197,7 @@ class SmsAutoLinkService {
     final allOrders = await _getPendingOrders();
 
     final sortedOrders = allOrders.where((order) {
-      if (order.amount == null) return false;
-      final amountDiff = (order.amount! - match.amountDifference).abs();
+      final amountDiff = (order.amount - match.amountDifference).abs();
       return amountDiff <= AppConstants.smsAmountTolerance;
     }).toList();
 
@@ -225,7 +224,7 @@ class SmsAutoLinkService {
 
     final sortedSms = unlinkedSms.where((sms) {
       if (sms.amount == null) return false;
-      final amountDiff = (sms.amount! - order.amount!).abs();
+      final amountDiff = (sms.amount! - order.amount).abs();
       return amountDiff <= AppConstants.smsAmountTolerance;
     }).toList();
 
@@ -250,11 +249,11 @@ class SmsAutoLinkService {
     required double amountTolerance,
     required int maxDaysDifference,
   }) {
-    if (sms.amount == null || order.amount == null) return null;
+    if (sms.amount == null) return null;
 
     final amountDiff = _calculateAmountDifference(
       sms.amount!,
-      order.amount!,
+      order.amount,
     );
 
     if (amountDiff > amountTolerance) return null;
@@ -317,11 +316,11 @@ class SmsAutoLinkService {
     double amountTolerance,
     int maxDaysDifference,
   ) {
-    if (sms.amount == null || order.amount == null) return 0.0;
+    if (sms.amount == null) return 0.0;
 
     double confidence = 0.0;
 
-    final amountDiff = _calculateAmountDifference(sms.amount!, order.amount!);
+    final amountDiff = _calculateAmountDifference(sms.amount!, order.amount);
 
     if (amountDiff <= amountTolerance * 0.1) {
       confidence += 0.5;

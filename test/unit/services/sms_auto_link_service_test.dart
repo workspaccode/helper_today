@@ -136,7 +136,7 @@ void main() {
 
   group('AutoLinkMatch', () {
     test('should identify high confidence match', () {
-      final match = AutoLinkMatch(
+      const match = AutoLinkMatch(
         smsId: 1,
         orderId: 1,
         confidence: 0.90,
@@ -151,7 +151,7 @@ void main() {
     });
 
     test('should identify medium confidence match', () {
-      final match = AutoLinkMatch(
+      const match = AutoLinkMatch(
         smsId: 1,
         orderId: 1,
         confidence: 0.80,
@@ -168,7 +168,7 @@ void main() {
 
   group('AutoLinkResult', () {
     test('should count high confidence matches', () {
-      final result = AutoLinkResult(
+      const result = AutoLinkResult(
         matches: [
           AutoLinkMatch(
             smsId: 1,
